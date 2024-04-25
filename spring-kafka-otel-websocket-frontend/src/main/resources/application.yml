@@ -1,0 +1,17 @@
+server: 
+  port: 8585
+spring:
+   application:
+      name: spring-kafka-otel-websocket-frontend
+   threads:
+      virtual:
+         enabled: true
+management:
+   endpoints:
+      web:
+         exposure:
+            include: "*"
+   prometheus:
+      metrics:
+         export:
+            enabled: true

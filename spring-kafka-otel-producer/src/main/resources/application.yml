@@ -1,0 +1,23 @@
+server: 
+  port: 8383
+spring:
+   application:
+      name: spring-kafka-otel-producer
+   threads:
+      virtual:
+         enabled: true
+   kafka:
+      producer:
+         bootstrap-servers: localhost:29092
+         key-serializer: org.apache.kafka.common.serialization.StringSerializer
+         value-serializer: org.apache.kafka.common.serialization.StringSerializer
+         compression-type: gzip
+management:
+   endpoints:
+      web:
+         exposure:
+            include: "*"
+   prometheus:
+      metrics:
+         export:
+            enabled: true

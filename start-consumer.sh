@@ -1,0 +1,2 @@
+#!/bin/sh
+java -javaagent:./opentelemetry-javaagent.jar -Dotel.service.name=spring-kafka-demo-consumer -Dotel.exporter.otlp.endpoint=http://localhost:14317 -jar ./spring-kafka-otel-consumer/target/spring-kafka-otel-consumer-1.0.0.jar

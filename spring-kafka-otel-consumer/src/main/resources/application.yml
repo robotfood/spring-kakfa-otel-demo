@@ -1,0 +1,35 @@
+server: 
+  port: 8282
+spring:
+   threads:
+      virtual:
+         enabled: true
+   application:
+      name: spring-kafka-otel-consumer
+   datasource:
+      url: "jdbc:postgresql://127.0.0.1:26257/testdb?sslmode=disable"
+      username: root
+      #password: password
+      driver-class-name: org.postgresql.Driver
+   jpa:
+      properties:
+         hibernate:
+            dialect: org.hibernate.dialect.PostgreSQLDialect
+            #dialect: org.hibernate.dialect.CockroachDB201Dialect
+            ddl-auto: <create | create-drop | update | validate | none>
+   kafka:
+     consumer:
+        bootstrap-servers: localhost:29092
+        group-id: spring-kafka-otel-consumer
+        auto-offset-reset: earliest
+        key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+        value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+management:
+   endpoints:
+      web:
+         exposure:
+            include: "*"
+   prometheus:
+      metrics:
+         export:
+            enabled: true
