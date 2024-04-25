@@ -24,12 +24,17 @@ Currently, the non-containerized components are:
 * docker
 * docker compose
 * JDK 21
-* Maven
 
-## Start Observability Stack
+## How To Run?
 
-cd ./docker-compose \
-docker-compose up -d
+### Compile the Java project
+
+* mvn clean install -DskipTests
+
+### Start Observability Stack
+
+* cd ./docker-compose \
+* docker-compose up -d
 
 ## Stop Observability Stack
 
@@ -39,7 +44,7 @@ docker compose down
 ## Restart Observability Stack
 
 cd ./docker-compose \
-docker compose down && clear && docker compose up -d
+docker compose down && docker compose build && docker compose up -d
 
 ## Shell into a container
 
@@ -64,16 +69,16 @@ mvn -pl spring-kafka-otel-producer -am spring-boot:run
 
 ## Post a message to the producer
 
-<http://localhost:8383/kafka/publish?message=abc123>
+<http://localhost:8090/kafka/publish?message=abc123>
 
 ## View the websocket GUI
 
-<http://localhost:8585>
+<http://localhost:8094>
 
 ## View the metrics
 
-<http://localhost:8383/actuator/prometheus> \
-<http://localhost:8282/actuator/prometheus>
+<http://localhost:8091/actuator/prometheus> \
+<http://localhost:8092/actuator/prometheus>
 
 ![HTTP metrics](./docs/image.png)
 

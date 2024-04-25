@@ -1,5 +1,5 @@
 server: 
-  port: 8484
+  port: 8080
 spring:
    application:
       name: spring-kafka-otel-websocket
@@ -7,7 +7,7 @@ spring:
       virtual:
          enabled: true
    datasource:
-      url: "jdbc:postgresql://127.0.0.1:26257/testdb?sslmode=disable"
+      url: "jdbc:postgresql://roach:26257/testdb?sslmode=disable"
       username: root
       driver-class-name: org.postgresql.Driver
    jpa:
@@ -20,6 +20,10 @@ management:
       web:
          exposure:
             include: "*"
+   metrics:
+      web:
+         server:
+            auto-time-request: true
    prometheus:
       metrics:
          export:

@@ -9,5 +9,4 @@ public class SpringKafkaOtelDemoApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(SpringKafkaOtelDemoApplication.class, args);
 	}
-
 }

@@ -29,15 +29,12 @@ public class WebSocketScheduler {
         this.messagingTemplate = messagingTemplate;
     }
 
-    @Scheduled(fixedDelay = 10000)
+    @Scheduled(fixedDelay = 1000)
     public void pushDataToWebSocket() {
-
         Iterable<KafkaMessage> kafkaMessages = kafkaMessageRepository.findAll();
-
         if ((numberOfMessages == 0) || (numberOfMessages != countMessages(kafkaMessages))) {
             numberOfMessages = countMessages(kafkaMessages);
             logger.info("Pushing to the websocket.");
-
             messagingTemplate.convertAndSend("/topic/data", kafkaMessages);
         } else {
             logger.info("Nothing to push.");

@@ -1,0 +1,1906 @@
+{
+    "annotations": {
+        "list": [
+            {
+                "builtIn": 1,
+                "datasource": {
+                    "type": "grafana",
+                    "uid": "-- Grafana --"
+                },
+                "enable": true,
+                "hide": true,
+                "iconColor": "rgba(0, 211, 255, 1)",
+                "name": "Annotations & Alerts",
+                "type": "dashboard"
+            }
+        ]
+    },
+    "editable": true,
+    "fiscalYearStartMonth": 0,
+    "graphTooltip": 0,
+    "links": [],
+    "liveNow": false,
+    "panels": [
+        {
+            "collapsed": false,
+            "gridPos": {
+                "h": 1,
+                "w": 24,
+                "x": 0,
+                "y": 0
+            },
+            "id": 12,
+            "panels": [],
+            "title": "User Journey Flow",
+            "type": "row"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "color": {
+                        "mode": "thresholds"
+                    },
+                    "mappings": [],
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "green",
+                                "value": null
+                            }
+                        ]
+                    }
+                },
+                "overrides": []
+            },
+            "gridPos": {
+                "h": 13,
+                "w": 24,
+                "x": 0,
+                "y": 1
+            },
+            "id": 13,
+            "options": {
+                "infinitePan": false,
+                "inlineEditing": true,
+                "panZoom": false,
+                "root": {
+                    "background": {
+                        "color": {
+                            "fixed": "transparent"
+                        }
+                    },
+                    "border": {
+                        "color": {
+                            "fixed": "dark-green"
+                        }
+                    },
+                    "constraint": {
+                        "horizontal": "left",
+                        "vertical": "top"
+                    },
+                    "elements": [
+                        {
+                            "background": {
+                                "color": {
+                                    "fixed": "transparent"
+                                }
+                            },
+                            "border": {
+                                "color": {
+                                    "fixed": "dark-green"
+                                }
+                            },
+                            "config": {
+                                "align": "center",
+                                "color": {
+                                    "fixed": "rgb(204, 204, 220)"
+                                },
+                                "size": 16,
+                                "text": {
+                                    "fixed": "Kafka Consumer"
+                                },
+                                "valign": "middle"
+                            },
+                            "connections": [],
+                            "constraint": {
+                                "horizontal": "left",
+                                "vertical": "top"
+                            },
+                            "name": "Consumer (text)",
+                            "placement": {
+                                "height": 50,
+                                "left": 786,
+                                "top": 211,
+                                "width": 100
+                            },
+                            "type": "text"
+                        },
+                        {
+                            "background": {
+                                "color": {
+                                    "fixed": "transparent"
+                                }
+                            },
+                            "border": {
+                                "color": {
+                                    "fixed": "dark-green"
+                                }
+                            },
+                            "config": {
+                                "type": "Single"
+                            },
+                            "connections": [
+                                {
+                                    "color": {
+                                        "fixed": "rgb(204, 204, 220)"
+                                    },
+                                    "path": "straight",
+                                    "size": {
+                                        "fixed": 2,
+                                        "max": 10,
+                                        "min": 1
+                                    },
+                                    "source": {
+                                        "x": -1,
+                                        "y": 0
+                                    },
+                                    "target": {
+                                        "x": 0.92,
+                                        "y": -0.02
+                                    },
+                                    "targetName": "Element 15"
+                                },
+                                {
+                                    "color": {
+                                        "fixed": "rgb(204, 204, 220)"
+                                    },
+                                    "path": "straight",
+                                    "size": {
+                                        "fixed": 2,
+                                        "max": 10,
+                                        "min": 1
+                                    },
+                                    "source": {
+                                        "x": 1,
+                                        "y": 0
+                                    },
+                                    "target": {
+                                        "x": -0.88,
+                                        "y": 0.02
+                                    },
+                                    "targetName": "Element 7"
+                                }
+                            ],
+                            "constraint": {
+                                "horizontal": "left",
+                                "vertical": "top"
+                            },
+                            "name": "Consumer",
+                            "placement": {
+                                "height": 100,
+                                "left": 786,
+                                "top": 102,
+                                "width": 100
+                            },
+                            "type": "server"
+                        },
+                        {
+                            "background": {
+                                "color": {
+                                    "fixed": "transparent"
+                                }
+                            },
+                            "border": {
+                                "color": {
+                                    "fixed": "dark-green"
+                                }
+                            },
+                            "config": {
+                                "align": "center",
+                                "color": {
+                                    "fixed": "rgb(204, 204, 220)"
+                                },
+                                "size": 16,
+                                "text": {
+                                    "fixed": "Kafka Producer (fast)"
+                                },
+                                "valign": "middle"
+                            },
+                            "connections": [],
+                            "constraint": {
+                                "horizontal": "left",
+                                "vertical": "top"
+                            },
+                            "name": "Kafka Producer (fast)",
+                            "placement": {
+                                "height": 48,
+                                "left": 4,
+                                "top": 131,
+                                "width": 189
+                            },
+                            "type": "text"
+                        },
+                        {
+                            "background": {
+                                "color": {
+                                    "fixed": "transparent"
+                                }
+                            },
+                            "border": {
+                                "color": {
+                                    "fixed": "dark-green"
+                                }
+                            },
+                            "config": {
+                                "align": "center",
+                                "color": {
+                                    "fixed": "rgb(204, 204, 220)"
+                                },
+                                "size": 16,
+                                "text": {
+                                    "fixed": "Kafka Producer (slow)"
+                                },
+                                "valign": "middle"
+                            },
+                            "constraint": {
+                                "horizontal": "left",
+                                "vertical": "top"
+                            },
+                            "name": "Kafka Producer (slow)",
+                            "placement": {
+                                "height": 48,
+                                "left": 13,
+                                "top": 422,
+                                "width": 189
+                            },
+                            "type": "text"
+                        },
+                        {
+                            "background": {
+                                "color": {
+                                    "fixed": "transparent"
+                                }
+                            },
+                            "border": {
+                                "color": {
+                                    "fixed": "dark-green"
+                                }
+                            },
+                            "config": {
+                                "type": "Single"
+                            },
+                            "connections": [
+                                {
+                                    "color": {
+                                        "fixed": "rgb(204, 204, 220)"
+                                    },
+                                    "path": "straight",
+                                    "size": {
+                                        "fixed": 2,
+                                        "max": 10,
+                                        "min": 1
+                                    },
+                                    "source": {
+                                        "x": 1,
+                                        "y": 0.9999996948242188
+                                    },
+                                    "target": {
+                                        "x": -0.995999755859375,
+                                        "y": -0.9439999389648438
+                                    },
+                                    "targetName": "Element 15"
+                                }
+                            ],
+                            "constraint": {
+                                "horizontal": "left",
+                                "vertical": "top"
+                            },
+                            "name": "Kafka Producer (slow)",
+                            "placement": {
+                                "height": 100,
+                                "left": 38,
+                                "top": 317,
+                                "width": 100
+                            },
+                            "type": "server"
+                        },
+                        {
+                            "background": {
+                                "color": {
+                                    "field": "{error=\"none\", exception=\"none\", instance=\"producer:8080\", job=\"kafka-producer\", method=\"GET\", outcome=\"SUCCESS\", quantile=\"0.99\", status=\"200\", uri=\"/kafka/publish\"}",
+                                    "fixed": "#D9D9D9"
+                                }
+                            },
+                            "border": {
+                                "color": {
+                                    "fixed": "dark-green"
+                                }
+                            },
+                            "config": {
+                                "align": "center",
+                                "color": {
+                                    "fixed": "#000000"
+                                },
+                                "size": 20,
+                                "text": {
+                                    "field": "{error=\"none\", exception=\"none\", instance=\"producer:8080\", job=\"kafka-producer\", method=\"GET\", outcome=\"SUCCESS\", quantile=\"0.99\", status=\"200\", uri=\"/kafka/publish\"}",
+                                    "fixed": "",
+                                    "mode": "field"
+                                },
+                                "valign": "middle"
+                            },
+                            "connections": [],
+                            "constraint": {
+                                "horizontal": "left",
+                                "vertical": "top"
+                            },
+                            "name": "Element 3",
+                            "placement": {
+                                "height": 36,
+                                "left": 57,
+                                "top": 51,
+                                "width": 62
+                            },
+                            "type": "metric-value"
+                        },
+                        {
+                            "background": {
+                                "color": {
+                                    "field": "{error=\"none\", exception=\"none\", instance=\"producer-slow:8080\", job=\"kafka-producer-slow\", method=\"GET\", outcome=\"SUCCESS\", quantile=\"0.99\", status=\"200\", uri=\"/kafka/publish\"}",
+                                    "fixed": "#D9D9D9"
+                                }
+                            },
+                            "border": {
+                                "color": {
+                                    "fixed": "dark-green"
+                                }
+                            },
+                            "config": {
+                                "align": "center",
+                                "color": {
+                                    "fixed": "#000000"
+                                },
+                                "size": 20,
+                                "text": {
+                                    "field": "{error=\"none\", exception=\"none\", instance=\"producer-slow:8080\", job=\"kafka-producer-slow\", method=\"GET\", outcome=\"SUCCESS\", quantile=\"0.99\", status=\"200\", uri=\"/kafka/publish\"}",
+                                    "fixed": "",
+                                    "mode": "field"
+                                },
+                                "valign": "middle"
+                            },
+                            "connections": [],
+                            "constraint": {
+                                "horizontal": "left",
+                                "vertical": "top"
+                            },
+                            "name": "Element 6",
+                            "placement": {
+                                "height": 36,
+                                "left": 53,
+                                "top": 339,
+                                "width": 71
+                            },
+                            "type": "metric-value"
+                        },
+                        {
+                            "background": {
+                                "color": {
+                                    "fixed": "transparent"
+                                }
+                            },
+                            "border": {
+                                "color": {
+                                    "fixed": "dark-green"
+                                }
+                            },
+                            "config": {
+                                "type": "Single"
+                            },
+                            "connections": [],
+                            "constraint": {
+                                "horizontal": "left",
+                                "vertical": "top"
+                            },
+                            "name": "Element 7",
+                            "placement": {
+                                "height": 100,
+                                "left": 956,
+                                "top": 102,
+                                "width": 100
+                            },
+                            "type": "server"
+                        },
+                        {
+                            "background": {
+                                "color": {
+                                    "fixed": "transparent"
+                                }
+                            },
+                            "border": {
+                                "color": {
+                                    "fixed": "dark-green"
+                                }
+                            },
+                            "config": {
+                                "align": "center",
+                                "color": {
+                                    "fixed": "rgb(204, 204, 220)"
+                                },
+                                "size": 16,
+                                "text": {
+                                    "fixed": "CRDB"
+                                },
+                                "valign": "middle"
+                            },
+                            "connections": [],
+                            "constraint": {
+                                "horizontal": "left",
+                                "vertical": "top"
+                            },
+                            "name": "Element 8",
+                            "placement": {
+                                "height": 50,
+                                "left": 956,
+                                "top": 211,
+                                "width": 100
+                            },
+                            "type": "text"
+                        },
+                        {
+                            "background": {
+                                "color": {
+                                    "fixed": "transparent"
+                                }
+                            },
+                            "border": {
+                                "color": {
+                                    "fixed": "dark-green"
+                                }
+                            },
+                            "config": {
+                                "type": "Single"
+                            },
+                            "connections": [
+                                {
+                                    "color": {
+                                        "fixed": "rgb(204, 204, 220)"
+                                    },
+                                    "path": "straight",
+                                    "size": {
+                                        "fixed": 2,
+                                        "max": 10,
+                                        "min": 1
+                                    },
+                                    "source": {
+                                        "x": -1,
+                                        "y": 0
+                                    },
+                                    "target": {
+                                        "x": 1.06,
+                                        "y": 0.04
+                                    },
+                                    "targetName": "Element 7"
+                                }
+                            ],
+                            "constraint": {
+                                "horizontal": "left",
+                                "vertical": "top"
+                            },
+                            "name": "Element 9",
+                            "placement": {
+                                "height": 100,
+                                "left": 1115,
+                                "top": 97,
+                                "width": 100
+                            },
+                            "type": "server"
+                        },
+                        {
+                            "background": {
+                                "color": {
+                                    "fixed": "transparent"
+                                }
+                            },
+                            "border": {
+                                "color": {
+                                    "fixed": "dark-green"
+                                }
+                            },
+                            "config": {
+                                "align": "center",
+                                "color": {
+                                    "fixed": "rgb(204, 204, 220)"
+                                },
+                                "size": 16,
+                                "text": {
+                                    "fixed": "Websocket Server"
+                                },
+                                "valign": "middle"
+                            },
+                            "constraint": {
+                                "horizontal": "left",
+                                "vertical": "top"
+                            },
+                            "name": "Element 10",
+                            "placement": {
+                                "height": 50,
+                                "left": 1103,
+                                "top": 222,
+                                "width": 100
+                            },
+                            "type": "text"
+                        },
+                        {
+                            "background": {
+                                "color": {
+                                    "fixed": "transparent"
+                                }
+                            },
+                            "border": {
+                                "color": {
+                                    "fixed": "dark-green"
+                                }
+                            },
+                            "config": {
+                                "type": "Single"
+                            },
+                            "connections": [
+                                {
+                                    "color": {
+                                        "fixed": "rgb(204, 204, 220)"
+                                    },
+                                    "path": "straight",
+                                    "size": {
+                                        "fixed": 2,
+                                        "max": 10,
+                                        "min": 1
+                                    },
+                                    "source": {
+                                        "x": -1,
+                                        "y": 0
+                                    },
+                                    "target": {
+                                        "x": 1.02,
+                                        "y": -0.06
+                                    },
+                                    "targetName": "Element 9"
+                                }
+                            ],
+                            "constraint": {
+                                "horizontal": "left",
+                                "vertical": "top"
+                            },
+                            "name": "Element 11",
+                            "placement": {
+                                "height": 100,
+                                "left": 1273,
+                                "top": 99,
+                                "width": 100
+                            },
+                            "type": "server"
+                        },
+                        {
+                            "background": {
+                                "color": {
+                                    "fixed": "transparent"
+                                }
+                            },
+                            "border": {
+                                "color": {
+                                    "fixed": "dark-green"
+                                }
+                            },
+                            "config": {
+                                "align": "center",
+                                "color": {
+                                    "fixed": "rgb(204, 204, 220)"
+                                },
+                                "size": 16,
+                                "text": {
+                                    "fixed": "Frontend"
+                                },
+                                "valign": "middle"
+                            },
+                            "constraint": {
+                                "horizontal": "left",
+                                "vertical": "top"
+                            },
+                            "name": "Element 12",
+                            "placement": {
+                                "height": 50,
+                                "left": 1273,
+                                "top": 206,
+                                "width": 100
+                            },
+                            "type": "text"
+                        },
+                        {
+                            "background": {
+                                "color": {
+                                    "fixed": "transparent"
+                                }
+                            },
+                            "border": {
+                                "color": {
+                                    "fixed": "dark-green"
+                                }
+                            },
+                            "config": {
+                                "align": "center",
+                                "color": {
+                                    "fixed": "rgb(204, 204, 220)"
+                                },
+                                "size": 16,
+                                "text": {
+                                    "fixed": "99th percentile response (ms)"
+                                },
+                                "valign": "middle"
+                            },
+                            "constraint": {
+                                "horizontal": "left",
+                                "vertical": "top"
+                            },
+                            "name": "Element 13",
+                            "placement": {
+                                "height": 25,
+                                "left": 124,
+                                "top": 57,
+                                "width": 270
+                            },
+                            "type": "text"
+                        },
+                        {
+                            "background": {
+                                "color": {
+                                    "fixed": "transparent"
+                                }
+                            },
+                            "border": {
+                                "color": {
+                                    "fixed": "dark-green"
+                                }
+                            },
+                            "config": {
+                                "align": "center",
+                                "color": {
+                                    "fixed": "rgb(204, 204, 220)"
+                                },
+                                "size": 16,
+                                "text": {
+                                    "fixed": "99th percentile response (ms)"
+                                },
+                                "valign": "middle"
+                            },
+                            "connections": [],
+                            "constraint": {
+                                "horizontal": "left",
+                                "vertical": "top"
+                            },
+                            "name": "Element 14",
+                            "placement": {
+                                "height": 11,
+                                "left": 136,
+                                "top": 351,
+                                "width": 237
+                            },
+                            "type": "text"
+                        },
+                        {
+                            "background": {
+                                "color": {
+                                    "fixed": "transparent"
+                                }
+                            },
+                            "border": {
+                                "color": {
+                                    "fixed": "dark-green"
+                                }
+                            },
+                            "config": {
+                                "type": "Single"
+                            },
+                            "connections": [],
+                            "constraint": {
+                                "horizontal": "left",
+                                "vertical": "top"
+                            },
+                            "name": "Element 15",
+                            "placement": {
+                                "height": 100,
+                                "left": 551,
+                                "top": 97,
+                                "width": 100
+                            },
+                            "type": "server"
+                        },
+                        {
+                            "background": {
+                                "color": {
+                                    "fixed": "transparent"
+                                }
+                            },
+                            "border": {
+                                "color": {
+                                    "fixed": "dark-green"
+                                }
+                            },
+                            "config": {
+                                "align": "center",
+                                "color": {
+                                    "fixed": "rgb(204, 204, 220)"
+                                },
+                                "size": 16,
+                                "text": {
+                                    "fixed": "Kafka"
+                                },
+                                "valign": "middle"
+                            },
+                            "constraint": {
+                                "horizontal": "left",
+                                "vertical": "top"
+                            },
+                            "name": "Element 16",
+                            "placement": {
+                                "height": 50,
+                                "left": 551,
+                                "top": 206,
+                                "width": 100
+                            },
+                            "type": "text"
+                        },
+                        {
+                            "background": {
+                                "color": {
+                                    "field": "{__name__=\"kafka_producer_request_latency_avg\", client_id=\"producer-1\", instance=\"producer-slow:8080\", job=\"kafka-producer-slow\", kafka_version=\"3.6.2\", spring_id=\"kafkaProducerFactory.producer-1\"}",
+                                    "fixed": "#D9D9D9"
+                                }
+                            },
+                            "border": {
+                                "color": {
+                                    "fixed": "dark-green"
+                                }
+                            },
+                            "config": {
+                                "align": "center",
+                                "color": {
+                                    "fixed": "#000000"
+                                },
+                                "size": 20,
+                                "text": {
+                                    "field": "{__name__=\"kafka_producer_request_latency_avg\", client_id=\"producer-1\", instance=\"producer-slow:8080\", job=\"kafka-producer-slow\", kafka_version=\"3.6.2\", spring_id=\"kafkaProducerFactory.producer-1\"}",
+                                    "fixed": "",
+                                    "mode": "field"
+                                },
+                                "valign": "middle"
+                            },
+                            "constraint": {
+                                "horizontal": "left",
+                                "vertical": "top"
+                            },
+                            "name": "Element 17",
+                            "placement": {
+                                "height": 50,
+                                "left": 285,
+                                "top": 122,
+                                "width": 69
+                            },
+                            "type": "metric-value"
+                        },
+                        {
+                            "background": {
+                                "color": {
+                                    "field": "{__name__=\"kafka_producer_request_latency_avg\", client_id=\"producer-1\", instance=\"producer:8080\", job=\"kafka-producer\", kafka_version=\"3.6.2\", spring_id=\"kafkaProducerFactory.producer-1\"}",
+                                    "fixed": "#D9D9D9"
+                                }
+                            },
+                            "border": {
+                                "color": {
+                                    "fixed": "dark-green"
+                                }
+                            },
+                            "config": {
+                                "align": "center",
+                                "color": {
+                                    "fixed": "#000000"
+                                },
+                                "size": 20,
+                                "text": {
+                                    "field": "{__name__=\"kafka_producer_request_latency_avg\", client_id=\"producer-1\", instance=\"producer:8080\", job=\"kafka-producer\", kafka_version=\"3.6.2\", spring_id=\"kafkaProducerFactory.producer-1\"}",
+                                    "fixed": "",
+                                    "mode": "field"
+                                },
+                                "valign": "middle"
+                            },
+                            "constraint": {
+                                "horizontal": "left",
+                                "vertical": "top"
+                            },
+                            "name": "Element 18",
+                            "placement": {
+                                "height": 50,
+                                "left": 285,
+                                "top": 256,
+                                "width": 87
+                            },
+                            "type": "metric-value"
+                        },
+                        {
+                            "background": {
+                                "color": {
+                                    "fixed": "transparent"
+                                }
+                            },
+                            "border": {
+                                "color": {
+                                    "fixed": "dark-green"
+                                }
+                            },
+                            "config": {
+                                "type": "Single"
+                            },
+                            "connections": [
+                                {
+                                    "color": {
+                                        "fixed": "rgb(204, 204, 220)"
+                                    },
+                                    "path": "straight",
+                                    "size": {
+                                        "fixed": 2,
+                                        "max": 10,
+                                        "min": 1
+                                    },
+                                    "source": {
+                                        "x": 1,
+                                        "y": -1
+                                    },
+                                    "target": {
+                                        "x": -0.795999755859375,
+                                        "y": 0.43600006103515626
+                                    },
+                                    "targetName": "Element 15"
+                                }
+                            ],
+                            "constraint": {
+                                "horizontal": "left",
+                                "vertical": "top"
+                            },
+                            "name": "Element 19",
+                            "placement": {
+                                "height": 100,
+                                "left": 38,
+                                "top": 26,
+                                "width": 100
+                            },
+                            "type": "server"
+                        },
+                        {
+                            "background": {
+                                "color": {
+                                    "field": "{code_function=\"pushDataToWebSocket\", code_namespace=\"com.example.demo.scheduling.WebSocketScheduler\", error=\"none\", exception=\"none\", instance=\"websocket:8080\", job=\"websocket\", outcome=\"SUCCESS\"}",
+                                    "fixed": "#D9D9D9"
+                                }
+                            },
+                            "border": {
+                                "color": {
+                                    "fixed": "dark-green"
+                                }
+                            },
+                            "config": {
+                                "align": "center",
+                                "color": {
+                                    "fixed": "#000000"
+                                },
+                                "size": 20,
+                                "text": {
+                                    "field": "{code_function=\"pushDataToWebSocket\", code_namespace=\"com.example.demo.scheduling.WebSocketScheduler\", error=\"none\", exception=\"none\", instance=\"websocket:8080\", job=\"websocket\", outcome=\"SUCCESS\"}",
+                                    "fixed": "",
+                                    "mode": "field"
+                                },
+                                "valign": "middle"
+                            },
+                            "constraint": {
+                                "horizontal": "left",
+                                "vertical": "top"
+                            },
+                            "name": "Element 20",
+                            "placement": {
+                                "height": 50,
+                                "left": 1026,
+                                "top": 39,
+                                "width": 120
+                            },
+                            "type": "metric-value"
+                        }
+                    ],
+                    "name": "Element 1715112287747",
+                    "placement": {
+                        "height": 100,
+                        "left": 0,
+                        "top": 0,
+                        "width": 100
+                    },
+                    "type": "frame"
+                },
+                "showAdvancedTypes": false
+            },
+            "pluginVersion": "10.4.2",
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "editorMode": "code",
+                    "expr": "http_server_requests_seconds{uri=\"/kafka/publish\",  job=\"kafka-producer\", status=\"200\", quantile=\"0.99\"} * 1000",
+                    "instant": false,
+                    "legendFormat": "__auto",
+                    "range": true,
+                    "refId": "99th percentile kafka producer"
+                },
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "editorMode": "code",
+                    "expr": "http_server_requests_seconds{uri=\"/kafka/publish\", job=\"kafka-producer-slow\", outcome=\"SUCCESS\",  quantile=\"0.99\"} * 1000",
+                    "hide": false,
+                    "instant": false,
+                    "legendFormat": "__auto",
+                    "range": true,
+                    "refId": "99th percentile kafka producer slow"
+                },
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "editorMode": "code",
+                    "expr": "kafka_producer_request_latency_avg{job=\"kafka-producer\"}",
+                    "hide": false,
+                    "instant": false,
+                    "legendFormat": "__auto",
+                    "range": true,
+                    "refId": "kafka_producer_request_latency_avg (fast)"
+                },
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "editorMode": "code",
+                    "expr": "kafka_producer_request_latency_avg{job=\"kafka-producer-slow\"}",
+                    "hide": false,
+                    "instant": false,
+                    "legendFormat": "__auto",
+                    "range": true,
+                    "refId": "kafka_producer_request_latency_avg (slow)"
+                },
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "editorMode": "code",
+                    "expr": "tasks_scheduled_execution_seconds_sum/tasks_scheduled_execution_seconds_count",
+                    "hide": false,
+                    "instant": false,
+                    "legendFormat": "__auto",
+                    "range": true,
+                    "refId": "Time to publish to websocket"
+                }
+            ],
+            "type": "canvas"
+        },
+        {
+            "collapsed": false,
+            "gridPos": {
+                "h": 1,
+                "w": 24,
+                "x": 0,
+                "y": 14
+            },
+            "id": 3,
+            "panels": [],
+            "title": "User Journey (Fast)",
+            "type": "row"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "color": {
+                        "mode": "palette-classic"
+                    },
+                    "custom": {
+                        "axisBorderShow": false,
+                        "axisCenteredZero": false,
+                        "axisColorMode": "text",
+                        "axisLabel": "",
+                        "axisPlacement": "auto",
+                        "barAlignment": 0,
+                        "drawStyle": "line",
+                        "fillOpacity": 0,
+                        "gradientMode": "none",
+                        "hideFrom": {
+                            "legend": false,
+                            "tooltip": false,
+                            "viz": false
+                        },
+                        "insertNulls": false,
+                        "lineInterpolation": "linear",
+                        "lineWidth": 1,
+                        "pointSize": 5,
+                        "scaleDistribution": {
+                            "type": "linear"
+                        },
+                        "showPoints": "auto",
+                        "spanNulls": false,
+                        "stacking": {
+                            "group": "A",
+                            "mode": "none"
+                        },
+                        "thresholdsStyle": {
+                            "mode": "off"
+                        }
+                    },
+                    "mappings": [],
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "green",
+                                "value": null
+                            },
+                            {
+                                "color": "red",
+                                "value": 80
+                            }
+                        ]
+                    },
+                    "unit": "ms"
+                },
+                "overrides": []
+            },
+            "gridPos": {
+                "h": 8,
+                "w": 7,
+                "x": 1,
+                "y": 15
+            },
+            "id": 1,
+            "options": {
+                "legend": {
+                    "calcs": [],
+                    "displayMode": "list",
+                    "placement": "bottom",
+                    "showLegend": true
+                },
+                "tooltip": {
+                    "mode": "single",
+                    "sort": "none"
+                }
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "editorMode": "code",
+                    "expr": "sum(http_server_requests_seconds_sum{uri=\"/kafka/publish\",  job=\"kafka-producer\"}) / sum(http_server_requests_seconds_count{uri=\"/kafka/publish\",  job=\"kafka-producer\"})",
+                    "instant": false,
+                    "legendFormat": "__auto",
+                    "range": true,
+                    "refId": "A"
+                }
+            ],
+            "title": "Average HTTP Response Time (ms)",
+            "type": "timeseries"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "color": {
+                        "mode": "palette-classic"
+                    },
+                    "custom": {
+                        "axisBorderShow": false,
+                        "axisCenteredZero": false,
+                        "axisColorMode": "text",
+                        "axisLabel": "",
+                        "axisPlacement": "auto",
+                        "barAlignment": 0,
+                        "drawStyle": "line",
+                        "fillOpacity": 0,
+                        "gradientMode": "none",
+                        "hideFrom": {
+                            "legend": false,
+                            "tooltip": false,
+                            "viz": false
+                        },
+                        "insertNulls": false,
+                        "lineInterpolation": "linear",
+                        "lineWidth": 1,
+                        "pointSize": 5,
+                        "scaleDistribution": {
+                            "type": "linear"
+                        },
+                        "showPoints": "auto",
+                        "spanNulls": false,
+                        "stacking": {
+                            "group": "A",
+                            "mode": "none"
+                        },
+                        "thresholdsStyle": {
+                            "mode": "off"
+                        }
+                    },
+                    "mappings": [],
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "green",
+                                "value": null
+                            },
+                            {
+                                "color": "red",
+                                "value": 80
+                            }
+                        ]
+                    },
+                    "unit": "ms"
+                },
+                "overrides": []
+            },
+            "gridPos": {
+                "h": 8,
+                "w": 7,
+                "x": 9,
+                "y": 15
+            },
+            "id": 4,
+            "options": {
+                "legend": {
+                    "calcs": [],
+                    "displayMode": "list",
+                    "placement": "bottom",
+                    "showLegend": true
+                },
+                "tooltip": {
+                    "mode": "single",
+                    "sort": "none"
+                }
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "editorMode": "code",
+                    "expr": "sum(http_server_requests_seconds{uri=\"/kafka/publish\",  job=\"kafka-producer\", quantile=\"0.99\"})",
+                    "instant": false,
+                    "legendFormat": "__auto",
+                    "range": true,
+                    "refId": "A"
+                }
+            ],
+            "title": "HTTP Response Time 99th Percentile (ms)",
+            "type": "timeseries"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "color": {
+                        "mode": "palette-classic"
+                    },
+                    "custom": {
+                        "axisBorderShow": false,
+                        "axisCenteredZero": false,
+                        "axisColorMode": "text",
+                        "axisLabel": "",
+                        "axisPlacement": "auto",
+                        "barAlignment": 0,
+                        "drawStyle": "line",
+                        "fillOpacity": 0,
+                        "gradientMode": "none",
+                        "hideFrom": {
+                            "legend": false,
+                            "tooltip": false,
+                            "viz": false
+                        },
+                        "insertNulls": false,
+                        "lineInterpolation": "linear",
+                        "lineWidth": 1,
+                        "pointSize": 5,
+                        "scaleDistribution": {
+                            "type": "linear"
+                        },
+                        "showPoints": "auto",
+                        "spanNulls": false,
+                        "stacking": {
+                            "group": "A",
+                            "mode": "none"
+                        },
+                        "thresholdsStyle": {
+                            "mode": "off"
+                        }
+                    },
+                    "mappings": [],
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "green",
+                                "value": null
+                            },
+                            {
+                                "color": "red",
+                                "value": 80
+                            }
+                        ]
+                    },
+                    "unit": "ms"
+                },
+                "overrides": []
+            },
+            "gridPos": {
+                "h": 8,
+                "w": 7,
+                "x": 17,
+                "y": 15
+            },
+            "id": 11,
+            "options": {
+                "legend": {
+                    "calcs": [],
+                    "displayMode": "list",
+                    "placement": "bottom",
+                    "showLegend": true
+                },
+                "tooltip": {
+                    "mode": "single",
+                    "sort": "none"
+                }
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "editorMode": "code",
+                    "expr": "sum(http_server_requests_seconds{uri=\"/kafka/publish\",  job=\"kafka-producer\", quantile=\"0.95\"})",
+                    "instant": false,
+                    "legendFormat": "__auto",
+                    "range": true,
+                    "refId": "A"
+                }
+            ],
+            "title": "HTTP Response Time 95th Percentile (ms)",
+            "type": "timeseries"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "color": {
+                        "mode": "palette-classic"
+                    },
+                    "custom": {
+                        "axisBorderShow": false,
+                        "axisCenteredZero": false,
+                        "axisColorMode": "text",
+                        "axisLabel": "",
+                        "axisPlacement": "auto",
+                        "barAlignment": 0,
+                        "drawStyle": "line",
+                        "fillOpacity": 0,
+                        "gradientMode": "none",
+                        "hideFrom": {
+                            "legend": false,
+                            "tooltip": false,
+                            "viz": false
+                        },
+                        "insertNulls": false,
+                        "lineInterpolation": "linear",
+                        "lineWidth": 1,
+                        "pointSize": 5,
+                        "scaleDistribution": {
+                            "type": "linear"
+                        },
+                        "showPoints": "auto",
+                        "spanNulls": false,
+                        "stacking": {
+                            "group": "A",
+                            "mode": "none"
+                        },
+                        "thresholdsStyle": {
+                            "mode": "off"
+                        }
+                    },
+                    "mappings": [],
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "green",
+                                "value": null
+                            },
+                            {
+                                "color": "red",
+                                "value": 80
+                            }
+                        ]
+                    },
+                    "unit": "percentunit"
+                },
+                "overrides": []
+            },
+            "gridPos": {
+                "h": 8,
+                "w": 7,
+                "x": 1,
+                "y": 23
+            },
+            "id": 10,
+            "options": {
+                "legend": {
+                    "calcs": [],
+                    "displayMode": "list",
+                    "placement": "bottom",
+                    "showLegend": true
+                },
+                "tooltip": {
+                    "mode": "single",
+                    "sort": "none"
+                }
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "editorMode": "code",
+                    "expr": "sum(http_server_requests_seconds_count{outcome=\"SERVER_ERROR\"}) / sum(http_server_requests_seconds_count{outcome=\"SUCCESS\"})",
+                    "instant": false,
+                    "legendFormat": "__auto",
+                    "range": true,
+                    "refId": "A"
+                }
+            ],
+            "title": "Error Ratio %",
+            "type": "timeseries"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "color": {
+                        "mode": "palette-classic"
+                    },
+                    "custom": {
+                        "axisBorderShow": false,
+                        "axisCenteredZero": false,
+                        "axisColorMode": "text",
+                        "axisLabel": "",
+                        "axisPlacement": "auto",
+                        "barAlignment": 0,
+                        "drawStyle": "line",
+                        "fillOpacity": 0,
+                        "gradientMode": "none",
+                        "hideFrom": {
+                            "legend": false,
+                            "tooltip": false,
+                            "viz": false
+                        },
+                        "insertNulls": false,
+                        "lineInterpolation": "linear",
+                        "lineWidth": 1,
+                        "pointSize": 5,
+                        "scaleDistribution": {
+                            "type": "linear"
+                        },
+                        "showPoints": "auto",
+                        "spanNulls": false,
+                        "stacking": {
+                            "group": "A",
+                            "mode": "none"
+                        },
+                        "thresholdsStyle": {
+                            "mode": "off"
+                        }
+                    },
+                    "mappings": [],
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "green",
+                                "value": null
+                            },
+                            {
+                                "color": "red",
+                                "value": 80
+                            }
+                        ]
+                    }
+                },
+                "overrides": [
+                    {
+                        "__systemRef": "hideSeriesFrom",
+                        "matcher": {
+                            "id": "byNames",
+                            "options": {
+                                "mode": "exclude",
+                                "names": [
+                                    "{error=\"none\", exception=\"none\", instance=\"producer:8080\", job=\"kafka-producer\", method=\"GET\", outcome=\"SUCCESS\", status=\"200\", uri=\"/kafka/publish\"}"
+                                ],
+                                "prefix": "All except:",
+                                "readOnly": true
+                            }
+                        },
+                        "properties": [
+                            {
+                                "id": "custom.hideFrom",
+                                "value": {
+                                    "legend": false,
+                                    "tooltip": false,
+                                    "viz": true
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            "gridPos": {
+                "h": 8,
+                "w": 7,
+                "x": 9,
+                "y": 23
+            },
+            "id": 9,
+            "options": {
+                "legend": {
+                    "calcs": [],
+                    "displayMode": "list",
+                    "placement": "bottom",
+                    "showLegend": true
+                },
+                "tooltip": {
+                    "mode": "single",
+                    "sort": "none"
+                }
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "editorMode": "code",
+                    "expr": "rate(http_server_requests_seconds_count{job=\"kafka-producer\", uri=\"/kafka/publish\"}[$__interval])",
+                    "instant": false,
+                    "legendFormat": "__auto",
+                    "range": true,
+                    "refId": "A"
+                }
+            ],
+            "title": "Rate",
+            "type": "timeseries"
+        },
+        {
+            "collapsed": false,
+            "gridPos": {
+                "h": 1,
+                "w": 24,
+                "x": 0,
+                "y": 31
+            },
+            "id": 2,
+            "panels": [],
+            "title": "User Journey (Slow)",
+            "type": "row"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "color": {
+                        "mode": "palette-classic"
+                    },
+                    "custom": {
+                        "axisBorderShow": false,
+                        "axisCenteredZero": false,
+                        "axisColorMode": "text",
+                        "axisLabel": "",
+                        "axisPlacement": "auto",
+                        "barAlignment": 0,
+                        "drawStyle": "line",
+                        "fillOpacity": 0,
+                        "gradientMode": "none",
+                        "hideFrom": {
+                            "legend": false,
+                            "tooltip": false,
+                            "viz": false
+                        },
+                        "insertNulls": false,
+                        "lineInterpolation": "linear",
+                        "lineWidth": 1,
+                        "pointSize": 5,
+                        "scaleDistribution": {
+                            "type": "linear"
+                        },
+                        "showPoints": "auto",
+                        "spanNulls": false,
+                        "stacking": {
+                            "group": "A",
+                            "mode": "none"
+                        },
+                        "thresholdsStyle": {
+                            "mode": "off"
+                        }
+                    },
+                    "mappings": [],
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "green",
+                                "value": null
+                            },
+                            {
+                                "color": "red",
+                                "value": 80
+                            }
+                        ]
+                    },
+                    "unit": "seconds"
+                },
+                "overrides": [
+                    {
+                        "__systemRef": "hideSeriesFrom",
+                        "matcher": {
+                            "id": "byNames",
+                            "options": {
+                                "mode": "exclude",
+                                "names": [
+                                    "{error=\"none\", exception=\"none\", instance=\"producer-slow:8080\", job=\"kafka-producer-slow\", method=\"GET\", outcome=\"SUCCESS\", status=\"200\", uri=\"/kafka/publish\"}"
+                                ],
+                                "prefix": "All except:",
+                                "readOnly": true
+                            }
+                        },
+                        "properties": [
+                            {
+                                "id": "custom.hideFrom",
+                                "value": {
+                                    "legend": false,
+                                    "tooltip": false,
+                                    "viz": true
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            "gridPos": {
+                "h": 8,
+                "w": 7,
+                "x": 1,
+                "y": 32
+            },
+            "id": 6,
+            "options": {
+                "legend": {
+                    "calcs": [],
+                    "displayMode": "list",
+                    "placement": "bottom",
+                    "showLegend": true
+                },
+                "tooltip": {
+                    "mode": "single",
+                    "sort": "none"
+                }
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "editorMode": "code",
+                    "expr": "http_server_requests_seconds_sum{uri=\"/kafka/publish\",  job=\"kafka-producer-slow\"} / (http_server_requests_seconds_count{uri=\"/kafka/publish\",  job=\"kafka-producer-slow\"})",
+                    "instant": false,
+                    "legendFormat": "__auto",
+                    "range": true,
+                    "refId": "A"
+                }
+            ],
+            "title": "Average HTTP Response Time (sec)",
+            "type": "timeseries"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "color": {
+                        "mode": "palette-classic"
+                    },
+                    "custom": {
+                        "axisBorderShow": false,
+                        "axisCenteredZero": false,
+                        "axisColorMode": "text",
+                        "axisLabel": "",
+                        "axisPlacement": "auto",
+                        "barAlignment": 0,
+                        "drawStyle": "line",
+                        "fillOpacity": 0,
+                        "gradientMode": "none",
+                        "hideFrom": {
+                            "legend": false,
+                            "tooltip": false,
+                            "viz": false
+                        },
+                        "insertNulls": false,
+                        "lineInterpolation": "linear",
+                        "lineWidth": 1,
+                        "pointSize": 5,
+                        "scaleDistribution": {
+                            "type": "linear"
+                        },
+                        "showPoints": "auto",
+                        "spanNulls": false,
+                        "stacking": {
+                            "group": "A",
+                            "mode": "none"
+                        },
+                        "thresholdsStyle": {
+                            "mode": "off"
+                        }
+                    },
+                    "mappings": [],
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "green",
+                                "value": null
+                            }
+                        ]
+                    },
+                    "unit": "s"
+                },
+                "overrides": [
+                    {
+                        "__systemRef": "hideSeriesFrom",
+                        "matcher": {
+                            "id": "byNames",
+                            "options": {
+                                "mode": "exclude",
+                                "names": [
+                                    "{__name__=\"http_server_requests_seconds\", error=\"none\", exception=\"none\", instance=\"producer-slow:8080\", job=\"kafka-producer-slow\", method=\"GET\", outcome=\"SUCCESS\", quantile=\"0.99\", status=\"200\", uri=\"/kafka/publish\"}"
+                                ],
+                                "prefix": "All except:",
+                                "readOnly": true
+                            }
+                        },
+                        "properties": [
+                            {
+                                "id": "custom.hideFrom",
+                                "value": {
+                                    "legend": false,
+                                    "tooltip": false,
+                                    "viz": true
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            "gridPos": {
+                "h": 8,
+                "w": 7,
+                "x": 9,
+                "y": 32
+            },
+            "id": 7,
+            "options": {
+                "legend": {
+                    "calcs": [],
+                    "displayMode": "list",
+                    "placement": "bottom",
+                    "showLegend": true
+                },
+                "tooltip": {
+                    "mode": "single",
+                    "sort": "none"
+                }
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "editorMode": "code",
+                    "expr": "http_server_requests_seconds{uri=\"/kafka/publish\",  job=\"kafka-producer-slow\", quantile=\"0.99\"}",
+                    "instant": false,
+                    "legendFormat": "__auto",
+                    "range": true,
+                    "refId": "A"
+                }
+            ],
+            "title": "HTTP Response Time 99th Percentile (sec)",
+            "type": "timeseries"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "color": {
+                        "mode": "palette-classic"
+                    },
+                    "custom": {
+                        "axisBorderShow": false,
+                        "axisCenteredZero": false,
+                        "axisColorMode": "text",
+                        "axisLabel": "",
+                        "axisPlacement": "auto",
+                        "barAlignment": 0,
+                        "drawStyle": "line",
+                        "fillOpacity": 0,
+                        "gradientMode": "none",
+                        "hideFrom": {
+                            "legend": false,
+                            "tooltip": false,
+                            "viz": false
+                        },
+                        "insertNulls": false,
+                        "lineInterpolation": "linear",
+                        "lineWidth": 1,
+                        "pointSize": 5,
+                        "scaleDistribution": {
+                            "type": "linear"
+                        },
+                        "showPoints": "auto",
+                        "spanNulls": false,
+                        "stacking": {
+                            "group": "A",
+                            "mode": "none"
+                        },
+                        "thresholdsStyle": {
+                            "mode": "off"
+                        }
+                    },
+                    "mappings": [],
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "green",
+                                "value": null
+                            },
+                            {
+                                "color": "red",
+                                "value": 80
+                            }
+                        ]
+                    },
+                    "unit": "s"
+                },
+                "overrides": [
+                    {
+                        "__systemRef": "hideSeriesFrom",
+                        "matcher": {
+                            "id": "byNames",
+                            "options": {
+                                "mode": "exclude",
+                                "names": [
+                                    "{__name__=\"http_server_requests_seconds\", error=\"none\", exception=\"none\", instance=\"producer-slow:8080\", job=\"kafka-producer-slow\", method=\"GET\", outcome=\"SUCCESS\", quantile=\"0.95\", status=\"200\", uri=\"/kafka/publish\"}"
+                                ],
+                                "prefix": "All except:",
+                                "readOnly": true
+                            }
+                        },
+                        "properties": [
+                            {
+                                "id": "custom.hideFrom",
+                                "value": {
+                                    "legend": false,
+                                    "tooltip": false,
+                                    "viz": true
+                                }
+                            }
+                        ]
+                    }
+                ]
+            },
+            "gridPos": {
+                "h": 8,
+                "w": 7,
+                "x": 17,
+                "y": 32
+            },
+            "id": 8,
+            "options": {
+                "legend": {
+                    "calcs": [],
+                    "displayMode": "list",
+                    "placement": "bottom",
+                    "showLegend": true
+                },
+                "tooltip": {
+                    "mode": "single",
+                    "sort": "none"
+                }
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "editorMode": "code",
+                    "expr": "http_server_requests_seconds{uri=\"/kafka/publish\",  job=\"kafka-producer-slow\", quantile=\"0.95\"}",
+                    "instant": false,
+                    "legendFormat": "__auto",
+                    "range": true,
+                    "refId": "A"
+                }
+            ],
+            "title": "HTTP Response Time 95th Percentile (sec)",
+            "type": "timeseries"
+        }
+    ],
+    "refresh": "",
+    "schemaVersion": 39,
+    "tags": [],
+    "templating": {
+        "list": []
+    },
+    "time": {
+        "from": "now-1h",
+        "to": "now"
+    },
+    "timepicker": {},
+    "timezone": "",
+    "title": "User Journeys Demo",
+    "uid": "e388cef6-842e-4393-80be-e5fd93f7cc16",
+    "version": 1,
+    "weekStart": ""
+}

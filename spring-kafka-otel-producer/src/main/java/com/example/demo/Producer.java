@@ -17,15 +17,8 @@ public class Producer {
 	private KafkaTemplate<String, String> kafkaTemplate;
 
 	public void sendMessage(String message) {
-		logger.info("Producing message " + message + " to topic " + TOPIC);
-
+		logger.info("Producing message {} to topic {}", message, TOPIC);
 		ProducerRecord<String, String> kafkaMessageRecord = new ProducerRecord<>(TOPIC, "", message);
-		int messageSize = kafkaMessageRecord.headers().toArray().length +
-				kafkaMessageRecord.key().getBytes().length +
-				kafkaMessageRecord.value().getBytes().length;
-
-		logger.info("Message size: " + messageSize + " bytes");
-
 		this.kafkaTemplate.send(kafkaMessageRecord);
 	}
 }
