@@ -19,7 +19,6 @@ public class KafkaMessage {
 
 	private String topic;
 	private String messageBody;
-	// private long timestamp;
 
 	public String getTopic() {
 		return this.topic;
@@ -28,10 +27,4 @@ public class KafkaMessage {
 	public String getMessageBody() {
 		return this.messageBody;
 	}
-
-	/*
-	 * public long getTimestamp() {
-	 * return this.timestamp;
-	 * }
-	 */
 }
