@@ -1,4 +1,4 @@
-var socket = new SockJS('http://localhost:8484/ws');
+var socket = new SockJS('http://localhost:8093/ws');
 var stompClient = Stomp.over(socket);
 
 stompClient.connect({}, function (frame) {

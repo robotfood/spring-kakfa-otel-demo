@@ -8,4 +8,4 @@ RUN wget https://github.com/open-telemetry/opentelemetry-java-instrumentation/re
 
 EXPOSE 8080
 
-CMD ["java", "-Dotel.service.name=websocket", "-Dotel.exporter.otlp.endpoint=http://otel-collector:4317", "-javaagent:./opentelemetry-javaagent.jar", "-jar", "app.jar"]
+CMD ["java", "-javaagent:./opentelemetry-javaagent.jar", "-jar", "app.jar"]
