@@ -28,3 +28,15 @@ datasources:
     httpMethod: GET
     serviceMap:
       datasourceUid: prometheus
+
+- name: Loki  # New Loki datasource
+  type: loki  # Specify type as loki
+  access: proxy
+  orgId: 1
+  url: http://loki:3100 # Replace with your Loki server details
+  basicAuth: false  # Change to true if using basic authentication
+  isDefault: false
+  version: 1
+  editable: false
+  jsonData:
+    httpMethod: GET

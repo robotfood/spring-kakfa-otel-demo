@@ -8,11 +8,30 @@ exporters:
     endpoint: tempo:4317
     tls:
       insecure: true
+  loki:
+    endpoint: http://loki:3100/loki/api/v1/push
 processors:
-  batch:
+  filter/ottl:
+    error_mode: ignore
+    traces:
+      span:
+        - 'attributes["Service"] == "CockroachDB"'
+        - 'resource.attributes["service.name"] == "CockroachDB"'
+        - 'attributes["http.route"] == "/actuator/prometheus"'
+
+        # - 'resource.attributes["host.name"] == "localhost"'
+        # - 'name == "app_3"'
 service:
   pipelines:
     traces:
       receivers: [otlp]
-      processors: [batch]
+      processors:
+        # Apply the filter processor first
+        - filter/ottl
+        # Then apply the batch processor
+        # - batch
       exporters: [otlp]
+    logs:
+      receivers: [otlp]
+      exporters: [loki]
+

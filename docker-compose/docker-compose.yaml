@@ -4,7 +4,6 @@ services:
     environment:
       - OTEL_SERVICE_NAME=producer
       - OTEL_METRICS_EXPORTER=none
-      - OTEL_LOGS_EXPORTER=none
       - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
     build: ../spring-kafka-otel-producer
     deploy:
@@ -19,7 +18,6 @@ services:
     environment:
       - OTEL_SERVICE_NAME=producer-slow
       - OTEL_METRICS_EXPORTER=none
-      - OTEL_LOGS_EXPORTER=none
       - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
     build: ../spring-kafka-otel-producer
     deploy:
@@ -108,7 +106,8 @@ services:
       - roach
     command:
       - --config.file=/etc/prometheus.yaml
-      - --storage.tsdb.retention.time=1w
+      - --storage.tsdb.retention.time=3d
+      - --web.enable-remote-write-receiver
     volumes:
       - ./shared/prometheus.yaml:/etc/prometheus.yaml
     ports:
@@ -128,6 +127,15 @@ services:
       - "3000:3000"
     depends_on:
     - prometheus
+  loki:
+    image: grafana/loki:latest
+    volumes:
+      - ./loki-data:/loki/chunks # Persistent storage for logs (optional)
+      - ./loki-config.yaml:/loki-config.yaml
+    ports:
+      - 3100:3100 # Loki server port
+    command:
+      - -config.file=/loki-config.yaml
   zookeeper:
     image: confluentinc/cp-zookeeper:7.5.3
     environment:

@@ -2,19 +2,17 @@ server:
   http_listen_port: 3200
 
 distributor:
-  receivers:                           # this configuration will listen on all ports and protocols that tempo is capable of.
-    jaeger:                            # the receives all come from the OpenTelemetry collector.  more configuration information can
-      protocols:                       # be found there: https://github.com/open-telemetry/opentelemetry-collector/tree/main/receiver
-        thrift_http:                   #
-        grpc:                          # for a production deployment you should only enable the receivers you need!
-        thrift_binary:
-        thrift_compact:
-    zipkin:
+  receivers:                          
+    # jaeger:                           
+    #   protocols:                      
+    #     thrift_http:                  
+    #     grpc:                         
+    #     thrift_binary:
+    #     thrift_compact:
     otlp:
       protocols:
         http:
         grpc:
-    opencensus:
 
 ingester:
   max_block_duration: 5m               # cut the headblock when this much time passes. this is being set for demo purposes and should probably be left alone normally
@@ -24,6 +22,11 @@ compactor:
     block_retention: 1h                # overall Tempo trace retention. set for demo purposes
 
 metrics_generator:
+  processor:
+    service_graphs:
+      enable_client_server_prefix: false
+    span_metrics:
+      enable_target_info: true
   registry:
     external_labels:
       source: tempo
@@ -43,4 +46,4 @@ storage:
       path: /tmp/tempo/blocks
 
 overrides:
-  metrics_generator_processors: [service-graphs, span-metrics] # enables metrics generator
+  metrics_generator_processors: [service-graphs, span-metrics] 

@@ -7,7 +7,8 @@ target/
 .mvn
 docker-compose/tempo-data/
 docker-compose/cockroach-data/
-/__pycache__/
+docker-compose/loki-data/
+docker-compose/shared/locust/__pycache__/
 
 ### STS ###
 .apt_generated
