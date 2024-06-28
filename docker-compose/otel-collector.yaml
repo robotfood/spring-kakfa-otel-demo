@@ -10,7 +10,12 @@ exporters:
       insecure: true
   loki:
     endpoint: http://loki:3100/loki/api/v1/push
+  otlphttp/prometheus:
+    endpoint: "http://prometheus:9090/api/v1/otlp"
+    tls:
+      insecure: true
 processors:
+  batch:
   filter/ottl:
     error_mode: ignore
     traces:
@@ -18,7 +23,6 @@ processors:
         - 'attributes["Service"] == "CockroachDB"'
         - 'resource.attributes["service.name"] == "CockroachDB"'
         - 'attributes["http.route"] == "/actuator/prometheus"'
-
         # - 'resource.attributes["host.name"] == "localhost"'
         # - 'name == "app_3"'
 service:
@@ -31,7 +35,9 @@ service:
         # Then apply the batch processor
         # - batch
       exporters: [otlp]
+    metrics:
+      receivers: [otlp]
+      exporters: [otlphttp/prometheus]
     logs:
       receivers: [otlp]
       exporters: [loki]
-

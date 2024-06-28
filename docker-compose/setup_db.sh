@@ -13,6 +13,6 @@ $SQL -d testdb -e "CREATE TABLE kafka_message (
     timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );"
 
-$SQL -e "SET CLUSTER SETTING trace.opentelemetry.collector='otel-collector:4317';"
-$SQL -e "SET CLUSTER SETTING sql.trace.log_statement_execute=on;"
-$SQL -e "SET tracing=on;"
+# $SQL -e "SET CLUSTER SETTING trace.opentelemetry.collector='otel-collector:4317';"
+# $SQL -e "SET CLUSTER SETTING sql.trace.log_statement_execute=on;"
+# $SQL -e "SET tracing=on;"

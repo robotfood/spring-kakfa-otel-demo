@@ -32,7 +32,6 @@ services:
     environment:
       - OTEL_SERVICE_NAME=consumer
       - OTEL_METRICS_EXPORTER=none
-      - OTEL_LOGS_EXPORTER=none
       - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
     build: ../spring-kafka-otel-consumer
     deploy:
@@ -48,7 +47,6 @@ services:
     environment:
       - OTEL_SERVICE_NAME=websocket
       - OTEL_METRICS_EXPORTER=none
-      - OTEL_LOGS_EXPORTER=none
       - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
     build: ../spring-kafka-otel-websocket
     deploy:
@@ -63,7 +61,6 @@ services:
     environment:
       - OTEL_SERVICE_NAME=frontend
       - OTEL_METRICS_EXPORTER=none
-      - OTEL_LOGS_EXPORTER=none
       - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
     build: ../spring-kafka-otel-websocket-frontend
     deploy:
@@ -96,7 +93,7 @@ services:
     ports:
       - "4317" # otlp grpc
       - "14268" # jaeger ingest
-      - "3200" # tempo
+      - "3200:3200" # tempo
       - "4318" # otlp http
       - "9411" # zipkin
   prometheus:
@@ -106,8 +103,9 @@ services:
       - roach
     command:
       - --config.file=/etc/prometheus.yaml
-      - --storage.tsdb.retention.time=3d
+      - --storage.tsdb.retention.time=1d
       - --web.enable-remote-write-receiver
+      - --enable-feature=otlp-write-receiver
     volumes:
       - ./shared/prometheus.yaml:/etc/prometheus.yaml
     ports:
@@ -157,6 +155,9 @@ services:
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
       KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_OPTS: "-javaagent:/opentelemetry-javaagent.jar -Dotel.jmx.target.system='jetty,kafka-broker' -Dotel.exporter.otlp.endpoint=http://otel-collector:4318 -Dotel.service.name=kafka"
+    volumes:
+      - ./opentelemetry-javaagent.jar:/opentelemetry-javaagent.jar
   roach:
     image: cockroachdb/cockroach:v23.1.14
     command: /cockroach/cockroach.sh start-single-node --insecure

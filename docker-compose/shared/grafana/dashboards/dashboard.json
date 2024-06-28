@@ -79,10 +79,6 @@
                             "fixed": "dark-green"
                         }
                     },
-                    "constraint": {
-                        "horizontal": "left",
-                        "vertical": "top"
-                    },
                     "elements": [
                         {
                             "background": {
@@ -114,8 +110,8 @@
                             "name": "Consumer (text)",
                             "placement": {
                                 "height": 50,
-                                "left": 786,
-                                "top": 211,
+                                "left": 580,
+                                "top": 263,
                                 "width": 100
                             },
                             "type": "text"
@@ -149,11 +145,19 @@
                                         "x": -1,
                                         "y": 0
                                     },
+                                    "sourceOriginal": {
+                                        "x": 785.9999847412109,
+                                        "y": 152
+                                    },
                                     "target": {
                                         "x": 0.92,
                                         "y": -0.02
                                     },
-                                    "targetName": "Element 15"
+                                    "targetName": "Element 15",
+                                    "targetOriginal": {
+                                        "x": 646.9999847412109,
+                                        "y": 148
+                                    }
                                 },
                                 {
                                     "color": {
@@ -169,11 +173,19 @@
                                         "x": 1,
                                         "y": 0
                                     },
+                                    "sourceOriginal": {
+                                        "x": 885.9999847412109,
+                                        "y": 152
+                                    },
                                     "target": {
                                         "x": -0.88,
                                         "y": 0.02
                                     },
-                                    "targetName": "Element 7"
+                                    "targetName": "Element 7",
+                                    "targetOriginal": {
+                                        "x": 961.9999847412109,
+                                        "y": 151
+                                    }
                                 }
                             ],
                             "constraint": {
@@ -183,8 +195,8 @@
                             "name": "Consumer",
                             "placement": {
                                 "height": 100,
-                                "left": 786,
-                                "top": 102,
+                                "left": 580,
+                                "top": 164,
                                 "width": 100
                             },
                             "type": "server"
@@ -219,8 +231,8 @@
                             "name": "Kafka Producer (fast)",
                             "placement": {
                                 "height": 48,
-                                "left": 4,
-                                "top": 131,
+                                "left": -1,
+                                "top": 163,
                                 "width": 189
                             },
                             "type": "text"
@@ -289,11 +301,19 @@
                                         "x": 1,
                                         "y": 0.9999996948242188
                                     },
+                                    "sourceOriginal": {
+                                        "x": 138,
+                                        "y": 317
+                                    },
                                     "target": {
                                         "x": -0.995999755859375,
                                         "y": -0.9439999389648438
                                     },
-                                    "targetName": "Element 15"
+                                    "targetName": "Element 15",
+                                    "targetOriginal": {
+                                        "x": 551.1999969482422,
+                                        "y": 194.1999969482422
+                                    }
                                 }
                             ],
                             "constraint": {
@@ -342,8 +362,8 @@
                             "name": "Element 3",
                             "placement": {
                                 "height": 36,
-                                "left": 57,
-                                "top": 51,
+                                "left": 52,
+                                "top": 84,
                                 "width": 62
                             },
                             "type": "metric-value"
@@ -409,8 +429,8 @@
                             "name": "Element 7",
                             "placement": {
                                 "height": 100,
-                                "left": 956,
-                                "top": 102,
+                                "left": 770,
+                                "top": 164,
                                 "width": 100
                             },
                             "type": "server"
@@ -445,8 +465,8 @@
                             "name": "Element 8",
                             "placement": {
                                 "height": 50,
-                                "left": 956,
-                                "top": 211,
+                                "left": 770,
+                                "top": 263,
                                 "width": 100
                             },
                             "type": "text"
@@ -480,11 +500,19 @@
                                         "x": -1,
                                         "y": 0
                                     },
+                                    "sourceOriginal": {
+                                        "x": 1115.0000457763672,
+                                        "y": 147
+                                    },
                                     "target": {
                                         "x": 1.06,
                                         "y": 0.04
                                     },
-                                    "targetName": "Element 7"
+                                    "targetName": "Element 7",
+                                    "targetOriginal": {
+                                        "x": 1058.999984741211,
+                                        "y": 150
+                                    }
                                 }
                             ],
                             "constraint": {
@@ -494,8 +522,8 @@
                             "name": "Element 9",
                             "placement": {
                                 "height": 100,
-                                "left": 1115,
-                                "top": 97,
+                                "left": 960,
+                                "top": 161,
                                 "width": 100
                             },
                             "type": "server"
@@ -529,8 +557,8 @@
                             "name": "Element 10",
                             "placement": {
                                 "height": 50,
-                                "left": 1103,
-                                "top": 222,
+                                "left": 960,
+                                "top": 296,
                                 "width": 100
                             },
                             "type": "text"
@@ -564,11 +592,19 @@
                                         "x": -1,
                                         "y": 0
                                     },
+                                    "sourceOriginal": {
+                                        "x": 1273.0000457763672,
+                                        "y": 149
+                                    },
                                     "target": {
                                         "x": 1.02,
                                         "y": -0.06
                                     },
-                                    "targetName": "Element 9"
+                                    "targetName": "Element 9",
+                                    "targetOriginal": {
+                                        "x": 1216.0000457763672,
+                                        "y": 150
+                                    }
                                 }
                             ],
                             "constraint": {
@@ -578,8 +614,8 @@
                             "name": "Element 11",
                             "placement": {
                                 "height": 100,
-                                "left": 1273,
-                                "top": 99,
+                                "left": 1206,
+                                "top": 164,
                                 "width": 100
                             },
                             "type": "server"
@@ -613,8 +649,8 @@
                             "name": "Element 12",
                             "placement": {
                                 "height": 50,
-                                "left": 1273,
-                                "top": 206,
+                                "left": 1298,
+                                "top": 231,
                                 "width": 100
                             },
                             "type": "text"
@@ -641,6 +677,7 @@
                                 },
                                 "valign": "middle"
                             },
+                            "connections": [],
                             "constraint": {
                                 "horizontal": "left",
                                 "vertical": "top"
@@ -648,9 +685,9 @@
                             "name": "Element 13",
                             "placement": {
                                 "height": 25,
-                                "left": 124,
-                                "top": 57,
-                                "width": 270
+                                "left": 13,
+                                "top": 10,
+                                "width": 137
                             },
                             "type": "text"
                         },
@@ -683,10 +720,10 @@
                             },
                             "name": "Element 14",
                             "placement": {
-                                "height": 11,
-                                "left": 136,
-                                "top": 351,
-                                "width": 237
+                                "height": 35,
+                                "left": 28,
+                                "top": 263,
+                                "width": 121
                             },
                             "type": "text"
                         },
@@ -712,8 +749,8 @@
                             "name": "Element 15",
                             "placement": {
                                 "height": 100,
-                                "left": 551,
-                                "top": 97,
+                                "left": 323,
+                                "top": 164,
                                 "width": 100
                             },
                             "type": "server"
@@ -747,87 +784,11 @@
                             "name": "Element 16",
                             "placement": {
                                 "height": 50,
-                                "left": 551,
-                                "top": 206,
+                                "left": 323,
+                                "top": 273,
                                 "width": 100
                             },
                             "type": "text"
-                        },
-                        {
-                            "background": {
-                                "color": {
-                                    "field": "{__name__=\"kafka_producer_request_latency_avg\", client_id=\"producer-1\", instance=\"producer-slow:8080\", job=\"kafka-producer-slow\", kafka_version=\"3.6.2\", spring_id=\"kafkaProducerFactory.producer-1\"}",
-                                    "fixed": "#D9D9D9"
-                                }
-                            },
-                            "border": {
-                                "color": {
-                                    "fixed": "dark-green"
-                                }
-                            },
-                            "config": {
-                                "align": "center",
-                                "color": {
-                                    "fixed": "#000000"
-                                },
-                                "size": 20,
-                                "text": {
-                                    "field": "{__name__=\"kafka_producer_request_latency_avg\", client_id=\"producer-1\", instance=\"producer-slow:8080\", job=\"kafka-producer-slow\", kafka_version=\"3.6.2\", spring_id=\"kafkaProducerFactory.producer-1\"}",
-                                    "fixed": "",
-                                    "mode": "field"
-                                },
-                                "valign": "middle"
-                            },
-                            "constraint": {
-                                "horizontal": "left",
-                                "vertical": "top"
-                            },
-                            "name": "Element 17",
-                            "placement": {
-                                "height": 50,
-                                "left": 285,
-                                "top": 122,
-                                "width": 69
-                            },
-                            "type": "metric-value"
-                        },
-                        {
-                            "background": {
-                                "color": {
-                                    "field": "{__name__=\"kafka_producer_request_latency_avg\", client_id=\"producer-1\", instance=\"producer:8080\", job=\"kafka-producer\", kafka_version=\"3.6.2\", spring_id=\"kafkaProducerFactory.producer-1\"}",
-                                    "fixed": "#D9D9D9"
-                                }
-                            },
-                            "border": {
-                                "color": {
-                                    "fixed": "dark-green"
-                                }
-                            },
-                            "config": {
-                                "align": "center",
-                                "color": {
-                                    "fixed": "#000000"
-                                },
-                                "size": 20,
-                                "text": {
-                                    "field": "{__name__=\"kafka_producer_request_latency_avg\", client_id=\"producer-1\", instance=\"producer:8080\", job=\"kafka-producer\", kafka_version=\"3.6.2\", spring_id=\"kafkaProducerFactory.producer-1\"}",
-                                    "fixed": "",
-                                    "mode": "field"
-                                },
-                                "valign": "middle"
-                            },
-                            "constraint": {
-                                "horizontal": "left",
-                                "vertical": "top"
-                            },
-                            "name": "Element 18",
-                            "placement": {
-                                "height": 50,
-                                "left": 285,
-                                "top": 256,
-                                "width": 87
-                            },
-                            "type": "metric-value"
                         },
                         {
                             "background": {
@@ -858,11 +819,19 @@
                                         "x": 1,
                                         "y": -1
                                     },
+                                    "sourceOriginal": {
+                                        "x": 138,
+                                        "y": 126
+                                    },
                                     "target": {
                                         "x": -0.795999755859375,
                                         "y": 0.43600006103515626
                                     },
-                                    "targetName": "Element 15"
+                                    "targetName": "Element 15",
+                                    "targetOriginal": {
+                                        "x": 561.1999969482422,
+                                        "y": 125.19999694824219
+                                    }
                                 }
                             ],
                             "constraint": {
@@ -872,8 +841,8 @@
                             "name": "Element 19",
                             "placement": {
                                 "height": 100,
-                                "left": 38,
-                                "top": 26,
+                                "left": 33,
+                                "top": 59,
                                 "width": 100
                             },
                             "type": "server"
@@ -881,7 +850,7 @@
                         {
                             "background": {
                                 "color": {
-                                    "field": "{code_function=\"pushDataToWebSocket\", code_namespace=\"com.example.demo.scheduling.WebSocketScheduler\", error=\"none\", exception=\"none\", instance=\"websocket:8080\", job=\"websocket\", outcome=\"SUCCESS\"}",
+                                    "field": "kafka_consumer_fetch_manager_fetch_latency_avg",
                                     "fixed": "#D9D9D9"
                                 }
                             },
@@ -897,7 +866,7 @@
                                 },
                                 "size": 20,
                                 "text": {
-                                    "field": "{code_function=\"pushDataToWebSocket\", code_namespace=\"com.example.demo.scheduling.WebSocketScheduler\", error=\"none\", exception=\"none\", instance=\"websocket:8080\", job=\"websocket\", outcome=\"SUCCESS\"}",
+                                    "field": "kafka_consumer_fetch_manager_fetch_latency_avg",
                                     "fixed": "",
                                     "mode": "field"
                                 },
@@ -907,28 +876,202 @@
                                 "horizontal": "left",
                                 "vertical": "top"
                             },
-                            "name": "Element 20",
+                            "name": "Element 21",
                             "placement": {
                                 "height": 50,
-                                "left": 1026,
-                                "top": 39,
-                                "width": 120
+                                "left": 470,
+                                "top": 137,
+                                "width": 78
+                            },
+                            "type": "metric-value"
+                        },
+                        {
+                            "background": {
+                                "color": {
+                                    "fixed": "transparent"
+                                }
+                            },
+                            "border": {
+                                "color": {
+                                    "fixed": "dark-green"
+                                }
+                            },
+                            "config": {
+                                "align": "center",
+                                "color": {
+                                    "fixed": "rgb(204, 204, 220)"
+                                },
+                                "size": 16,
+                                "text": {
+                                    "fixed": "Kafka Consumer average fetch time (ms)"
+                                },
+                                "valign": "middle"
+                            },
+                            "connections": [],
+                            "constraint": {
+                                "horizontal": "left",
+                                "vertical": "top"
+                            },
+                            "name": "Element 22",
+                            "placement": {
+                                "height": 50,
+                                "left": 440,
+                                "top": 51,
+                                "width": 138
+                            },
+                            "type": "text"
+                        },
+                        {
+                            "background": {
+                                "color": {
+                                    "fixed": "transparent"
+                                }
+                            },
+                            "border": {
+                                "color": {
+                                    "fixed": "dark-green"
+                                }
+                            },
+                            "config": {
+                                "fill": {
+                                    "fixed": "#D9D9D9"
+                                },
+                                "path": {
+                                    "field": "",
+                                    "fixed": "img/icons/unicons/analysis.svg",
+                                    "mode": "fixed"
+                                }
+                            },
+                            "constraint": {
+                                "horizontal": "left",
+                                "vertical": "top"
+                            },
+                            "name": "Gauge",
+                            "placement": {
+                                "height": 54,
+                                "left": 219,
+                                "top": 102,
+                                "width": 46
+                            },
+                            "type": "icon"
+                        },
+                        {
+                            "background": {
+                                "color": {
+                                    "fixed": "transparent"
+                                }
+                            },
+                            "border": {
+                                "color": {
+                                    "fixed": "dark-green"
+                                }
+                            },
+                            "config": {
+                                "fill": {
+                                    "fixed": "#D9D9D9"
+                                },
+                                "path": {
+                                    "field": "",
+                                    "fixed": "img/icons/unicons/analysis.svg",
+                                    "mode": "fixed"
+                                }
+                            },
+                            "constraint": {
+                                "horizontal": "left",
+                                "vertical": "top"
+                            },
+                            "name": "Element 23",
+                            "placement": {
+                                "height": 54,
+                                "left": 208,
+                                "top": 296,
+                                "width": 46
+                            },
+                            "type": "icon"
+                        },
+                        {
+                            "background": {
+                                "color": {
+                                    "field": "{__name__=\"kafka_producer_request_rate\", client_id=\"producer-1\", instance=\"producer:8080\", job=\"kafka-producer\", kafka_version=\"3.6.2\", spring_id=\"kafkaProducerFactory.producer-1\"}",
+                                    "fixed": "#D9D9D9"
+                                }
+                            },
+                            "border": {
+                                "color": {
+                                    "fixed": "dark-green"
+                                }
+                            },
+                            "config": {
+                                "align": "center",
+                                "color": {
+                                    "fixed": "#000000"
+                                },
+                                "size": 20,
+                                "text": {
+                                    "field": "{__name__=\"kafka_producer_request_rate\", client_id=\"producer-1\", instance=\"producer:8080\", job=\"kafka-producer\", kafka_version=\"3.6.2\", spring_id=\"kafkaProducerFactory.producer-1\"}",
+                                    "fixed": "",
+                                    "mode": "field"
+                                },
+                                "valign": "middle"
+                            },
+                            "constraint": {
+                                "horizontal": "left",
+                                "vertical": "top"
+                            },
+                            "name": "Element 24",
+                            "placement": {
+                                "height": 37,
+                                "left": 211,
+                                "top": 76,
+                                "width": 63
+                            },
+                            "type": "metric-value"
+                        },
+                        {
+                            "background": {
+                                "color": {
+                                    "field": "{__name__=\"kafka_producer_request_rate\", client_id=\"producer-1\", instance=\"producer-slow:8080\", job=\"kafka-producer-slow\", kafka_version=\"3.6.2\", spring_id=\"kafkaProducerFactory.producer-1\"}",
+                                    "fixed": "#D9D9D9"
+                                }
+                            },
+                            "border": {
+                                "color": {
+                                    "fixed": "dark-green"
+                                }
+                            },
+                            "config": {
+                                "align": "center",
+                                "color": {
+                                    "fixed": "#000000"
+                                },
+                                "size": 20,
+                                "text": {
+                                    "field": "{__name__=\"kafka_producer_request_rate\", client_id=\"producer-1\", instance=\"producer-slow:8080\", job=\"kafka-producer-slow\", kafka_version=\"3.6.2\", spring_id=\"kafkaProducerFactory.producer-1\"}",
+                                    "fixed": "",
+                                    "mode": "field"
+                                },
+                                "valign": "middle"
+                            },
+                            "constraint": {
+                                "horizontal": "left",
+                                "vertical": "top"
+                            },
+                            "name": "Element 25",
+                            "placement": {
+                                "height": 50,
+                                "left": 202,
+                                "top": 339,
+                                "width": 70
                             },
                             "type": "metric-value"
                         }
                     ],
                     "name": "Element 1715112287747",
-                    "placement": {
-                        "height": 100,
-                        "left": 0,
-                        "top": 0,
-                        "width": 100
-                    },
                     "type": "frame"
                 },
                 "showAdvancedTypes": false
             },
-            "pluginVersion": "10.4.2",
+            "pluginVersion": "11.0.0",
             "targets": [
                 {
                     "datasource": {
@@ -961,25 +1104,12 @@
                         "uid": "prometheus"
                     },
                     "editorMode": "code",
-                    "expr": "kafka_producer_request_latency_avg{job=\"kafka-producer\"}",
+                    "expr": "kafka_producer_request_rate{instance=\"producer-slow:8080\"}",
                     "hide": false,
                     "instant": false,
                     "legendFormat": "__auto",
                     "range": true,
-                    "refId": "kafka_producer_request_latency_avg (fast)"
-                },
-                {
-                    "datasource": {
-                        "type": "prometheus",
-                        "uid": "prometheus"
-                    },
-                    "editorMode": "code",
-                    "expr": "kafka_producer_request_latency_avg{job=\"kafka-producer-slow\"}",
-                    "hide": false,
-                    "instant": false,
-                    "legendFormat": "__auto",
-                    "range": true,
-                    "refId": "kafka_producer_request_latency_avg (slow)"
+                    "refId": "Producer (slow) rate"
                 },
                 {
                     "datasource": {
@@ -993,6 +1123,32 @@
                     "legendFormat": "__auto",
                     "range": true,
                     "refId": "Time to publish to websocket"
+                },
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "editorMode": "code",
+                    "expr": "kafka_consumer_fetch_manager_fetch_latency_avg{client_id=\"consumer-spring-kafka-otel-consumer-1\"}",
+                    "hide": false,
+                    "instant": false,
+                    "legendFormat": "__auto",
+                    "range": true,
+                    "refId": "Consumer fetch latency avg"
+                },
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "editorMode": "code",
+                    "expr": "kafka_producer_request_rate{instance=\"producer:8080\"}",
+                    "hide": false,
+                    "instant": false,
+                    "legendFormat": "__auto",
+                    "range": true,
+                    "refId": "Producer (fast) rate"
                 }
             ],
             "type": "canvas"
@@ -1085,6 +1241,7 @@
                     "showLegend": true
                 },
                 "tooltip": {
+                    "maxHeight": 600,
                     "mode": "single",
                     "sort": "none"
                 }
@@ -1181,6 +1338,7 @@
                     "showLegend": true
                 },
                 "tooltip": {
+                    "maxHeight": 600,
                     "mode": "single",
                     "sort": "none"
                 }
@@ -1277,6 +1435,7 @@
                     "showLegend": true
                 },
                 "tooltip": {
+                    "maxHeight": 600,
                     "mode": "single",
                     "sort": "none"
                 }
@@ -1373,6 +1532,7 @@
                     "showLegend": true
                 },
                 "tooltip": {
+                    "maxHeight": 600,
                     "mode": "single",
                     "sort": "none"
                 }
@@ -1493,6 +1653,7 @@
                     "showLegend": true
                 },
                 "tooltip": {
+                    "maxHeight": 600,
                     "mode": "single",
                     "sort": "none"
                 }
@@ -1627,6 +1788,7 @@
                     "showLegend": true
                 },
                 "tooltip": {
+                    "maxHeight": 600,
                     "mode": "single",
                     "sort": "none"
                 }
@@ -1744,6 +1906,7 @@
                     "showLegend": true
                 },
                 "tooltip": {
+                    "maxHeight": 600,
                     "mode": "single",
                     "sort": "none"
                 }
@@ -1865,6 +2028,7 @@
                     "showLegend": true
                 },
                 "tooltip": {
+                    "maxHeight": 600,
                     "mode": "single",
                     "sort": "none"
                 }
@@ -1894,9 +2058,10 @@
         "list": []
     },
     "time": {
-        "from": "now-1h",
+        "from": "now-30m",
         "to": "now"
     },
+    "timeRangeUpdatedDuringEditOrView": false,
     "timepicker": {},
     "timezone": "",
     "title": "User Journeys Demo",
