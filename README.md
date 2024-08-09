@@ -60,7 +60,6 @@ mvn -pl spring-kafka-otel-consumer -am spring-boot:run -javaagent:./opentelemetr
 
 mvn -pl spring-kafka-otel-producer -am spring-boot:run
 
-
 ### Start traffic via Locust (Fast Producer)
 
 http://localhost:8088/
@@ -76,7 +75,6 @@ http://localhost:8089/
 ### Manually post a message to the Slow Producer
 
 <http://localhost:8091/kafka/publish?message=abc123&delay=5000>
-
 
 ### View the websocket GUI
 
