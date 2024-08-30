@@ -71,7 +71,7 @@ http://localhost:8089
 
 ### Manually post a message to the Fast Poducer
 
-<http://localhost:8090/kafka/publish?message=abc123>
+<ttp://localhost:8090/kafka/publish?message=abc123
 
 ### Manually post a message to the Slow Producer
 
