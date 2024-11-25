@@ -1,4 +1,8 @@
 version: "3"
+
+volumes:
+    prometheus_pyrra: {}
+
 services:
   producer:
     environment:
@@ -204,3 +208,26 @@ services:
     volumes:
       - ./shared/locust:/mnt/locust
     command: -f /mnt/locust/fast_tests.py -H http://producer:8080
+  pyrra-api:
+    image: ghcr.io/pyrra-dev/pyrra:v0.8.0
+    container_name: pyrra_api
+    restart: always
+    command:
+      - api
+      - --prometheus-url=http://prometheus:9090
+      - --prometheus-external-url=http://localhost:9090
+      - --api-url=http://pyrra-filesystem:9444
+    ports:
+      - "9099:9099"
+  pyrra-filesystem:
+    image: ghcr.io/pyrra-dev/pyrra:v0.8.0
+    user: root
+    container_name: pyrra_filesystem
+    restart: always
+    command:
+      - filesystem
+      - --prometheus-url=http://prometheus:9090
+    volumes:
+      - ./pyrra:/etc/pyrra
+      - prometheus_pyrra:/etc/prometheus/pyrra
+  

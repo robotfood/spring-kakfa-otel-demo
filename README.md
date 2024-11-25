@@ -11,6 +11,7 @@ This is a project for demonstrating observability concepts. It contains a docker
 * Zookeeper
 * Kafka
 * CockroachDB (OSS version)
+* Pyrra
 
 Currently, the non-containerized components are:
 
