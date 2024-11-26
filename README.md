@@ -44,7 +44,7 @@ docker compose down
 
 ### Restart Observability Stack
 
-cd ./docker-compose 
+cd ./docker-compose
 docker compose down && docker compose build && docker compose up -d
 
 ### Shell into a container
@@ -63,11 +63,11 @@ mvn -pl spring-kafka-otel-producer -am spring-boot:run
 
 ### Start traffic via Locust (Fast Producer)
 
-http://localhost:8088/
+http://localhost:8088
 
 ### Start traffic via Locust (Slow Producer)
 
-http://localhost:8089/
+http://localhost:8089
 
 ### Manually post a message to the Fast Poducer
 

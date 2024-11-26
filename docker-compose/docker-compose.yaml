@@ -1,14 +1,12 @@
 version: "3"
-
 volumes:
     prometheus_pyrra: {}
-
 services:
   producer:
     environment:
       - OTEL_SERVICE_NAME=producer
       - OTEL_METRICS_EXPORTER=none
-      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
+      - OTEL_EXPORTER_OTLP_ENDPOINT=${OTEL_COLLECTOR_ENDPOINT}
     build: ../spring-kafka-otel-producer
     deploy:
       resources:
@@ -22,7 +20,7 @@ services:
     environment:
       - OTEL_SERVICE_NAME=producer-slow
       - OTEL_METRICS_EXPORTER=none
-      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
+      - OTEL_EXPORTER_OTLP_ENDPOINT=${OTEL_COLLECTOR_ENDPOINT}
     build: ../spring-kafka-otel-producer
     deploy:
       resources:
@@ -36,7 +34,7 @@ services:
     environment:
       - OTEL_SERVICE_NAME=consumer
       - OTEL_METRICS_EXPORTER=none
-      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
+      - OTEL_EXPORTER_OTLP_ENDPOINT=${OTEL_COLLECTOR_ENDPOINT}
     build: ../spring-kafka-otel-consumer
     deploy:
       resources:
@@ -51,7 +49,7 @@ services:
     environment:
       - OTEL_SERVICE_NAME=websocket
       - OTEL_METRICS_EXPORTER=none
-      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
+      - OTEL_EXPORTER_OTLP_ENDPOINT=${OTEL_COLLECTOR_ENDPOINT}
     build: ../spring-kafka-otel-websocket
     deploy:
       resources:
@@ -65,7 +63,7 @@ services:
     environment:
       - OTEL_SERVICE_NAME=frontend
       - OTEL_METRICS_EXPORTER=none
-      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
+      - OTEL_EXPORTER_OTLP_ENDPOINT=${OTEL_COLLECTOR_ENDPOINT}
     build: ../spring-kafka-otel-websocket-frontend
     deploy:
       resources:
@@ -76,7 +74,7 @@ services:
     depends_on:
     - websocket
   otel-collector:
-    image: otel/opentelemetry-collector-contrib:0.100.0
+    image: otel/opentelemetry-collector-contrib:${OPENTELEMETRY_COLLECTOR_CONTRIB_VERSION}
     command: [ "--config=/etc/otel-collector.yaml" ]
     volumes:
       - ./otel-collector.yaml:/etc/otel-collector.yaml
@@ -90,7 +88,7 @@ services:
     depends_on:
     - prometheus
   tempo:
-    image: grafana/tempo:latest
+    image: grafana/tempo:${GRAFANA_TEMPO_VERSION}
     command: [ "-config.file=/etc/tempo.yaml" ]
     volumes:
       - ./shared/tempo.yaml:/etc/tempo.yaml
@@ -101,21 +99,23 @@ services:
       - "4318" # otlp http
       - "9411" # zipkin
   prometheus:
-    image: prom/prometheus:v2.49.1
+    image: prom/prometheus:${PROMETHEUS_VERSION}
     depends_on:
       - frontend
       - roach
     command:
-      - --config.file=/etc/prometheus.yaml
-      - --storage.tsdb.retention.time=1d
+      - --config.file=/etc/prometheus/prometheus.yaml
+      - --storage.tsdb.retention.time=7d
       - --web.enable-remote-write-receiver
       - --enable-feature=otlp-write-receiver
+      - --web.enable-lifecycle
     volumes:
-      - ./shared/prometheus.yaml:/etc/prometheus.yaml
+      - ./prometheus/prometheus.yaml:/etc/prometheus/prometheus.yaml
+      - prometheus_pyrra:/etc/prometheus/pyrra
     ports:
       - "9090:9090"
   grafana:
-    image: grafana/grafana:11.0.0
+    image: grafana/grafana:${GRAFANA_VERSION}
     volumes:
       - ./shared/grafana/grafana-datasources.yaml:/etc/grafana/provisioning/datasources/datasources.yaml
       - ./shared/grafana/dashboard.yaml:/etc/grafana/provisioning/dashboards/main.yaml
@@ -130,23 +130,23 @@ services:
     depends_on:
     - prometheus
   loki:
-    image: grafana/loki:latest
+    image: grafana/loki:${GRAFANA_LOKI_VERSION}
     volumes:
-      - ./loki-data:/loki/chunks # Persistent storage for logs (optional)
+      - ./data/loki:/loki/chunks # Persistent storage for logs (optional)
       - ./loki-config.yaml:/loki-config.yaml
     ports:
       - 3100:3100 # Loki server port
     command:
       - -config.file=/loki-config.yaml
   zookeeper:
-    image: confluentinc/cp-zookeeper:7.5.3
+    image: confluentinc/cp-zookeeper:${CONFLUENT_ZOOKEEPER_VERSION}
     environment:
       ZOOKEEPER_CLIENT_PORT: 2181
       ZOOKEEPER_TICK_TIME: 2000
     ports:
       - 2181:2181
   kafka:
-    image: confluentinc/cp-kafka:7.5.3
+    image: confluentinc/cp-kafka:${CONFLUENT_KAFKA_VERSION}
     depends_on:
       - zookeeper
     ports:
@@ -159,11 +159,11 @@ services:
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
       KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
-      KAFKA_OPTS: "-javaagent:/opentelemetry-javaagent.jar -Dotel.jmx.target.system='jetty,kafka-broker' -Dotel.exporter.otlp.endpoint=http://otel-collector:4318 -Dotel.service.name=kafka"
+      KAFKA_OPTS: "-javaagent:/opentelemetry-javaagent.jar -Dotel.jmx.target.system='jetty,kafka-broker' -Dotel.exporter.otlp.endpoint=${OTEL_COLLECTOR_ENDPOINT} -Dotel.service.name=kafka"
     volumes:
       - ./opentelemetry-javaagent.jar:/opentelemetry-javaagent.jar
   roach:
-    image: cockroachdb/cockroach:v23.1.14
+    image: cockroachdb/cockroach:${COCKROACH_DB_VERSION}
     command: /cockroach/cockroach.sh start-single-node --insecure
     expose:
       - "8080"
@@ -172,18 +172,18 @@ services:
       - "26257:26257"
       - "9999:8080"
     volumes:
-      - ./cockroach-data/roach:/cockroach/cockroach-data
+      - ./data/cockroach-data/roach:/cockroach/cockroach-data
     entrypoint: "/bin/bash"
   roach-init:
     command: /setup_db.sh
     depends_on:
       - roach
-    image: cockroachdb/cockroach:v23.1.14
+    image: cockroachdb/cockroach:${COCKROACH_DB_VERSION}
     volumes:
       - ./setup_db.sh:/setup_db.sh
     entrypoint: "/bin/bash"
   portainer:
-    image: portainer/portainer-ce:latest
+    image: portainer/portainer-ce:${PORTAINER_CE_VERSION}
     ports:
       - 9000:9000  # Adjust port if needed
     volumes:
@@ -191,7 +191,7 @@ services:
       - /var/lib/docker/volumes:/var/lib/docker/volumes 
     restart: unless-stopped
   locust-slow:
-    image: locustio/locust
+    image: locustio/locust:${LOCOST_VERSION}
     depends_on:
       - producer-slow
     ports:
@@ -200,7 +200,7 @@ services:
       - ./shared/locust:/mnt/locust
     command: -f /mnt/locust/slow_tests.py -H http://producer-slow:8080
   locust-fast:
-    image: locustio/locust
+    image: locustio/locust:${LOCOST_VERSION}
     depends_on:
       - producer
     ports:
@@ -209,24 +209,28 @@ services:
       - ./shared/locust:/mnt/locust
     command: -f /mnt/locust/fast_tests.py -H http://producer:8080
   pyrra-api:
-    image: ghcr.io/pyrra-dev/pyrra:v0.8.0
+    image: ghcr.io/pyrra-dev/pyrra:${PYRRA_VERSION}
     container_name: pyrra_api
     restart: always
     command:
       - api
       - --prometheus-url=http://prometheus:9090
-      - --prometheus-external-url=http://localhost:9090
+      - --prometheus-external-url=http://prometheus:9090
       - --api-url=http://pyrra-filesystem:9444
     ports:
       - "9099:9099"
+    depends_on:
+    - pyrra-filesystem
   pyrra-filesystem:
-    image: ghcr.io/pyrra-dev/pyrra:v0.8.0
+    image: ghcr.io/pyrra-dev/pyrra:${PYRRA_VERSION}
     user: root
     container_name: pyrra_filesystem
     restart: always
     command:
       - filesystem
       - --prometheus-url=http://prometheus:9090
+    depends_on:
+    - prometheus
     volumes:
       - ./pyrra:/etc/pyrra
       - prometheus_pyrra:/etc/prometheus/pyrra
