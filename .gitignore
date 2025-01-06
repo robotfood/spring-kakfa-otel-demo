@@ -5,10 +5,8 @@ target/
 !**/src/test/**/target/
 .DS_Store
 .mvn
-docker-compose/tempo-data/
-docker-compose/cockroach-data/
-docker-compose/loki-data/
 docker-compose/shared/locust/__pycache__/
+docker-compose/data/
 
 ### STS ###
 .apt_generated
