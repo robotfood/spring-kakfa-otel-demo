@@ -1,0 +1,5 @@
+# groups:
+#   - name: example-recording-rules
+#     rules:
+#       - record: instance:requests_per_second:rate1m
+#         expr: rate(http_server_requests_seconds_count[1m])*1000

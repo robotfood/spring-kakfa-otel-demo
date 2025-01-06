@@ -1,0 +1,11 @@
+# groups:
+#   - name: example-alerting-rules
+#     rules:
+#       - alert: HighRequestRate
+#         expr: instance:requests_per_second:rate1m > 200
+#         for: 2m
+#         labels:
+#           severity: warning
+#         annotations:
+#           summary: "High request rate on {{ $labels.instance }}"
+#           description: "Request rate is above 200 requests per second for the past 2 minutes on {{ $labels.instance }}."
