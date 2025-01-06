@@ -158,6 +158,17 @@ services:
       KAFKA_OPTS: "-javaagent:/opentelemetry-javaagent.jar -Dotel.jmx.target.system='jetty,kafka-broker' -Dotel.exporter.otlp.endpoint=${OTEL_COLLECTOR_ENDPOINT} -Dotel.service.name=kafka"
     volumes:
       - ./opentelemetry-javaagent.jar:/opentelemetry-javaagent.jar
+  kafka-ui:
+    container_name: kafka-ui
+    image: provectuslabs/kafka-ui:latest
+    ports:
+      - 8899:8080
+    environment:
+      DYNAMIC_CONFIG_ENABLED: 'true'
+    # volumes:
+    #   - ./kui/config.yml:/etc/kafkaui/dynamic_config.yaml
+    depends_on:
+      - kafka
   roach:
     image: cockroachdb/cockroach:${COCKROACH_DB_VERSION}
     command: /cockroach/cockroach.sh start-single-node --insecure
