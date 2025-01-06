@@ -1,2 +1,0 @@
-#!/bin/sh
-java -javaagent:./opentelemetry-javaagent.jar -Dotel.service.name=spring-kafka-demo-producer -Dotel.exporter.otlp.endpoint=http://localhost:14317 -jar ./spring-kafka-otel-producer/target/spring-kafka-otel-producer-1.0.0.jar
