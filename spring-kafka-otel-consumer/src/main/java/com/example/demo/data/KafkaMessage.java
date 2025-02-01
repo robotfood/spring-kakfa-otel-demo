@@ -1,6 +1,5 @@
 package com.example.demo.data;
 
-import java.time.LocalDateTime;
 import java.util.UUID;
 
 import jakarta.persistence.Entity;
@@ -29,7 +28,19 @@ public class KafkaMessage {
 		this.messageBody = messageBody;
 	}
 
+	public String getTopic() {
+		return topic;
+	}
+
+	public String getMessageBody() {
+		return messageBody;
+	}
+
 	public void setTimestamp(long timestamp) {
 		this.timestamp = timestamp;
+	}
+
+	public long getTimestamp() {
+		return timestamp;
 	}
 }

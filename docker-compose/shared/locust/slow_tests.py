@@ -2,12 +2,16 @@ import random
 import time
 from locust import HttpUser, task, between
 
-
 class QuickstartUser(HttpUser):
 
-    wait_time = between(1, 5)
-
-    @task
-    def test_journey_slow(self):
-        delay = random.randint(1000, 5000)
-        self.client.get("/kafka/publish?message=abc123&delay=" + str(delay))
+    @task(3)
+    def test_journey_slow_json(self):
+        payload = {
+            "message": "test message " + str(random.randint(1, 1000)),
+            "delaySendSeconds": random.randint(2, 5)
+        }
+        self.client.post(
+            "/api/v1/kafka/publish",
+            json=payload,
+            headers={"Content-Type": "application/json"}
+        )

@@ -34,7 +34,7 @@ Currently, the non-containerized components are:
 
 ### Start Observability Stack
 
-* cd ./docker-compose \
+* cd ./docker-compose 
 * docker-compose up -d
 
 ### Stop Observability Stack
