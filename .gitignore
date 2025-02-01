@@ -35,3 +35,6 @@ build/
 ### VS Code ###
 .vscode/
 *.code-workspace
+
+# Docker Stuff
+docker-compose/data/
