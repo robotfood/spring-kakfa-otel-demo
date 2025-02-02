@@ -32,7 +32,7 @@ public class KafkaController {
     @PostMapping("/publish")
     public ResponseEntity<String> sendMessageToKafkaTopic(@RequestBody MessageRequest messageRequest) {
 		
-		String message = messageRequest.getMessage();
+		var message = messageRequest.getMessage();
 		Optional<Integer> delaySendSeconds = messageRequest.getDelaySendSeconds();
 
 		logger.info("Received message via REST: {}", message);
@@ -59,7 +59,7 @@ public class KafkaController {
 
     public static void maybeThrowException() {
         // Generate a random number between 1 and 100
-        int randomNumber = (int) (Math.random() * 100);
+        var randomNumber = (int) (Math.random() * 100);
 
         // Throw an exception 10% of the time (when randomNumber is less than or equal
         // to 10)

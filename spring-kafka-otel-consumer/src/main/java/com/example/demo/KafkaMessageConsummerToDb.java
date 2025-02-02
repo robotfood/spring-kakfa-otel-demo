@@ -6,7 +6,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Service;
 
-import com.example.demo.data.KafkaMessage;
+import com.example.demo.data.entities.KafkaMessage;
 import com.example.demo.data.KafkaMessageRepository;
 
 @Service
@@ -25,7 +25,7 @@ public class KafkaMessageConsummerToDb {
 	public void listener(ConsumerRecord<String, String> kafkaRecord) {
 
 		var messageValue = kafkaRecord.value();
-		long messageTimestamp = kafkaRecord.timestamp();
+		var messageTimestamp = kafkaRecord.timestamp();
 
 		logger.info("Received message from users topic: " + messageValue);
 
