@@ -1,0 +1,2055 @@
+{
+    "traces": [
+      {
+        "traceID": "6ef3e9233478086f82f530c7ec8b1c4f",
+        "rootServiceName": "producer-slow",
+        "rootTraceName": "POST /api/v1/kafka/publish",
+        "startTimeUnixNano": "1738987397243100445",
+        "durationMs": 8017,
+        "spanSet": {
+          "spans": [
+            {
+              "spanID": "d3458ac5a2af4875",
+              "startTimeUnixNano": "1738987397243100445",
+              "durationNanos": "8011147452",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "f24da89f983593c7",
+              "startTimeUnixNano": "1738987405247020083",
+              "durationNanos": "9969660",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "abaee763d00ef435",
+              "startTimeUnixNano": "1738987405249234901",
+              "durationNanos": "10994925",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 3
+        },
+        "spanSets": [
+          {
+            "spans": [
+              {
+                "spanID": "d3458ac5a2af4875",
+                "startTimeUnixNano": "1738987397243100445",
+                "durationNanos": "8011147452",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "f24da89f983593c7",
+                "startTimeUnixNano": "1738987405247020083",
+                "durationNanos": "9969660",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "abaee763d00ef435",
+                "startTimeUnixNano": "1738987405249234901",
+                "durationNanos": "10994925",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              }
+            ],
+            "matched": 3
+          }
+        ],
+        "serviceStats": {
+          "producer-slow": {
+            "spanCount": 3
+          }
+        }
+      },
+      {
+        "traceID": "616b1c365d0ad36641c57b28ff1c84a4",
+        "rootServiceName": "producer-slow",
+        "rootTraceName": "POST /api/v1/kafka/publish",
+        "startTimeUnixNano": "1738987381214871278",
+        "durationMs": 10050,
+        "spanSet": {
+          "spans": [
+            {
+              "spanID": "b5c8cdfdf3f9e108",
+              "startTimeUnixNano": "1738987381214871278",
+              "durationNanos": "10014726732",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "4d5bdf4034a24815",
+              "startTimeUnixNano": "1738987391220377247",
+              "durationNanos": "14054221",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "ad35a0059c19c78d",
+              "startTimeUnixNano": "1738987391221988747",
+              "durationNanos": "15614348",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 3
+        },
+        "spanSets": [
+          {
+            "spans": [
+              {
+                "spanID": "b5c8cdfdf3f9e108",
+                "startTimeUnixNano": "1738987381214871278",
+                "durationNanos": "10014726732",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "4d5bdf4034a24815",
+                "startTimeUnixNano": "1738987391220377247",
+                "durationNanos": "14054221",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "ad35a0059c19c78d",
+                "startTimeUnixNano": "1738987391221988747",
+                "durationNanos": "15614348",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              }
+            ],
+            "matched": 3
+          }
+        ],
+        "serviceStats": {
+          "consumer": {
+            "spanCount": 6
+          },
+          "producer-slow": {
+            "spanCount": 3
+          }
+        }
+      },
+      {
+        "traceID": "cb0aed710b761ff1848a054e737edc76",
+        "rootServiceName": "producer-slow",
+        "rootTraceName": "POST /api/v1/kafka/publish",
+        "startTimeUnixNano": "1738987374206319112",
+        "durationMs": 7012,
+        "spanSet": {
+          "spans": [
+            {
+              "spanID": "f4b3a7a06bb0d920",
+              "startTimeUnixNano": "1738987374206319112",
+              "durationNanos": "7005624074",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "1d77ceaa8dd6d575",
+              "startTimeUnixNano": "1738987381210058318",
+              "durationNanos": "6786450",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "398ad8e2120f3630",
+              "startTimeUnixNano": "1738987381210902130",
+              "durationNanos": "7697010",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 3
+        },
+        "spanSets": [
+          {
+            "spans": [
+              {
+                "spanID": "f4b3a7a06bb0d920",
+                "startTimeUnixNano": "1738987374206319112",
+                "durationNanos": "7005624074",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "1d77ceaa8dd6d575",
+                "startTimeUnixNano": "1738987381210058318",
+                "durationNanos": "6786450",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "398ad8e2120f3630",
+                "startTimeUnixNano": "1738987381210902130",
+                "durationNanos": "7697010",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              }
+            ],
+            "matched": 3
+          }
+        ],
+        "serviceStats": {
+          "producer-slow": {
+            "spanCount": 3
+          }
+        }
+      },
+      {
+        "traceID": "31adaa0c0241e1720702c65ae2b88e84",
+        "rootServiceName": "producer-slow",
+        "rootTraceName": "POST /api/v1/kafka/publish",
+        "startTimeUnixNano": "1738987367191864807",
+        "durationMs": 7011,
+        "spanSet": {
+          "spans": [
+            {
+              "spanID": "1444a9a77509a6bf",
+              "startTimeUnixNano": "1738987367191864807",
+              "durationNanos": "7008443544",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "06abc16a5c019d67",
+              "startTimeUnixNano": "1738987374195253773",
+              "durationNanos": "5777143",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "569e329dd11376e5",
+              "startTimeUnixNano": "1738987374196973520",
+              "durationNanos": "5896598",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 3
+        },
+        "spanSets": [
+          {
+            "spans": [
+              {
+                "spanID": "1444a9a77509a6bf",
+                "startTimeUnixNano": "1738987367191864807",
+                "durationNanos": "7008443544",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "06abc16a5c019d67",
+                "startTimeUnixNano": "1738987374195253773",
+                "durationNanos": "5777143",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "569e329dd11376e5",
+                "startTimeUnixNano": "1738987374196973520",
+                "durationNanos": "5896598",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              }
+            ],
+            "matched": 3
+          }
+        ],
+        "serviceStats": {
+          "producer-slow": {
+            "spanCount": 3
+          }
+        }
+      },
+      {
+        "traceID": "f12a7e14a1e56aaec637e4cee50a4f1c",
+        "rootServiceName": "producer-slow",
+        "rootTraceName": "POST /api/v1/kafka/publish",
+        "startTimeUnixNano": "1738987357185066871",
+        "durationMs": 10016,
+        "spanSet": {
+          "spans": [
+            {
+              "spanID": "5a34490aafd4f54b",
+              "startTimeUnixNano": "1738987357185066871",
+              "durationNanos": "10006564900",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "0994be0d9e42941e",
+              "startTimeUnixNano": "1738987367188046655",
+              "durationNanos": "3170877",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "f59df5299d583c95",
+              "startTimeUnixNano": "1738987367188793094",
+              "durationNanos": "5339988",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 3
+        },
+        "spanSets": [
+          {
+            "spans": [
+              {
+                "spanID": "5a34490aafd4f54b",
+                "startTimeUnixNano": "1738987357185066871",
+                "durationNanos": "10006564900",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "0994be0d9e42941e",
+                "startTimeUnixNano": "1738987367188046655",
+                "durationNanos": "3170877",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "f59df5299d583c95",
+                "startTimeUnixNano": "1738987367188793094",
+                "durationNanos": "5339988",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              }
+            ],
+            "matched": 3
+          }
+        ],
+        "serviceStats": {
+          "consumer": {
+            "spanCount": 6
+          },
+          "producer-slow": {
+            "spanCount": 3
+          }
+        }
+      },
+      {
+        "traceID": "a0240d627da39063d9e7f3ba925257f1",
+        "rootServiceName": "producer-slow",
+        "rootTraceName": "POST /api/v1/kafka/publish",
+        "startTimeUnixNano": "1738987352179317338",
+        "durationMs": 5013,
+        "spanSet": {
+          "spans": [
+            {
+              "spanID": "4492b332a611809c",
+              "startTimeUnixNano": "1738987352179317338",
+              "durationNanos": "5004798724",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "9da5d6557f1cf0bd",
+              "startTimeUnixNano": "1738987357181230678",
+              "durationNanos": "3615282",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "d977dfcfef653a5c",
+              "startTimeUnixNano": "1738987357181814579",
+              "durationNanos": "4091520",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 3
+        },
+        "spanSets": [
+          {
+            "spans": [
+              {
+                "spanID": "4492b332a611809c",
+                "startTimeUnixNano": "1738987352179317338",
+                "durationNanos": "5004798724",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "9da5d6557f1cf0bd",
+                "startTimeUnixNano": "1738987357181230678",
+                "durationNanos": "3615282",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "d977dfcfef653a5c",
+                "startTimeUnixNano": "1738987357181814579",
+                "durationNanos": "4091520",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              }
+            ],
+            "matched": 3
+          }
+        ],
+        "serviceStats": {
+          "consumer": {
+            "spanCount": 6
+          },
+          "producer-slow": {
+            "spanCount": 3
+          }
+        }
+      },
+      {
+        "traceID": "7a7679608b53d97963f0bd4f7f2a9003",
+        "rootServiceName": "producer-slow",
+        "rootTraceName": "POST /api/v1/kafka/publish",
+        "startTimeUnixNano": "1738987346166309473",
+        "durationMs": 6027,
+        "spanSet": {
+          "spans": [
+            {
+              "spanID": "f6da6a7879ab244c",
+              "startTimeUnixNano": "1738987346166309473",
+              "durationNanos": "6009644035",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "567a343da2de0fe9",
+              "startTimeUnixNano": "1738987352173003959",
+              "durationNanos": "6248672",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "a885a444edd73716",
+              "startTimeUnixNano": "1738987352174087765",
+              "durationNanos": "6840407",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 3
+        },
+        "spanSets": [
+          {
+            "spans": [
+              {
+                "spanID": "f6da6a7879ab244c",
+                "startTimeUnixNano": "1738987346166309473",
+                "durationNanos": "6009644035",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "567a343da2de0fe9",
+                "startTimeUnixNano": "1738987352173003959",
+                "durationNanos": "6248672",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "a885a444edd73716",
+                "startTimeUnixNano": "1738987352174087765",
+                "durationNanos": "6840407",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              }
+            ],
+            "matched": 3
+          }
+        ],
+        "serviceStats": {
+          "consumer": {
+            "spanCount": 6
+          },
+          "producer-slow": {
+            "spanCount": 3
+          }
+        }
+      },
+      {
+        "traceID": "d57e8d92b9303fe7ff2ea2561ae35149",
+        "rootServiceName": "producer-slow",
+        "rootTraceName": "POST /api/v1/kafka/publish",
+        "startTimeUnixNano": "1738987337098209053",
+        "durationMs": 9016,
+        "spanSet": {
+          "spans": [
+            {
+              "spanID": "e8ad4c35f9286f60",
+              "startTimeUnixNano": "1738987337098209053",
+              "durationNanos": "9013509868",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "c6a87777023a602d",
+              "startTimeUnixNano": "1738987346100950532",
+              "durationNanos": "14217509",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 2
+        },
+        "spanSets": [
+          {
+            "spans": [
+              {
+                "spanID": "e8ad4c35f9286f60",
+                "startTimeUnixNano": "1738987337098209053",
+                "durationNanos": "9013509868",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "c6a87777023a602d",
+                "startTimeUnixNano": "1738987346100950532",
+                "durationNanos": "14217509",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              }
+            ],
+            "matched": 2
+          }
+        ],
+        "serviceStats": {
+          "producer-slow": {
+            "spanCount": 2,
+            "errorCount": 1
+          }
+        }
+      },
+      {
+        "traceID": "ae2e7d2e2d4055cacd94cd2384c58893",
+        "rootServiceName": "producer-slow",
+        "rootTraceName": "POST /api/v1/kafka/publish",
+        "startTimeUnixNano": "1738987330088312380",
+        "durationMs": 7019,
+        "spanSet": {
+          "spans": [
+            {
+              "spanID": "bf2e8db77def56d9",
+              "startTimeUnixNano": "1738987330088312380",
+              "durationNanos": "7009658513",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "2cc6accbfbf2774b",
+              "startTimeUnixNano": "1738987337094696352",
+              "durationNanos": "5032537",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "6b2d135409e1ad31",
+              "startTimeUnixNano": "1738987337095539997",
+              "durationNanos": "6233714",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 3
+        },
+        "spanSets": [
+          {
+            "spans": [
+              {
+                "spanID": "bf2e8db77def56d9",
+                "startTimeUnixNano": "1738987330088312380",
+                "durationNanos": "7009658513",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "2cc6accbfbf2774b",
+                "startTimeUnixNano": "1738987337094696352",
+                "durationNanos": "5032537",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "6b2d135409e1ad31",
+                "startTimeUnixNano": "1738987337095539997",
+                "durationNanos": "6233714",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              }
+            ],
+            "matched": 3
+          }
+        ],
+        "serviceStats": {
+          "consumer": {
+            "spanCount": 6
+          },
+          "producer-slow": {
+            "spanCount": 3
+          }
+        }
+      },
+      {
+        "traceID": "3c1b9a9fb1bc04880ea757fdf57991dd",
+        "rootServiceName": "producer-slow",
+        "rootTraceName": "POST /api/v1/kafka/publish",
+        "startTimeUnixNano": "1738987325071336262",
+        "durationMs": 5044,
+        "spanSet": {
+          "spans": [
+            {
+              "spanID": "5b5420511730e5b7",
+              "startTimeUnixNano": "1738987325071336262",
+              "durationNanos": "5012805559",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "13940ffb8c50d94f",
+              "startTimeUnixNano": "1738987330075930700",
+              "durationNanos": "14726537",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "db486c470f3cc244",
+              "startTimeUnixNano": "1738987330078078478",
+              "durationNanos": "12878126",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 3
+        },
+        "spanSets": [
+          {
+            "spans": [
+              {
+                "spanID": "5b5420511730e5b7",
+                "startTimeUnixNano": "1738987325071336262",
+                "durationNanos": "5012805559",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "13940ffb8c50d94f",
+                "startTimeUnixNano": "1738987330075930700",
+                "durationNanos": "14726537",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "db486c470f3cc244",
+                "startTimeUnixNano": "1738987330078078478",
+                "durationNanos": "12878126",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              }
+            ],
+            "matched": 3
+          }
+        ],
+        "serviceStats": {
+          "consumer": {
+            "spanCount": 6
+          },
+          "producer-slow": {
+            "spanCount": 3
+          }
+        }
+      },
+      {
+        "traceID": "db7ec5736afeffaece816319e7d9a239",
+        "rootServiceName": "producer-slow",
+        "rootTraceName": "POST /api/v1/kafka/publish",
+        "startTimeUnixNano": "1738987320049621266",
+        "durationMs": 5023,
+        "spanSet": {
+          "spans": [
+            {
+              "spanID": "e47899b2d6aae40f",
+              "startTimeUnixNano": "1738987320049621266",
+              "durationNanos": "5021068304",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "f71ccde823f44326",
+              "startTimeUnixNano": "1738987325064223403",
+              "durationNanos": "7323436",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "d8c31dcf8eb50877",
+              "startTimeUnixNano": "1738987325065906235",
+              "durationNanos": "7178523",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 3
+        },
+        "spanSets": [
+          {
+            "spans": [
+              {
+                "spanID": "e47899b2d6aae40f",
+                "startTimeUnixNano": "1738987320049621266",
+                "durationNanos": "5021068304",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "f71ccde823f44326",
+                "startTimeUnixNano": "1738987325064223403",
+                "durationNanos": "7323436",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "d8c31dcf8eb50877",
+                "startTimeUnixNano": "1738987325065906235",
+                "durationNanos": "7178523",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              }
+            ],
+            "matched": 3
+          }
+        ],
+        "serviceStats": {
+          "producer-slow": {
+            "spanCount": 3
+          }
+        }
+      },
+      {
+        "traceID": "350b0844e6af04901cf80b080a8c9044",
+        "rootServiceName": "producer-slow",
+        "rootTraceName": "POST /api/v1/kafka/publish",
+        "startTimeUnixNano": "1738987314018386204",
+        "durationMs": 6042,
+        "spanSet": {
+          "spans": [
+            {
+              "spanID": "2907b2b5796b1e85",
+              "startTimeUnixNano": "1738987314018386204",
+              "durationNanos": "6026005738",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "3f384f5b773482cc",
+              "startTimeUnixNano": "1738987320023784431",
+              "durationNanos": "14316381",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "e8cb39268d500029",
+              "startTimeUnixNano": "1738987320028269691",
+              "durationNanos": "10514770",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 3
+        },
+        "spanSets": [
+          {
+            "spans": [
+              {
+                "spanID": "2907b2b5796b1e85",
+                "startTimeUnixNano": "1738987314018386204",
+                "durationNanos": "6026005738",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "3f384f5b773482cc",
+                "startTimeUnixNano": "1738987320023784431",
+                "durationNanos": "14316381",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "e8cb39268d500029",
+                "startTimeUnixNano": "1738987320028269691",
+                "durationNanos": "10514770",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              }
+            ],
+            "matched": 3
+          }
+        ],
+        "serviceStats": {
+          "consumer": {
+            "spanCount": 6
+          },
+          "producer-slow": {
+            "spanCount": 3
+          }
+        }
+      },
+      {
+        "traceID": "9bb3ae08e1718d13eac4d02bb50fea27",
+        "rootServiceName": "producer-slow",
+        "rootTraceName": "POST /api/v1/kafka/publish",
+        "startTimeUnixNano": "1738987304010360217",
+        "durationMs": 10008,
+        "spanSet": {
+          "spans": [
+            {
+              "spanID": "9a41a36d0913dd4a",
+              "startTimeUnixNano": "1738987304010360217",
+              "durationNanos": "10005911918",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "70dc9d52bbfb9ada",
+              "startTimeUnixNano": "1738987314013031218",
+              "durationNanos": "4304139",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "9851fff8cb9b3f7c",
+              "startTimeUnixNano": "1738987314013606370",
+              "durationNanos": "5085286",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 3
+        },
+        "spanSets": [
+          {
+            "spans": [
+              {
+                "spanID": "9a41a36d0913dd4a",
+                "startTimeUnixNano": "1738987304010360217",
+                "durationNanos": "10005911918",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "70dc9d52bbfb9ada",
+                "startTimeUnixNano": "1738987314013031218",
+                "durationNanos": "4304139",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "9851fff8cb9b3f7c",
+                "startTimeUnixNano": "1738987314013606370",
+                "durationNanos": "5085286",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              }
+            ],
+            "matched": 3
+          }
+        ],
+        "serviceStats": {
+          "producer-slow": {
+            "spanCount": 3
+          }
+        }
+      },
+      {
+        "traceID": "b1a8cda6b020576d6c6fb7357fa30eda",
+        "rootServiceName": "producer-slow",
+        "rootTraceName": "POST /api/v1/kafka/publish",
+        "startTimeUnixNano": "1738987299002745649",
+        "durationMs": 5027,
+        "spanSet": {
+          "spans": [
+            {
+              "spanID": "8ddfce8b4dd54788",
+              "startTimeUnixNano": "1738987299002745649",
+              "durationNanos": "5007380949",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "141bdcfdcc2837dc",
+              "startTimeUnixNano": "1738987304007144299",
+              "durationNanos": "5223199",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "5f782aba2e497730",
+              "startTimeUnixNano": "1738987304007774700",
+              "durationNanos": "22492045",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 3
+        },
+        "spanSets": [
+          {
+            "spans": [
+              {
+                "spanID": "8ddfce8b4dd54788",
+                "startTimeUnixNano": "1738987299002745649",
+                "durationNanos": "5007380949",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "141bdcfdcc2837dc",
+                "startTimeUnixNano": "1738987304007144299",
+                "durationNanos": "5223199",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "5f782aba2e497730",
+                "startTimeUnixNano": "1738987304007774700",
+                "durationNanos": "22492045",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              }
+            ],
+            "matched": 3
+          }
+        ],
+        "serviceStats": {
+          "producer-slow": {
+            "spanCount": 3
+          }
+        }
+      },
+      {
+        "traceID": "ed742b7c2a24686b6578cf3670d7ece3",
+        "rootServiceName": "producer-slow",
+        "rootTraceName": "POST /api/v1/kafka/publish",
+        "startTimeUnixNano": "1738987293985753448",
+        "durationMs": 5059,
+        "spanSet": {
+          "spans": [
+            {
+              "spanID": "2228fd69eb97f652",
+              "startTimeUnixNano": "1738987293985753448",
+              "durationNanos": "5015225872",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "4a6ee3908c09c4f8",
+              "startTimeUnixNano": "1738987298990759250",
+              "durationNanos": "43382840",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "fa10adb7db85a725",
+              "startTimeUnixNano": "1738987298995639791",
+              "durationNanos": "39369443",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 3
+        },
+        "spanSets": [
+          {
+            "spans": [
+              {
+                "spanID": "2228fd69eb97f652",
+                "startTimeUnixNano": "1738987293985753448",
+                "durationNanos": "5015225872",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "4a6ee3908c09c4f8",
+                "startTimeUnixNano": "1738987298990759250",
+                "durationNanos": "43382840",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "fa10adb7db85a725",
+                "startTimeUnixNano": "1738987298995639791",
+                "durationNanos": "39369443",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              }
+            ],
+            "matched": 3
+          }
+        ],
+        "serviceStats": {
+          "consumer": {
+            "spanCount": 6
+          },
+          "producer-slow": {
+            "spanCount": 3
+          }
+        }
+      },
+      {
+        "traceID": "564043ef4c9246724d1ced40030de285",
+        "rootServiceName": "producer-slow",
+        "rootTraceName": "POST /api/v1/kafka/publish",
+        "startTimeUnixNano": "1738987287979178376",
+        "durationMs": 6008,
+        "spanSet": {
+          "spans": [
+            {
+              "spanID": "06d158b3255eeb4c",
+              "startTimeUnixNano": "1738987287979178376",
+              "durationNanos": "6005336938",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "663c96cda09c377f",
+              "startTimeUnixNano": "1738987293982602113",
+              "durationNanos": "5050287",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "eca1dd6fe9375e62",
+              "startTimeUnixNano": "1738987293983222264",
+              "durationNanos": "4626172",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 3
+        },
+        "spanSets": [
+          {
+            "spans": [
+              {
+                "spanID": "06d158b3255eeb4c",
+                "startTimeUnixNano": "1738987287979178376",
+                "durationNanos": "6005336938",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "663c96cda09c377f",
+                "startTimeUnixNano": "1738987293982602113",
+                "durationNanos": "5050287",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "eca1dd6fe9375e62",
+                "startTimeUnixNano": "1738987293983222264",
+                "durationNanos": "4626172",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              }
+            ],
+            "matched": 3
+          }
+        ],
+        "serviceStats": {
+          "producer-slow": {
+            "spanCount": 3
+          }
+        }
+      },
+      {
+        "traceID": "c2c52e6a148bc2c615108cf34bc46ce6",
+        "rootServiceName": "producer-slow",
+        "rootTraceName": "POST /api/v1/kafka/publish",
+        "startTimeUnixNano": "1738987278969849191",
+        "durationMs": 9018,
+        "spanSet": {
+          "spans": [
+            {
+              "spanID": "12c1f8946e3cd2db",
+              "startTimeUnixNano": "1738987278969849191",
+              "durationNanos": "9007901680",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "5dd66e380ed9cb48",
+              "startTimeUnixNano": "1738987287974846904",
+              "durationNanos": "3424245",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "74f175fb9de4ddb0",
+              "startTimeUnixNano": "1738987287976245743",
+              "durationNanos": "4557300",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 3
+        },
+        "spanSets": [
+          {
+            "spans": [
+              {
+                "spanID": "12c1f8946e3cd2db",
+                "startTimeUnixNano": "1738987278969849191",
+                "durationNanos": "9007901680",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "5dd66e380ed9cb48",
+                "startTimeUnixNano": "1738987287974846904",
+                "durationNanos": "3424245",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "74f175fb9de4ddb0",
+                "startTimeUnixNano": "1738987287976245743",
+                "durationNanos": "4557300",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              }
+            ],
+            "matched": 3
+          }
+        ],
+        "serviceStats": {
+          "consumer": {
+            "spanCount": 6
+          },
+          "producer-slow": {
+            "spanCount": 3
+          }
+        }
+      },
+      {
+        "traceID": "aa9d41c7a682d8f146736d24624b02d9",
+        "rootServiceName": "producer-slow",
+        "rootTraceName": "POST /api/v1/kafka/publish",
+        "startTimeUnixNano": "1738987269951575778",
+        "durationMs": 9040,
+        "spanSet": {
+          "spans": [
+            {
+              "spanID": "3fb344c0dfd1df8a",
+              "startTimeUnixNano": "1738987269951575778",
+              "durationNanos": "9011891411",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "0939d2e5da528b59",
+              "startTimeUnixNano": "1738987278956387829",
+              "durationNanos": "10194821",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "f401bb046fc3e339",
+              "startTimeUnixNano": "1738987278958849099",
+              "durationNanos": "12959750",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 3
+        },
+        "spanSets": [
+          {
+            "spans": [
+              {
+                "spanID": "3fb344c0dfd1df8a",
+                "startTimeUnixNano": "1738987269951575778",
+                "durationNanos": "9011891411",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "0939d2e5da528b59",
+                "startTimeUnixNano": "1738987278956387829",
+                "durationNanos": "10194821",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "f401bb046fc3e339",
+                "startTimeUnixNano": "1738987278958849099",
+                "durationNanos": "12959750",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              }
+            ],
+            "matched": 3
+          }
+        ],
+        "serviceStats": {
+          "consumer": {
+            "spanCount": 6
+          },
+          "producer-slow": {
+            "spanCount": 3
+          }
+        }
+      },
+      {
+        "traceID": "8ac97d8f3ae27284b4becc661c419688",
+        "rootServiceName": "producer-slow",
+        "rootTraceName": "POST /api/v1/kafka/publish",
+        "startTimeUnixNano": "1738987260936490367",
+        "durationMs": 9021,
+        "spanSet": {
+          "spans": [
+            {
+              "spanID": "7d163eb696415149",
+              "startTimeUnixNano": "1738987260936490367",
+              "durationNanos": "9010613277",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "4be33d2c48923c3b",
+              "startTimeUnixNano": "1738987269941902611",
+              "durationNanos": "4040646",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "bcbfeaee7629eaca",
+              "startTimeUnixNano": "1738987269943458613",
+              "durationNanos": "4537299",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 3
+        },
+        "spanSets": [
+          {
+            "spans": [
+              {
+                "spanID": "7d163eb696415149",
+                "startTimeUnixNano": "1738987260936490367",
+                "durationNanos": "9010613277",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "4be33d2c48923c3b",
+                "startTimeUnixNano": "1738987269941902611",
+                "durationNanos": "4040646",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "bcbfeaee7629eaca",
+                "startTimeUnixNano": "1738987269943458613",
+                "durationNanos": "4537299",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              }
+            ],
+            "matched": 3
+          }
+        ],
+        "serviceStats": {
+          "consumer": {
+            "spanCount": 6
+          },
+          "producer-slow": {
+            "spanCount": 3
+          }
+        }
+      },
+      {
+        "traceID": "d7dc49554ec6244428fc4cd799550f69",
+        "rootServiceName": "producer-slow",
+        "rootTraceName": "POST /api/v1/kafka/publish",
+        "startTimeUnixNano": "1738987254915375753",
+        "durationMs": 6046,
+        "spanSet": {
+          "spans": [
+            {
+              "spanID": "b717beebe8e290f4",
+              "startTimeUnixNano": "1738987254915375753",
+              "durationNanos": "6018919629",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "7ecacfc074af3cbc",
+              "startTimeUnixNano": "1738987260923036339",
+              "durationNanos": "11555410",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            },
+            {
+              "spanID": "a193038f71797b41",
+              "startTimeUnixNano": "1738987260925584773",
+              "durationNanos": "16431660",
+              "attributes": [
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "producer-slow"
+                  }
+                }
+              ]
+            }
+          ],
+          "matched": 3
+        },
+        "spanSets": [
+          {
+            "spans": [
+              {
+                "spanID": "b717beebe8e290f4",
+                "startTimeUnixNano": "1738987254915375753",
+                "durationNanos": "6018919629",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "7ecacfc074af3cbc",
+                "startTimeUnixNano": "1738987260923036339",
+                "durationNanos": "11555410",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              },
+              {
+                "spanID": "a193038f71797b41",
+                "startTimeUnixNano": "1738987260925584773",
+                "durationNanos": "16431660",
+                "attributes": [
+                  {
+                    "key": "service.name",
+                    "value": {
+                      "stringValue": "producer-slow"
+                    }
+                  }
+                ]
+              }
+            ],
+            "matched": 3
+          }
+        ],
+        "serviceStats": {
+          "consumer": {
+            "spanCount": 6
+          },
+          "producer-slow": {
+            "spanCount": 3
+          }
+        }
+      }
+    ]
+  }
