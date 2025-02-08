@@ -11,9 +11,6 @@ This is a project for demonstrating observability concepts. It contains a docker
 * Zookeeper
 * Kafka
 * CockroachDB (OSS version)
-
-Currently, the non-containerized components are:
-
 * A Kafka producer, which accepts messages via REST and publishes to a Kafka topic
 * A Kafka consumer, which reads messages from a Kafka topic and writes to CockroachDB
 * A websocket application, which reads messages from CockroachDB and publishes them to a websocket
@@ -21,8 +18,8 @@ Currently, the non-containerized components are:
 
 ## Pre-requisites
 
-* docker
-* docker compose
+* Docker
+* Docker Compose
 * JDK 21
 
 ## How To Run?

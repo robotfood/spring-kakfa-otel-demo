@@ -3,7 +3,7 @@ services:
     environment:
       - OTEL_SERVICE_NAME=producer
       - OTEL_METRICS_EXPORTER=none
-      - OTEL_EXPORTER_OTLP_ENDPOINT=${OTEL_COLLECTOR_ENDPOINT}
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
     build: ../spring-kafka-otel-producer
     deploy:
       resources:
@@ -13,11 +13,14 @@ services:
       - "8090:8080"
     depends_on:
     - kafka
+    - otel-collector
+    networks:
+      - otel-demo
   producer-slow:
     environment:
       - OTEL_SERVICE_NAME=producer-slow
       - OTEL_METRICS_EXPORTER=none
-      - OTEL_EXPORTER_OTLP_ENDPOINT=${OTEL_COLLECTOR_ENDPOINT}
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
     build: ../spring-kafka-otel-producer
     deploy:
       resources:
@@ -27,6 +30,9 @@ services:
       - "8091:8080"
     depends_on:
     - kafka
+    - otel-collector
+    networks:
+      - otel-demo
   consumer:
     environment:
       - OTEL_SERVICE_NAME=consumer
@@ -42,6 +48,8 @@ services:
     depends_on:
       - producer
       - roach
+    networks:
+      - otel-demo
   websocket:
     environment:
       - OTEL_SERVICE_NAME=websocket
@@ -56,6 +64,8 @@ services:
       - "8093:8080"
     depends_on:
     - consumer
+    networks:
+      - otel-demo
   frontend:
     environment:
       - OTEL_SERVICE_NAME=frontend
@@ -70,37 +80,42 @@ services:
       - "8094:8080"
     depends_on:
     - websocket
+    networks:
+      - otel-demo
   otel-collector:
     image: otel/opentelemetry-collector-contrib:${OPENTELEMETRY_COLLECTOR_CONTRIB_VERSION}
     command: [ "--config=/etc/otel-collector.yaml" ]
     volumes:
       - ./otel-collector.yaml:/etc/otel-collector.yaml
     ports:
-      - "1888:1888"   # pprof extension
-      - "8888:8888"   # Prometheus metrics exposed by the collector
-      - "8889:8889"   # Prometheus exporter metrics
-      - "13133:13133" # health_check extension
-      - "4343:4317"   # OTLP gRPC receiver
-      - "4318:4318"   # OTLP http receiver
+      - "1888"   # pprof extension
+      - "8888"   # Prometheus metrics exposed by the collector
+      - "8889"   # Prometheus exporter metrics
+      - "13133" # health_check extension
+      - "4317"   # OTLP gRPC receiver
+      - "4318"   # OTLP http receiver
     depends_on:
     - prometheus
     - tempo
     - loki
+    networks:
+      - otel-demo
   tempo:
     image: grafana/tempo:${GRAFANA_TEMPO_VERSION}
     command: [ "-config.file=/etc/tempo.yaml" ]
     volumes:
       - ./shared/tempo.yaml:/etc/tempo.yaml
     ports:
+      - "3200" # tempo
       - "4317" # otlp grpc
-      - "14268" # jaeger ingest
-      - "3200:3200" # tempo
       - "4318" # otlp http
       - "9411" # zipkin
+      - "14268" # jaeger ingest
+    networks:
+      - otel-demo
   prometheus:
     image: prom/prometheus:${PROMETHEUS_VERSION}
     depends_on:
-      - frontend
       - roach
     command:
       - --config.file=/etc/prometheus/prometheus.yaml
@@ -112,6 +127,8 @@ services:
       - ./prometheus/prometheus.yaml:/etc/prometheus/prometheus.yaml
     ports:
       - "9090:9090"
+    networks:
+      - otel-demo
   grafana:
     image: grafana/grafana:${GRAFANA_VERSION}
     volumes:
@@ -127,15 +144,19 @@ services:
       - "3000:3000"
     depends_on:
     - prometheus
+    networks:
+      - otel-demo
   loki:
     image: grafana/loki:${GRAFANA_LOKI_VERSION}
     volumes:
       - ./data/loki:/loki/chunks # Persistent storage for logs (optional)
       - ./loki-config.yaml:/loki-config.yaml
     ports:
-      - 3100:3100 # Loki server port
+      - 3100 # Loki server port
     command:
       - -config.file=/loki-config.yaml
+    networks:
+      - otel-demo
   zookeeper:
     image: confluentinc/cp-zookeeper:${CONFLUENT_ZOOKEEPER_VERSION}
     environment:
@@ -143,6 +164,8 @@ services:
       ZOOKEEPER_TICK_TIME: 2000
     ports:
       - 2181:2181
+    networks:
+      - otel-demo
   kafka:
     image: confluentinc/cp-kafka:${CONFLUENT_KAFKA_VERSION}
     depends_on:
@@ -160,6 +183,8 @@ services:
       KAFKA_OPTS: "-javaagent:/opentelemetry-javaagent.jar -Dotel.jmx.target.system='jetty,kafka-broker' -Dotel.exporter.otlp.endpoint=${OTEL_COLLECTOR_ENDPOINT} -Dotel.service.name=kafka"
     volumes:
       - ./opentelemetry-javaagent.jar:/opentelemetry-javaagent.jar
+    networks:
+      - otel-demo
   kafka-ui:
     container_name: kafka-ui
     image: provectuslabs/kafka-ui:latest
@@ -171,6 +196,8 @@ services:
     #   - ./kui/config.yml:/etc/kafkaui/dynamic_config.yaml
     depends_on:
       - kafka
+    networks:
+      - otel-demo
   roach:
     image: cockroachdb/cockroach:${COCKROACH_DB_VERSION}
     command: /cockroach/cockroach.sh start-single-node --insecure
@@ -183,6 +210,8 @@ services:
     volumes:
       - ./data/cockroach-data/roach:/cockroach/cockroach-data
     entrypoint: "/bin/bash"
+    networks:
+      - otel-demo
   roach-init:
     command: /setup_db.sh
     depends_on:
@@ -191,6 +220,8 @@ services:
     volumes:
       - ./setup_db.sh:/setup_db.sh
     entrypoint: "/bin/bash"
+    networks:
+      - otel-demo
   portainer:
     image: portainer/portainer-ce:${PORTAINER_CE_VERSION}
     ports:
@@ -199,6 +230,8 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
       - /var/lib/docker/volumes:/var/lib/docker/volumes 
     restart: unless-stopped
+    networks:
+      - otel-demo
   locust-slow:
     image: locustio/locust:${LOCOST_VERSION}
     depends_on:
@@ -208,6 +241,8 @@ services:
     volumes:
       - ./shared/locust:/mnt/locust
     command: -f /mnt/locust/slow_tests.py -H http://producer-slow:8080
+    networks:
+      - otel-demo
   locust-fast:
     image: locustio/locust:${LOCOST_VERSION}
     depends_on:
@@ -217,3 +252,8 @@ services:
     volumes:
       - ./shared/locust:/mnt/locust
     command: -f /mnt/locust/fast_tests.py -H http://producer:8080
+    networks:
+      - otel-demo
+
+networks:
+  otel-demo:

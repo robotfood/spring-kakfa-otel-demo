@@ -8,7 +8,7 @@ class QuickstartUser(HttpUser):
     def test_journey_slow_json(self):
         payload = {
             "message": "test message " + str(random.randint(1, 1000)),
-            "delaySendSeconds": random.randint(2, 5)
+            "delaySendSeconds": random.randint(5, 10)
         }
         self.client.post(
             "/api/v1/kafka/publish",

@@ -1,18 +1,15 @@
 server:
   http_listen_port: 3200
+  http_listen_address: 0.0.0.0  # Add this line to listen on all interfaces
 
 distributor:
   receivers:                          
-    # jaeger:                           
-    #   protocols:                      
-    #     thrift_http:                  
-    #     grpc:                         
-    #     thrift_binary:
-    #     thrift_compact:
     otlp:
       protocols:
         http:
+          endpoint: "0.0.0.0:4318"  # Add explicit endpoint
         grpc:
+          endpoint: "0.0.0.0:4317"  # Add explicit endpoint
 
 ingester:
   max_block_duration: 5m               # cut the headblock when this much time passes. this is being set for demo purposes and should probably be left alone normally
@@ -46,4 +43,4 @@ storage:
       path: /tmp/tempo/blocks
 
 overrides:
-  metrics_generator_processors: [service-graphs, span-metrics] 
+  metrics_generator_processors: [service-graphs, span-metrics]

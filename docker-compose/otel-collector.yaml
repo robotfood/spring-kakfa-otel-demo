@@ -2,14 +2,18 @@ receivers:
   otlp:
     protocols:
       grpc:
+        endpoint: 0.0.0.0:4317
       http:
+        endpoint: 0.0.0.0:4318
+
 exporters:
-  otlp:
+  otlphttp:
+    endpoint: http://loki:3100/otlp
+  otlp/tempo:
     endpoint: http://tempo:4317
     tls:
       insecure: true
-  otlphttp:
-    endpoint:  http://loki:3100/otlp
+
 processors:
   batch:
   filter/ottl:
@@ -19,22 +23,13 @@ processors:
         - 'attributes["Service"] == "CockroachDB"'
         - 'resource.attributes["service.name"] == "CockroachDB"'
         - 'attributes["http.route"] == "/actuator/prometheus"'
-        # - 'resource.attributes["host.name"] == "localhost"'
-        # - 'name == "app_3"'
+
 service:
   pipelines:
     traces:
       receivers: [otlp]
-      processors:
-        # Apply the filter processor first
-        - filter/ottl
-        # Then apply the batch processor
-        # - batch
-      exporters: [otlp]
-    metrics:
-      # receivers: [otlp, prometheus]
-      receivers: [otlp]
-      exporters: [otlp]
+      processors: [filter/ottl, batch]
+      exporters: [otlp/tempo]
     logs:
       receivers: [otlp]
       exporters: [otlphttp]
