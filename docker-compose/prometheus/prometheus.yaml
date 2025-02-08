@@ -4,10 +4,10 @@ global:
   evaluation_interval: 5s
 
 rule_files:
-  # Include all rule files from the 'alerts' subfolder and its subdirectories
-  - "alerts/**/*.yaml"
-  # Include other specific rule files if needed
-  - "rules/recording-rules.yaml"
+  # # Include all rule files from the 'alerts' subfolder and its subdirectories
+  # - "alerts/**/*.yaml"
+  # # Include other specific rule files if needed
+  # - "rules/recording-rules.yaml"
 
 scrape_configs:
   - job_name: "prometheus"

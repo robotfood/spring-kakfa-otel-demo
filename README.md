@@ -11,7 +11,6 @@ This is a project for demonstrating observability concepts. It contains a docker
 * Zookeeper
 * Kafka
 * CockroachDB (OSS version)
-* Pyrra
 
 Currently, the non-containerized components are:
 
@@ -69,13 +68,6 @@ http://localhost:8088
 
 http://localhost:8089
 
-### Manually post a message to the Fast Poducer
-
-<ttp://localhost:8090/kafka/publish?message=abc123
-
-### Manually post a message to the Slow Producer
-
-<http://localhost:8091/kafka/publish?message=abc123&delay=5000>
 
 ### View the websocket GUI
 

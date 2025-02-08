@@ -84,6 +84,8 @@ services:
       - "4318:4318"   # OTLP http receiver
     depends_on:
     - prometheus
+    - tempo
+    - loki
   tempo:
     image: grafana/tempo:${GRAFANA_TEMPO_VERSION}
     command: [ "-config.file=/etc/tempo.yaml" ]
