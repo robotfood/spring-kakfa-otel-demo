@@ -38,3 +38,7 @@ build/
 
 # Docker Stuff
 docker-compose/data/
+
+# Jupyter Notebook stuff
+.ipynb_checkpoints/
+.jupyter/
