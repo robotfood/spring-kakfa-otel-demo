@@ -3,7 +3,7 @@ import logging
 
 # Set up logging configuration
 logging.basicConfig(
-    level=logging.INFO,
+    level=logging.DEBUG,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
 
@@ -40,7 +40,7 @@ def query_prometheus_targets() -> list:
             
             list_of_targets = []
             for target in response['data']['activeTargets']:
-                logger.debug("Found target: %s", target)
+                logger.debug("Found target: %s", target['discoveredLabels']['job'])
                 list_of_targets.append(target)
             return list_of_targets
         else:
