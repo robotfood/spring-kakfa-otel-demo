@@ -12,7 +12,27 @@ logger = logging.getLogger(__name__)
 from ollama import ChatResponse, chat
 MODEL_NAME='qwen2.5-coder:3b'
 PROMETHEUS_URL='http://localhost:9090'
-messages = [{'role': 'user', 'content': 'What can you query from Prometheus?'}]
+
+# Define the system prompt and initial messages
+messages = [
+    # {
+    #     'role': 'system',
+    #     'content': """You are a helpful assistant specialized in querying Prometheus metrics.
+    #     Your primary function is to help users understand and retrieve metrics from Prometheus.
+    #     When responding:
+    #     - Be concise and specific
+    #     - Focus on Prometheus-related information
+    #     - Suggest relevant metrics when appropriate
+    #     - Explain any technical terms used
+    #     - If somebody asks you to query Prometheus targets, you should respond with the available targets.
+    #     - If somebody asks you what you can query or return info on, assume they are asking about Prometheus targets"""
+    # },
+    {
+        'role': 'user',
+        'content': 'What can you query from Prometheus?'
+    }
+]
+
 
 # Define functions to be used as tools
 def query_prometheus_targets() -> list:
@@ -70,7 +90,12 @@ response: ChatResponse = chat(
   MODEL_NAME,
   messages=messages,
   tools=[query_prometheus_targets_tool],
-)
+  # Add temperature parameter (0.0 to 1.0)
+  # 0 more precise, 1 more creative
+  options={
+          "temperature": 0.2  # Low temperature for precise responses
+      }
+ )
 
 if response.message.tool_calls:
   # There may be multiple tool calls in the response
@@ -91,7 +116,14 @@ if response.message.tool_calls:
   messages.append({'role': 'tool', 'content': str(output), 'name': tool.function.name})
 
   # Get final response from model with function outputs
-  final_response = chat(MODEL_NAME, messages=messages)
+  # For general explanations, use medium temperature
+  final_response = chat(
+      MODEL_NAME, 
+      messages=messages,
+      options={
+        # Medium temperature for balanced responses
+        "temperature": 0.7
+    }  )  
   logger.info('Final response: %s', final_response.message.content)
 
 else:
