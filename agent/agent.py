@@ -17,7 +17,8 @@ PROMETHEUS_URL='http://localhost:9090'
 messages = [
     # {
     #     'role': 'system',
-    #     'content': """You are a helpful assistant specialized in querying Prometheus metrics.
+    #     'content': """You are a helpful assistant specialized in querying Prometheus metrics."""
+    # },
     #     Your primary function is to help users understand and retrieve metrics from Prometheus.
     #     When responding:
     #     - Be concise and specific
@@ -26,7 +27,6 @@ messages = [
     #     - Explain any technical terms used
     #     - If somebody asks you to query Prometheus targets, you should respond with the available targets.
     #     - If somebody asks you what you can query or return info on, assume they are asking about Prometheus targets"""
-    # },
     {
         'role': 'user',
         'content': 'What can you query from Prometheus?'
@@ -35,6 +35,7 @@ messages = [
 
 
 # Define functions to be used as tools
+# Should query this: http://localhost:9090/api/v1/targets
 def query_prometheus_targets() -> list:
     """
     Query the available targets of a Prometheus server.
