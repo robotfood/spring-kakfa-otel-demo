@@ -36,9 +36,12 @@ build/
 .vscode/
 *.code-workspace
 
-# Docker Stuff
+### Docker ###
 docker-compose/data/
 
-# Jupyter Notebook stuff
+# Jupyter Notebook ###
 .ipynb_checkpoints/
 .jupyter/
+
+### Python ###
+__pycache__/
