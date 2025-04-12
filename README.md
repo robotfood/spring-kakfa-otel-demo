@@ -35,54 +35,57 @@ This is a project for demonstrating observability concepts. It contains a docker
 
 ### Stop Observability Stack
 
-cd ./docker-compose \
-docker compose down
+* cd ./docker-compose \
+* docker compose down
 
 ### Restart Observability Stack
 
-cd ./docker-compose
-docker compose down && docker compose build && docker compose up -d
+* cd ./docker-compose
+* docker compose down && docker compose build && docker compose up -d
 
 ### Shell into a container
 
-Example: docker exec -it docker-compose-roach-1 /bin/sh
+* docker exec -it docker-compose-roach-1 /bin/sh
 
 ### Build the applicaiton
 
-mvn clean install -DskipTests
+* mvn clean install -DskipTests
 
 ### Start the demo apps via Maven
 
-mvn -pl spring-kafka-otel-consumer -am spring-boot:run -javaagent:./opentelemetry-javaagent.jar -Dotel.service.name=spring-kafka-demo -Dotel.exporter otlp.endpoint=<http://localhost:14317>
+* mvn -pl spring-kafka-otel-consumer -am spring-boot:run -javaagent:./opentelemetry-javaagent.jar -Dotel.service.name=spring-kafka-demo -Dotel.exporter otlp.endpoint=<http://localhost:14317>
 
-mvn -pl spring-kafka-otel-producer -am spring-boot:run
+* mvn -pl spring-kafka-otel-producer -am spring-boot:run
 
 ### Start traffic via Locust (Fast Producer)
 
-http://localhost:8088
+* http://localhost:8088
 
 ### Start traffic via Locust (Slow Producer)
 
-http://localhost:8089
+* http://localhost:8089
 
 
-### View the websocket GUI
+### View the Websocket Frontend
 
-<http://localhost:8094>
+* http://localhost:8094
 
 ### View the metrics
 
-<http://localhost:8091/actuator/prometheus>
-<http://localhost:8092/actuator/prometheus>
+* http://localhost:8091/actuator/prometheus
+* http://localhost:8092/actuator/prometheus
 
 ![HTTP metrics](./docs/image.png)
 
 ![Kafka metrics](./docs/image-1.png)
 
-### View the traces
+### View Tracing Data in Grafana
 
-<http://localhost:3000>
+* http://localhost:3000
 
 ![Traces view 1](./docs/image-2.png)
 
 ![Traces view 2](./docs/image-3.png)
+
+### View the CRDB Console
+* http://localhost:9999/#/overview/list
