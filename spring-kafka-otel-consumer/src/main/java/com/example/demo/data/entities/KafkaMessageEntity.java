@@ -19,7 +19,7 @@ import jakarta.persistence.Table;
 @NoArgsConstructor
 @AllArgsConstructor
 @Table(name = "kafka_message")
-public class KafkaMessage {
+public class KafkaMessageEntity {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.AUTO)

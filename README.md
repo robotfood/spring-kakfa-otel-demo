@@ -35,7 +35,7 @@ This is a project for demonstrating observability concepts. It contains a docker
 
 ### Stop Observability Stack
 
-* cd ./docker-compose \
+* cd ./docker-compose
 * docker compose down
 
 ### Restart Observability Stack
