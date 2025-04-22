@@ -30,7 +30,7 @@ This is a project for demonstrating observability concepts. It contains a docker
 
 ### Start Observability Stack
 
-* cd ./docker-compose 
+* cd ./docker-compose
 * docker-compose up -d
 
 ### Stop Observability Stack
