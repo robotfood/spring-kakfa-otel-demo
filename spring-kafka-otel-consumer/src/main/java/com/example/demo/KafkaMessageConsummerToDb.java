@@ -47,7 +47,7 @@ public class KafkaMessageConsummerToDb {
 		KafkaMessageEntity message = new KafkaMessageEntity();
 		message.setMessageBody(kafkaRecord.value());
 		message.setTimestamp(messageTimestampMillis);
-		message.setTopic(messageTopic); // Use the actual topic
+		message.setTopic(messageTopic);
 		logger.info("Writing message to the db");
 		kafkaMessageRepository.save(message);
 
