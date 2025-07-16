@@ -26,17 +26,15 @@ This is a project for demonstrating observability concepts. It contains a docker
 
 ### Compile the Java project
 
-* mvn clean install -DskipTests
+* mvn clean install
 
 ### Start Observability Stack
 
-* cd ./docker-compose
-* docker-compose up -d
+* cd ./docker-compose && docker-compose up -d
 
 ### Stop Observability Stack
 
-* cd ./docker-compose
-* docker compose down
+* cd ./docker-compose && docker compose down
 
 ### Restart Observability Stack
 
@@ -46,10 +44,6 @@ This is a project for demonstrating observability concepts. It contains a docker
 ### Shell into a container
 
 * docker exec -it docker-compose-roach-1 /bin/sh
-
-### Build the applicaiton
-
-* mvn clean install -DskipTests
 
 ### Start the demo apps via Maven
 
