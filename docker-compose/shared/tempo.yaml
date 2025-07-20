@@ -12,18 +12,19 @@ distributor:
           endpoint: "0.0.0.0:4317"  # Add explicit endpoint
 
 ingester:
-  max_block_duration: 5m               # cut the headblock when this much time passes. this is being set for demo purposes and should probably be left alone normally
-
+  # cut the headblock when this much time passes. this is being set for demo purposes and should probably be left alone normally
+  max_block_duration: 5m               
 compactor:
   compaction:
-    block_retention: 1h                # overall Tempo trace retention. set for demo purposes
-
+    # overall Tempo trace retention. set for demo purposes
+    block_retention: 1h                
 metrics_generator:
   processor:
     service_graphs:
       enable_client_server_prefix: false
     span_metrics:
       enable_target_info: true
+    local_blocks: {}   # <-- Add this line
   registry:
     external_labels:
       source: tempo
@@ -36,11 +37,13 @@ metrics_generator:
 
 storage:
   trace:
-    backend: local                     # backend configuration to use
+    # backend configuration to use
+    backend: local                     
     wal:
-      path: /tmp/tempo/wal             # where to store the the wal locally
+      # where to store the the wal locally
+      path: /tmp/tempo/wal             
     local:
       path: /tmp/tempo/blocks
 
 overrides:
-  metrics_generator_processors: [service-graphs, span-metrics]
+  metrics_generator_processors: [service-graphs, span-metrics, local-blocks]
