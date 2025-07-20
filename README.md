@@ -22,6 +22,7 @@ This is a project for demonstrating observability concepts. It contains a docker
 * Docker Compose
 * JDK 21
 
+
 ## How To Run?
 
 ### Compile the Java project
@@ -39,7 +40,7 @@ This is a project for demonstrating observability concepts. It contains a docker
 ### Restart Observability Stack
 
 * cd ./docker-compose
-* docker compose down && docker compose build && docker compose up -d
+* docker compose down && docker compose build --no-cache && docker compose up -d
 
 ### Shell into a container
 
