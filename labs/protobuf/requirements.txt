@@ -1,5 +1,0 @@
-opentelemetry-proto
-requests
-opentelemetry-sdk 
-grpcio 
-protobuf
