@@ -1,0 +1,10 @@
+1. Install the chart:
+
+   helm install my-release ./
+
+2. Access the services:
+
+   - Grafana: http://<grafana-service-ip>:3000
+   - Prometheus: http://<prometheus-service-ip>:9090
+   - Kafka UI: http://<kafka-ui-service-ip>:8899
+   - Nginx: http://<nginx-service-ip>:8088

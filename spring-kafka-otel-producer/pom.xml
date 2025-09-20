@@ -6,7 +6,7 @@
 	<parent>
 		<groupId>com.example</groupId>
 		<artifactId>spring-kafka-otel-demo</artifactId>
-		<version>1.0.0</version>
+		<version>0.0.1</version>
 	</parent>
 
 	<properties>
@@ -47,6 +47,17 @@
 				<configuration>
 					<fork>true</fork>
 					<skip>false</skip>
+					<image>
+						<name>emmettmoore/spring-kafka-otel-demo:${project.artifactId}</name>
+						<publish>true</publish>
+					</image>
+					<docker>
+						<publishRegistry>
+							<username>emmettmoore</username>
+							<password>${env.DOCKER_HUB_TOKEN}</password>
+							<url>https://index.docker.io/v1/</url>
+						</publishRegistry>
+					</docker>
 				</configuration>
 				<executions>
 					<execution>

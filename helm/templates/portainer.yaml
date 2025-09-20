@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-portainer
+  labels:
+    app: portainer
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: portainer
+  template:
+    metadata:
+      labels:
+        app: portainer
+    spec:
+      containers:
+        - name: portainer
+          image: "{{ .Values.portainer.image }}:{{ .Values.portainer.tag }}"
+          imagePullPolicy: {{ .Values.portainer.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.portainer.service.port }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-portainer
+  labels:
+    app: portainer
+spec:
+  type: {{ .Values.portainer.service.type }}
+  ports:
+    - port: {{ .Values.portainer.service.port }}
+      targetPort: {{ .Values.portainer.service.port }}
+      protocol: TCP
+  selector:
+    app: portainer

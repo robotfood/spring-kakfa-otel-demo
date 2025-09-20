@@ -1,0 +1,234 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-producer
+  labels:
+    app: producer
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: producer
+  template:
+    metadata:
+      labels:
+        app: producer
+    spec:
+      imagePullSecrets:
+        - name: regcred
+      containers:
+        - name: producer
+          image: "{{ .Values.producer.image }}:{{ .Values.producer.tag }}"
+          imagePullPolicy: {{ .Values.producer.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.producer.service.port }}
+          env:
+            - name: OTEL_SERVICE_NAME
+              value: {{ .Values.producer.env.OTEL_SERVICE_NAME | quote }}
+            - name: OTEL_METRICS_EXPORTER
+              value: {{ .Values.producer.env.OTEL_METRICS_EXPORTER | quote }}
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: {{ .Values.producer.env.OTEL_EXPORTER_OTLP_ENDPOINT | quote }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-producer
+  labels:
+    app: producer
+spec:
+  type: {{ .Values.producer.service.type }}
+  ports:
+    - port: {{ .Values.producer.service.port }}
+      targetPort: {{ .Values.producer.service.port }}
+      protocol: TCP
+  selector:
+    app: producer
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-producer-slow
+  labels:
+    app: producer-slow
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: producer-slow
+  template:
+    metadata:
+      labels:
+        app: producer-slow
+    spec:
+      imagePullSecrets:
+        - name: regcred
+      containers:
+        - name: producer-slow
+          image: "{{ (index .Values "producer-slow").image }}:{{ (index .Values "producer-slow").tag }}"
+          imagePullPolicy: {{ (index .Values "producer-slow").pullPolicy }}
+          ports:
+            - containerPort: {{ (index .Values "producer-slow").service.port }}
+          env:
+            - name: OTEL_SERVICE_NAME
+              value: {{ (index .Values "producer-slow").env.OTEL_SERVICE_NAME | quote }}
+            - name: OTEL_METRICS_EXPORTER
+              value: {{ (index .Values "producer-slow").env.OTEL_METRICS_EXPORTER | quote }}
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: {{ (index .Values "producer-slow").env.OTEL_EXPORTER_OTLP_ENDPOINT | quote }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-producer-slow
+  labels:
+    app: producer-slow
+spec:
+  type: {{ (index .Values "producer-slow").service.type }}
+  ports:
+    - port: {{ (index .Values "producer-slow").service.port }}
+      targetPort: {{ (index .Values "producer-slow").service.port }}
+      protocol: TCP
+  selector:
+    app: producer-slow
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-consumer
+  labels:
+    app: consumer
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: consumer
+  template:
+    metadata:
+      labels:
+        app: consumer
+    spec:
+      imagePullSecrets:
+        - name: regcred
+      containers:
+        - name: consumer
+          image: "{{ .Values.consumer.image }}:{{ .Values.consumer.tag }}"
+          imagePullPolicy: {{ .Values.consumer.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.consumer.service.port }}
+          env:
+            - name: OTEL_SERVICE_NAME
+              value: {{ .Values.consumer.env.OTEL_SERVICE_NAME | quote }}
+            - name: OTEL_METRICS_EXPORTER
+              value: {{ .Values.consumer.env.OTEL_METRICS_EXPORTER | quote }}
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: {{ .Values.consumer.env.OTEL_EXPORTER_OTLP_ENDPOINT | quote }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-consumer
+  labels:
+    app: consumer
+spec:
+  type: {{ .Values.consumer.service.type }}
+  ports:
+    - port: {{ .Values.consumer.service.port }}
+      targetPort: {{ .Values.consumer.service.port }}
+      protocol: TCP
+  selector:
+    app: consumer
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-websocket
+  labels:
+    app: websocket
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: websocket
+  template:
+    metadata:
+      labels:
+        app: websocket
+    spec:
+      imagePullSecrets:
+        - name: regcred
+      containers:
+        - name: websocket
+          image: "{{ .Values.websocket.image }}:{{ .Values.websocket.tag }}"
+          imagePullPolicy: {{ .Values.websocket.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.websocket.service.port }}
+          env:
+            - name: OTEL_SERVICE_NAME
+              value: {{ .Values.websocket.env.OTEL_SERVICE_NAME | quote }}
+            - name: OTEL_METRICS_EXPORTER
+              value: {{ .Values.websocket.env.OTEL_METRICS_EXPORTER | quote }}
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: {{ .Values.websocket.env.OTEL_EXPORTER_OTLP_ENDPOINT | quote }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-websocket
+  labels:
+    app: websocket
+spec:
+  type: {{ .Values.websocket.service.type }}
+  ports:
+    - port: {{ .Values.websocket.service.port }}
+      targetPort: {{ .Values.websocket.service.port }}
+      protocol: TCP
+  selector:
+    app: websocket
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-websocket-frontend
+  labels:
+    app: websocket-frontend
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: websocket-frontend
+  template:
+    metadata:
+      labels:
+        app: websocket-frontend
+    spec:
+      imagePullSecrets:
+        - name: regcred
+      containers:
+        - name: websocket-frontend
+          image: "{{ (index .Values "websocket-frontend").image }}:{{ (index .Values "websocket-frontend").tag }}"
+          imagePullPolicy: {{ (index .Values "websocket-frontend").pullPolicy }}
+          ports:
+            - containerPort: {{ (index .Values "websocket-frontend").service.port }}
+          env:
+            - name: OTEL_SERVICE_NAME
+              value: {{ (index .Values "websocket-frontend").env.OTEL_SERVICE_NAME | quote }}
+            - name: OTEL_METRICS_EXPORTER
+              value: {{ (index .Values "websocket-frontend").env.OTEL_METRICS_EXPORTER | quote }}
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: {{ (index .Values "websocket-frontend").env.OTEL_EXPORTER_OTLP_ENDPOINT | quote }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-websocket-frontend
+  labels:
+    app: websocket-frontend
+spec:
+  type: {{ (index .Values "websocket-frontend").service.type }}
+  ports:
+    - port: {{ (index .Values "websocket-frontend").service.port }}
+      targetPort: {{ (index .Values "websocket-frontend").service.port }}
+      protocol: TCP
+  selector:
+    app: websocket-frontend

@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-roach
+  labels:
+    app: roach
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: roach
+  template:
+    metadata:
+      labels:
+        app: roach
+    spec:
+      containers:
+        - name: roach
+          image: "{{ .Values.roach.image }}:{{ .Values.roach.tag }}"
+          imagePullPolicy: {{ .Values.roach.pullPolicy }}
+          ports:
+            - containerPort: 26257
+            - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-roach
+  labels:
+    app: roach
+spec:
+  type: {{ .Values.roach.service.type }}
+  ports:
+    - name: grpc
+      port: 26257
+      targetPort: 26257
+      protocol: TCP
+    - name: http
+      port: 8080
+      targetPort: 8080
+      protocol: TCP
+  selector:
+    app: roach
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Release.Name }}-roach-init
+  labels:
+    app: roach-init
+spec:
+  template:
+    metadata:
+      labels:
+        app: roach-init
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: roach-init
+          image: "{{ (index .Values "roach-init").image }}:{{ (index .Values "roach-init").tag }}"
+          imagePullPolicy: {{ (index .Values "roach-init").pullPolicy }}
+          command:
+            - /bin/bash
+            - -c
+            - "/cockroach/cockroach.sh init --insecure --host={{ .Release.Name }}-roach"

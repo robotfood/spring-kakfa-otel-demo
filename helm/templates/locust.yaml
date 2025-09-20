@@ -1,0 +1,76 @@
+# templates/locust.yaml
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-locust-slow
+# ...
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: locust-slow
+  template:
+    metadata:
+      labels:
+        app: locust-slow
+    spec:
+      containers:
+        - name: locust-slow
+          image: "{{ (index .Values "locust-slow").image }}:{{ (index .Values "locust-slow").tag }}"
+          imagePullPolicy: {{ (index .Values "locust-slow").pullPolicy }}
+          ports:
+            - containerPort: {{ (index .Values "locust-slow" "service").port }}
+          command: ["/bin/sh", "-c", "{{ (index .Values "locust-slow").command }}"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-locust-slow
+# ...
+spec:
+  type: {{ (index .Values "locust-slow" "service").type }}
+  ports:
+    - port: {{ (index .Values "locust-slow" "service").port }}
+      targetPort: {{ (index .Values "locust-slow" "service").port }}
+      protocol: TCP
+  selector:
+    app: locust-slow
+---
+# Repeat the same changes for the locust-fast Deployment and Service
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-locust-fast
+# ...
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: locust-fast
+  template:
+    metadata:
+      labels:
+        app: locust-fast
+    spec:
+      containers:
+        - name: locust-fast
+          image: "{{ (index .Values "locust-fast").image }}:{{ (index .Values "locust-fast").tag }}"
+          imagePullPolicy: {{ (index .Values "locust-fast").pullPolicy }}
+          ports:
+            - containerPort: {{ (index .Values "locust-fast" "service").port }}
+          command: ["/bin/sh", "-c", "{{ (index .Values "locust-fast").command }}"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-locust-fast
+# ...
+spec:
+  type: {{ (index .Values "locust-fast" "service").type }}
+  ports:
+    - port: {{ (index .Values "locust-fast" "service").port }}
+      targetPort: {{ (index .Values "locust-fast" "service").port }}
+      protocol: TCP
+  selector:
+    app: locust-fast
