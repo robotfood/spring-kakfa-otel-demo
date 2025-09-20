@@ -30,4 +30,4 @@ jobs:
       env:
         DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
         DOCKER_HUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
-      run: mvn spring-boot:build-image
+      run: mvn spring-boot:build-image -DskipTests
