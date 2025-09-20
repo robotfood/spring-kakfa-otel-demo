@@ -6,8 +6,8 @@ replicaCount: 1
 
 producer:
   image: "emmettmoore/spring-kafka-otel-demo"
-  tag: "0.0.1"
-  pullPolicy: IfNotPresent
+  tag: "spring-kafka-otel-producer"
+  pullPolicy: Always
   service:
     type: ClusterIP
     port: 8090
@@ -18,8 +18,8 @@ producer:
 
 producer-slow:
   image: "emmettmoore/spring-kafka-otel-demo"
-  tag: "0.0.1"
-  pullPolicy: IfNotPresent
+  tag: "spring-kafka-otel-producer"
+  pullPolicy: Always
   service:
     type: ClusterIP
     port: 8091
@@ -30,8 +30,8 @@ producer-slow:
 
 consumer:
   image: "emmettmoore/spring-kafka-otel-demo"
-  tag: "0.0.1"
-  pullPolicy: IfNotPresent
+  tag: "spring-kafka-otel-consumer"
+  pullPolicy: Always
   service:
     type: ClusterIP
     port: 8092
@@ -42,8 +42,8 @@ consumer:
 
 websocket:
   image: "emmettmoore/spring-kafka-otel-demo"
-  tag: "0.0.1"
-  pullPolicy: IfNotPresent
+  tag: "spring-kafka-otel-websocket"
+  pullPolicy: Always
   service:
     type: ClusterIP
     port: 8093
@@ -54,8 +54,8 @@ websocket:
 
 websocket-frontend:
   image: "emmettmoore/spring-kafka-otel-demo"
-  tag: "0.0.1"
-  pullPolicy: IfNotPresent
+  tag: "spring-kafka-otel-websocket-frontend"
+  pullPolicy: Always
   service:
     type: ClusterIP
     port: 8094
@@ -67,7 +67,7 @@ websocket-frontend:
 otel-collector:
   image: "otel/opentelemetry-collector-contrib"
   tag: "0.87.0"
-  pullPolicy: IfNotPresent
+  pullPolicy: Always
   service:
     type: ClusterIP
     ports:
@@ -81,7 +81,7 @@ otel-collector:
 tempo:
   image: "grafana/tempo"
   tag: "latest"
-  pullPolicy: IfNotPresent
+  pullPolicy: Always
   service:
     type: ClusterIP
     ports:
@@ -94,7 +94,7 @@ tempo:
 prometheus:
   image: "prom/prometheus"
   tag: "latest"
-  pullPolicy: IfNotPresent
+  pullPolicy: Always
   service:
     type: ClusterIP
     port: 9090
@@ -102,7 +102,7 @@ prometheus:
 grafana:
   image: "grafana/grafana"
   tag: "latest"
-  pullPolicy: IfNotPresent
+  pullPolicy: Always
   service:
     type: LoadBalancer
     port: 3000
@@ -115,7 +115,7 @@ grafana:
 loki:
   image: "grafana/loki"
   tag: "2.9.0"
-  pullPolicy: IfNotPresent
+  pullPolicy: Always
   service:
     type: ClusterIP
     port: 3100
@@ -123,7 +123,7 @@ loki:
 zookeeper:
   image: "confluentinc/cp-zookeeper"
   tag: "7.0.1"
-  pullPolicy: IfNotPresent
+  pullPolicy: Always
   service:
     type: ClusterIP
     port: 2181
@@ -131,7 +131,7 @@ zookeeper:
 kafka:
   image: "confluentinc/cp-kafka"
   tag: "7.0.1"
-  pullPolicy: IfNotPresent
+  pullPolicy: Always
   service:
     type: ClusterIP
     port: 9092
@@ -148,7 +148,7 @@ kafka:
 kafka-ui:
   image: "provectuslabs/kafka-ui"
   tag: "latest"
-  pullPolicy: IfNotPresent
+  pullPolicy: Always
   service:
     type: ClusterIP
     port: 8899
@@ -158,7 +158,7 @@ kafka-ui:
 roach:
   image: "cockroachdb/cockroach"
   tag: "latest"
-  pullPolicy: IfNotPresent
+  pullPolicy: Always
   service:
     type: ClusterIP
     ports:
@@ -169,12 +169,13 @@ roach:
 roach-init:
   image: "cockroachdb/cockroach"
   tag: "latest"
-  pullPolicy: IfNotPresent
+  pullPolicy: Always
 
 portainer:
+  enabled: false
   image: "portainer/portainer-ce"
   tag: "latest"
-  pullPolicy: IfNotPresent
+  pullPolicy: Always
   service:
     type: LoadBalancer
     port: 9000
@@ -182,7 +183,7 @@ portainer:
 locust-slow:
   image: "locustio/locust"
   tag: "latest"
-  pullPolicy: IfNotPresent
+  pullPolicy: Always
   service:
     type: ClusterIP
     port: 8087
@@ -191,7 +192,7 @@ locust-slow:
 locust-fast:
   image: "locustio/locust"
   tag: "latest"
-  pullPolicy: IfNotPresent
+  pullPolicy: Always
   service:
     type: ClusterIP
     port: 8089
@@ -200,7 +201,7 @@ locust-fast:
 nginx:
   image: "nginx"
   tag: "latest"
-  pullPolicy: IfNotPresent
+  pullPolicy: Always
   service:
     type: LoadBalancer
     port: 8088

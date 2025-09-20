@@ -48,6 +48,8 @@
 					<fork>true</fork>
 					<skip>false</skip>
 					<image>
+						<builder>paketobuildpacks/builder-jammy-base:latest</builder>
+						<imagePlatform>linux/amd64</imagePlatform>
 						<name>emmettmoore/spring-kafka-otel-demo:${project.artifactId}</name>
 						<publish>true</publish>
 					</image>
