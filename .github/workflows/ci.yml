@@ -27,4 +27,7 @@ jobs:
         password: ${{ secrets.DOCKERHUB_TOKEN }}
 
     - name: Build and push Docker images
+      env:
+        DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+        DOCKER_HUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
       run: mvn spring-boot:build-image
