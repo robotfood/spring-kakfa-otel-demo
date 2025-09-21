@@ -125,6 +125,8 @@ loki:
 kafka:
   broker:
     replicaCount: 1
+  controller:
+    replicaCount: 3
   kraft:
     enabled: true
   zookeeper:

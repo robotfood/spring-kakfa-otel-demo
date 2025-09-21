@@ -18,7 +18,6 @@ spring:
             ddl-auto: <create | create-drop | update | validate | none>
    kafka:
      consumer:
-        bootstrap-servers: kafka:9092
         group-id: spring-kafka-otel-consumer
         auto-offset-reset: earliest
         key-deserializer: org.apache.kafka.common.serialization.StringDeserializer

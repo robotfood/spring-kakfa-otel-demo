@@ -6,6 +6,7 @@ target/
 .mvn
 docker-compose/shared/locust/__pycache__/
 docker-compose/data/
+helm/charts/
 
 ### STS ###
 .apt_generated

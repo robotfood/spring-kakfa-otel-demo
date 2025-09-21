@@ -16,19 +16,30 @@ This is a project for demonstrating observability concepts. It contains a docker
 * A websocket application, which reads messages from CockroachDB and publishes them to a websocket
 * A front end that streams messages to a user from a websocket connection
 
+## Features
+
+*   **Distributed Tracing**: End-to-end tracing of requests across microservices using OpenTelemetry.
+*   **Metrics**: Collection and visualization of application and system metrics.
+*   **Logging**: Centralized logging for all services.
+*   **Kafka Integration**: Demonstrates Kafka producer and consumer patterns.
+*   **CockroachDB Integration**: Example of database interaction.
+*   **Websockets**: Real-time data streaming to a frontend.
+*   **Load Testing**: Using Locust for traffic generation.
+*   **Containerization**: Docker and Kubernetes deployment with Helm.
+
 ## Pre-requisites
 
 * Docker
 * Docker Compose
 * JDK 21
 
-## How To Run?
+## Local Development Setup
 
 ### Compile the Java project
 
 * mvn clean install
 
-### Start Observability Stack
+### Start Observability Stack with Docker Compose
 
 * cd ./docker-compose && docker-compose up -d
 
@@ -41,11 +52,35 @@ This is a project for demonstrating observability concepts. It contains a docker
 * cd ./docker-compose
 * docker compose down && docker compose build --no-cache && docker compose up -d
 
+### Running Spring Boot Applications Locally
+
+To run the Spring Boot applications locally, you need to provide the Kafka and CockroachDB connection details via environment variables.
+
+1.  **Set Kafka Bootstrap Servers:**
+    ```bash
+    export SPRING_KAFKA_BOOTSTRAP_SERVERS=localhost:9092
+    ```
+
+2.  **Set CockroachDB Datasource URL:**
+    ```bash
+    export SPRING_DATASOURCE_URL="jdbc:postgresql://localhost:26257/testdb?sslmode=disable"
+    ```
+
+3.  **Run the application:**
+    Navigate to the root directory of the specific application (e.g., `spring-kafka-otel-consumer`) and run:
+    ```bash
+    mvn spring-boot:run
+    ```
+    Alternatively, you can run from the project root:
+    ```bash
+    mvn -pl <module-name> spring-boot:run
+    ```
+
 ### Shell into a container
 
 * docker exec -it docker-compose-roach-1 /bin/sh
 
-### Building and Pushing Docker Images
+## Building and Pushing Docker Images
 
 To build and push the Docker images for the Spring Boot applications to your private Docker Hub repository (`emmettmoore`), follow these steps:
 
@@ -53,7 +88,6 @@ To build and push the Docker images for the Spring Boot applications to your pri
     *   On Linux/macOS: `export DOCKER_HUB_TOKEN="your_docker_hub_token"`
     *   On Windows (Command Prompt): `set DOCKER_HUB_TOKEN="your_docker_hub_token"`
     *   On Windows (PowerShell): `$env:DOCKER_HUB_TOKEN="your_docker_hub_token"`
-    *   dckr_pat_QBJgOcvZ6Xzc8DNnf3921InfNCs
 
 2.  **Build and Push Images:** Navigate to the root directory of your project and run the following Maven command:
 
@@ -63,11 +97,15 @@ To build and push the Docker images for the Spring Boot applications to your pri
 
     This command will build a Docker image for each of the Spring Boot modules (`spring-kafka-otel-consumer`, `spring-kafka-otel-producer`, `spring-kafka-otel-websocket`, and `spring-kafka-otel-websocket-frontend`) and push them to your Docker Hub repository (`emmettmoore/spring-kafka-otel-demo:<artifact-id>`).
 
-### Start the demo apps via Maven
+## Deployment to Kubernetes (Helm)
 
-* mvn -pl spring-kafka-otel-consumer -am spring-boot:run -javaagent:./opentelemetry-javaagent.jar -Dotel.service.name=spring-kafka-demo -Dotel.exporter otlp.endpoint=<http://localhost:14317>
+### Create image pull secret
+To create an image pull secret, refer to the Kubernetes documentation on creating `docker-registry` secrets.
 
-* mvn -pl spring-kafka-otel-producer -am spring-boot:run
+### Install the chart
+    * helm upgrade --install spring-kakfa-otel-demo ./helm
+
+## Usage / Accessing Services
 
 ### Start traffic via Locust (Fast Producer)
 
@@ -76,7 +114,6 @@ To build and push the Docker images for the Spring Boot applications to your pri
 ### Start traffic via Locust (Slow Producer)
 
 * http://localhost:8089
-
 
 ### View the Websocket Frontend
 
@@ -101,15 +138,3 @@ To build and push the Docker images for the Spring Boot applications to your pri
 
 ### View the CRDB Console
 * http://localhost:9999/#/overview/list
-
-## How to install the Helm Chart
-
-### Create image pull secret
-kubectl create secret docker-registry regcred \
---docker-server=https://index.docker.io/v1/ \
---docker-username=emmettmoore \
---docker-password=dckr_pat_QBJgOcvZ6Xzc8DNnf3921InfNCs \
---docker-email=emmett.v.moore@gmail.com
-
-### Install the chart
-    * helm upgrade --install spring-kakfa-otel-demo ./helm
