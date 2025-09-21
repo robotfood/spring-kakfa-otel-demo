@@ -1,4 +1,4 @@
-name: Java CI with Maven
+name: Build containers and push to Dockerhub on code change
 
 on:
   push:
@@ -26,8 +26,17 @@ jobs:
         username: ${{ secrets.DOCKERHUB_USERNAME }}
         password: ${{ secrets.DOCKERHUB_TOKEN }}
 
+    - name: Cache Maven dependencies
+      uses: actions/cache@v3
+      with:
+        path: ~/.m2/repository
+        key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
+        restore-keys: |
+          ${{ runner.os }}-maven-
+
     - name: Build and push Docker images
       env:
         DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
         DOCKER_HUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        BP_CACHE_IMAGE: emmettmoore/spring-kafka-otel-demo-cache:latest
       run: mvn spring-boot:build-image -DskipTests

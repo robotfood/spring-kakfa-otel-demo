@@ -3,3 +3,10 @@ name: spring-kakfa-otel-demo
 description: A Helm chart for the spring-kakfa-otel-demo application
 version: 0.0.1
 appVersion: "0.0.1"
+dependencies:
+- name: cockroachdb
+  version: "11.1.5"
+  repository: "https://charts.cockroachdb.com/"
+- name: kafka
+  version: "32.4.3"
+  repository: "https://charts.bitnami.com/bitnami"

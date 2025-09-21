@@ -57,6 +57,9 @@
 						<imagePlatform>linux/amd64</imagePlatform>
 						<name>emmettmoore/spring-kafka-otel-demo:${project.artifactId}</name>
 						<publish>true</publish>
+						<env>
+							<BP_CACHE_IMAGE>emmettmoore/spring-kafka-otel-demo-cache:latest</BP_CACHE_IMAGE>
+						</env>
 					</image>
 					<docker>
 						<publishRegistry>

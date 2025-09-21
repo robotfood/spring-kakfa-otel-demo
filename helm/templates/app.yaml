@@ -23,6 +23,8 @@ spec:
           ports:
             - containerPort: {{ .Values.producer.service.port }}
           env:
+            - name: SPRING_KAFKA_BOOTSTRAP_SERVERS
+              value: {{ .Values.kafka.bootstrapServers | quote }}
             - name: OTEL_SERVICE_NAME
               value: {{ .Values.producer.env.OTEL_SERVICE_NAME | quote }}
             - name: OTEL_METRICS_EXPORTER
@@ -117,6 +119,10 @@ spec:
           ports:
             - containerPort: {{ .Values.consumer.service.port }}
           env:
+            - name: SPRING_KAFKA_BOOTSTRAP_SERVERS
+              value: {{ .Values.kafka.bootstrapServers | quote }}
+            - name: SPRING_DATASOURCE_URL
+              value: "jdbc:postgresql://{{ .Values.consumer.db.host }}:26257/testdb?sslmode=disable"
             - name: OTEL_SERVICE_NAME
               value: {{ .Values.consumer.env.OTEL_SERVICE_NAME | quote }}
             - name: OTEL_METRICS_EXPORTER

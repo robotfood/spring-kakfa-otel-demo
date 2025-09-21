@@ -39,6 +39,8 @@ consumer:
     OTEL_SERVICE_NAME: "consumer"
     OTEL_METRICS_EXPORTER: "none"
     OTEL_EXPORTER_OTLP_ENDPOINT: "http://otel-collector:4318"
+  db:
+    host: spring-kakfa-otel-demo-cockroachdb-public
 
 websocket:
   image: "emmettmoore/spring-kafka-otel-demo"
@@ -120,30 +122,17 @@ loki:
     type: ClusterIP
     port: 3100
 
-zookeeper:
-  image: "confluentinc/cp-zookeeper"
-  tag: "7.0.1"
-  pullPolicy: Always
-  service:
-    type: ClusterIP
-    port: 2181
-
 kafka:
-  image: "confluentinc/cp-kafka"
-  tag: "7.0.1"
-  pullPolicy: Always
-  service:
-    type: ClusterIP
-    port: 9092
-  externalPort: 29092
-  env:
-    KAFKA_BROKER_ID: "1"
-    KAFKA_ZOOKEEPER_CONNECT: "zookeeper:2181"
-    KAFKA_ADVERTISED_LISTENERS: "PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:29092"
-    KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT"
-    KAFKA_INTER_BROKER_LISTENER_NAME: "PLAINTEXT"
-    KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
-    KAFKA_OPTS: "-javaagent:/opentelemetry-javaagent.jar -Dotel.jmx.target.system='jetty,kafka-broker' -Dotel.exporter.otlp.endpoint=http://otel-collector:4318 -Dotel.service.name=kafka"
+  broker:
+    replicaCount: 1
+  kraft:
+    enabled: true
+  zookeeper:
+    enabled: false
+  listeners:
+    client:
+      protocol: PLAINTEXT
+  bootstrapServers: "spring-kakfa-otel-demo-kafka:9092"
 
 kafka-ui:
   image: "provectuslabs/kafka-ui"
@@ -155,21 +144,16 @@ kafka-ui:
   env:
     DYNAMIC_CONFIG_ENABLED: "true"
 
-roach:
-  image: "cockroachdb/cockroach"
-  tag: "latest"
-  pullPolicy: Always
-  service:
-    type: ClusterIP
-    ports:
-      - { name: grpc, port: 26257 }
-      - { name: http, port: 8080 }
-  externalPort: 9999
-
-roach-init:
-  image: "cockroachdb/cockroach"
-  tag: "latest"
-  pullPolicy: Always
+cockroachdb:
+  statefulset:
+    replicas: 1
+  tls:
+    enabled: false
+    certs:
+      selfSigner:
+        rotateCerts: false
+  conf:
+    insecure: true
 
 portainer:
   enabled: false
@@ -187,7 +171,8 @@ locust-slow:
   service:
     type: ClusterIP
     port: 8087
-  command: "-f /mnt/locust/slow_tests.py -H http://producer-slow:8080"
+  command: ["locust"]
+  args: ["-f", "/mnt/locust/slow_tests.py", "-H", "http://producer-slow:8080"]
 
 locust-fast:
   image: "locustio/locust"
@@ -196,7 +181,8 @@ locust-fast:
   service:
     type: ClusterIP
     port: 8089
-  command: "-f /mnt/locust/fast_tests.py -H http://producer:8080"
+  command: ["locust"]
+  args: ["-f", "/mnt/locust/fast_tests.py", "-H", "http://producer:8080"]
 
 nginx:
   image: "nginx"
