@@ -40,7 +40,7 @@ This is a project for demonstrating observability concepts. It contains a docker
 * mvn clean install
 
 ### Start Observability Stack with Docker Compose
-
+* cd ./docker-compose/base-image && docker build --build-arg CORRETTO_VERSION=22-alpine --build-arg OPENTELEMETRY_JAVA_AGENT_VERSION=2.18.0 -f Dockerfile.base -t robotfood/java-otel-base:1.0.0 .
 * cd ./docker-compose && docker-compose up -d
 
 ### Stop Observability Stack
@@ -99,6 +99,9 @@ To build and push the Docker images for the Spring Boot applications to your pri
 
 ## Deployment to Kubernetes (Helm)
 
+## Install dependent charts
+* TODO for Kafka and CRDB
+
 ### Create image pull secret
 To create an image pull secret, refer to the Kubernetes documentation on creating `docker-registry` secrets.
 
@@ -124,17 +127,17 @@ To create an image pull secret, refer to the Kubernetes documentation on creatin
 * http://localhost:8091/actuator/prometheus
 * http://localhost:8092/actuator/prometheus
 
-![HTTP metrics](./docs/image.png)
+![HTTP metrics](./image.png)
 
-![Kafka metrics](./docs/image-1.png)
+![Kafka metrics](./image-1.png)
 
 ### View Tracing Data in Grafana
 
 * http://localhost:3000
 
-![Traces view 1](./docs/image-2.png)
+![Traces view 1](./image-2.png)
 
-![Traces view 2](./docs/image-3.png)
+![Traces view 2](./image-3.png)
 
 ### View the CRDB Console
 * http://localhost:9999/#/overview/list

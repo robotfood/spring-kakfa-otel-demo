@@ -106,7 +106,7 @@ grafana:
   tag: "latest"
   pullPolicy: Always
   service:
-    type: LoadBalancer
+    type: ClusterIP
     port: 3000
   env:
     GF_AUTH_ANONYMOUS_ENABLED: "true"

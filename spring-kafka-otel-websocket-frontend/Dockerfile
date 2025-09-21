@@ -1,4 +1,4 @@
-FROM myorg/java-otel-base:1.0.0
+FROM robotfood/java-otel-base:1.0.0
 
 COPY ./target/spring-kafka-otel-websocket-frontend-1.0.0.jar  /app/app.jar
 

@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-kafka-ui
+  labels:
+    app: kafka-ui
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: kafka-ui
+  template:
+    metadata:
+      labels:
+        app: kafka-ui
+    spec:
+      containers:
+        - name: kafka-ui
+          image: "{{ .Values.kafka-ui.image }}:{{ .Values.kafka-ui.tag }}"
+          imagePullPolicy: {{ .Values.kafka-ui.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.kafka-ui.service.port }}
+          env:
+            - name: DYNAMIC_CONFIG_ENABLED
+              value: {{ .Values.kafka-ui.env.DYNAMIC_CONFIG_ENABLED | quote }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-kafka-ui
+  labels:
+    app: kafka-ui
+spec:
+  type: {{ .Values.kafka-ui.service.type }}
+  ports:
+    - port: {{ .Values.kafka-ui.service.port }}
+      targetPort: {{ .Values.kafka-ui.service.port }}
+      protocol: TCP
+  selector:
+    app: kafka-ui
