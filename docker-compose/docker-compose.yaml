@@ -213,16 +213,24 @@ services:
     depends_on:
       - producer
 
-  nginx:
-    image: nginx:latest
+  landing-page:
+    build:
+      context: ./landing-page
+      dockerfile: Dockerfile
     ports:
-      - "8088:80"
-    volumes:
-      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - "80:80" # Expose landing page on host port 80
+    restart: unless-stopped
     depends_on:
       - producer
       - producer-slow
+      - consumer
+      - websocket
       - websocket-frontend
+      - prometheus
+      - grafana
+      - roach
+      - locust-slow
+      - locust-fast
 
 volumes:
   prometheus_data:
