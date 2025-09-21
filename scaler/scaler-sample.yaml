@@ -1,0 +1,12 @@
+apiVersion: scaler.example.com/v1
+kind: Scaler
+metadata:
+  name: my-app-scaler
+  namespace: default # The namespace of this Scaler resource
+spec:
+  deploymentName: "your-deployment-name" # The name of the deployment to scale
+  namespace: "default" # The namespace of the deployment to scale
+  scaleUpThreshold: 0.8
+  scaleDownThreshold: 0.2
+  metricsEndpoint: "/metrics"
+  metricsPort: 8080

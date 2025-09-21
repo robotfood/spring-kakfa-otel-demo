@@ -1,5 +1,46 @@
-# templates/locust.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-locust-tests
+  labels:
+    app: locust
+data:
+  fast_tests.py: |
+    import random
+    import time
+    from locust import HttpUser, task, between
 
+    class QuickstartUser(HttpUser):
+
+        @task(3)
+        def test_journey_fast_json(self):
+            payload = {
+                "message": "test message " + str(random.randint(1, 1000))
+            }
+            self.client.post(
+                "/api/v1/kafka/publish",
+                json=payload,
+                headers={"Content-Type": "application/json"}
+            )
+  slow_tests.py: |
+    import random
+    import time
+    from locust import HttpUser, task, between
+
+    class QuickstartUser(HttpUser):
+
+        @task(3)
+        def test_journey_slow_json(self):
+            payload = {
+                "message": "test message " + str(random.randint(1, 1000)),
+                "delaySendSeconds": random.randint(5, 10)
+            }
+            self.client.post(
+                "/api/v1/kafka/publish",
+                json=payload,
+                headers={"Content-Type": "application/json"}
+            )
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -22,7 +63,15 @@ spec:
           ports:
             - containerPort: {{ (index .Values "locust-slow" "service").port }}
           command: ["locust"]
-          args: ["-f", "/mnt/locust/slow_tests.py", "-H", "http://producer-slow:8080"]
+          args: ["-f", "/mnt/locust/slow_tests.py", "-H", "http://spring-kakfa-otel-demo-producer-slow:8080"]
+          volumeMounts:
+            - name: locust-tests
+              mountPath: /mnt/locust/slow_tests.py
+              subPath: slow_tests.py
+      volumes:
+        - name: locust-tests
+          configMap:
+            name: {{ .Release.Name }}-locust-tests
 ---
 apiVersion: v1
 kind: Service
@@ -61,7 +110,15 @@ spec:
           ports:
             - containerPort: {{ (index .Values "locust-fast" "service").port }}
           command: ["locust"]
-          args: ["-f", "/mnt/locust/fast_tests.py", "-H", "http://producer:8080"]
+          args: ["-f", "/mnt/locust/fast_tests.py", "-H", "http://spring-kakfa-otel-demo-producer:8080"]
+          volumeMounts:
+            - name: locust-tests
+              mountPath: /mnt/locust/fast_tests.py
+              subPath: fast_tests.py
+      volumes:
+        - name: locust-tests
+          configMap:
+            name: {{ .Release.Name }}-locust-tests
 ---
 apiVersion: v1
 kind: Service
