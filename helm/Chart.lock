@@ -5,5 +5,14 @@ dependencies:
 - name: kafka
   repository: https://charts.bitnami.com/bitnami
   version: 32.4.3
-digest: sha256:495a03ce22ea5e48fac287eca00c8b8181e3102667267986873c8ad3a5ee394e
-generated: "2025-09-20T20:28:54.655765-04:00"
+- name: tempo
+  repository: https://grafana.github.io/helm-charts
+  version: 1.8.0
+- name: loki-stack
+  repository: https://grafana.github.io/helm-charts
+  version: 2.10.2
+- name: kube-prometheus-stack
+  repository: https://prometheus-community.github.io/helm-charts
+  version: 58.2.1
+digest: sha256:03becd9bd92f3068dc28d6e0eb190ac16c1db663a02d8e684546d4f5e7f7ce62
+generated: "2025-09-23T07:24:20.194738-04:00"

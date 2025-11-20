@@ -99,16 +99,21 @@ To build and push the Docker images for the Spring Boot applications to your pri
 
 ## Deployment to Kubernetes (Helm)
 
-## Install dependent charts
-* TODO for Kafka and CRDB
+### Install dependent charts
+* helm dependency update ./helm
+* 
 
 ### Create image pull secret
 To create an image pull secret, refer to the Kubernetes documentation on creating `docker-registry` secrets.
 
 ### Install the chart
-    * helm upgrade --install spring-kakfa-otel-demo ./helm
+    * helm upgrade --install otel-demo ./helm --namespace otel-demo --create-namespace
 
 ## Usage / Accessing Services
+
+### Port-forward to Grafana
+export POD_NAME=$(kubectl --namespace otel-demo get pod -l "app.kubernetes.io/name=grafana,app.kubernetes.io/instance=kube-prometheus-stack" -oname)
+kubectl --namespace otel-demo port-forward $POD_NAME 3000
 
 ### Start traffic via Locust (Fast Producer)
 
@@ -141,3 +146,6 @@ To create an image pull secret, refer to the Kubernetes documentation on creatin
 
 ### View the CRDB Console
 * http://localhost:9999/#/overview/list
+
+# References
+* https://github.com/prometheus-community/helm-charts

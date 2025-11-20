@@ -80,48 +80,6 @@ otel-collector:
       - { name: otlp-grpc, port: 4317 }
       - { name: otlp-http, port: 4318 }
 
-tempo:
-  image: "grafana/tempo"
-  tag: "latest"
-  pullPolicy: Always
-  service:
-    type: ClusterIP
-    ports:
-      - { name: tempo, port: 3200 }
-      - { name: otlp-grpc, port: 4317 }
-      - { name: otlp-http, port: 4318 }
-      - { name: zipkin, port: 9411 }
-      - { name: jaeger-ingest, port: 14268 }
-
-prometheus:
-  image: "prom/prometheus"
-  tag: "latest"
-  pullPolicy: Always
-  service:
-    type: ClusterIP
-    port: 9090
-
-grafana:
-  image: "grafana/grafana"
-  tag: "latest"
-  pullPolicy: Always
-  service:
-    type: ClusterIP
-    port: 3000
-  env:
-    GF_AUTH_ANONYMOUS_ENABLED: "true"
-    GF_AUTH_ANONYMOUS_ORG_ROLE: "Admin"
-    GF_AUTH_DISABLE_LOGIN_FORM: "true"
-    GF_FEATURE_TOGGLES_ENABLE: "traceqlEditor"
-
-loki:
-  image: "grafana/loki"
-  tag: "2.9.0"
-  pullPolicy: Always
-  service:
-    type: ClusterIP
-    port: 3100
-
 kafka:
   broker:
     replicaCount: 1
@@ -136,15 +94,6 @@ kafka:
       protocol: PLAINTEXT
   bootstrapServers: "spring-kakfa-otel-demo-kafka:9092"
 
-kafka-ui:
-  image: "provectuslabs/kafka-ui"
-  tag: "latest"
-  pullPolicy: Always
-  service:
-    type: ClusterIP
-    port: 8899
-  env:
-    DYNAMIC_CONFIG_ENABLED: "true"
 
 cockroachdb:
   statefulset:
@@ -186,10 +135,17 @@ locust-fast:
   command: ["locust"]
   args: ["-f", "/mnt/locust/fast_tests.py", "-H", "http://producer:8080"]
 
-nginx:
-  image: "nginx"
-  tag: "latest"
-  pullPolicy: Always
-  service:
-    type: LoadBalancer
-    port: 8088
+loki-stack:
+  promtail:
+    enabled: true
+    config:
+      snippets:
+        scrapeConfigs: |
+          - job_name: kubernetes-pods
+            kubernetes_sd_configs:
+              - role: pod
+            relabel_configs:
+              - source_labels:
+                  - __meta_kubernetes_namespace
+                action: keep
+                regex: otel-demo
