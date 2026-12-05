@@ -30,6 +30,23 @@
         <lombok.version>1.18.48</lombok.version>
         <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
     </properties>
+    <!-- Security overrides ahead of Spring Boot and kafka-clients. Drop each one once they catch up. -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <!-- CVE-2026-108106, CVE-2026-93451 -->
+                <groupId>org.xerial.snappy</groupId>
+                <artifactId>snappy-java</artifactId>
+                <version>1.1.10.9</version>
+            </dependency>
+            <dependency>
+                <!-- CVE-2026-106451 -->
+                <groupId>at.yawk.lz4</groupId>
+                <artifactId>lz4-java</artifactId>
+                <version>1.11.4</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
     <build>
         <plugins>
             <plugin>

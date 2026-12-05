@@ -98,44 +98,55 @@ docker run --rm $COSIGN_IMAGE verify $TRIVY_IMAGE \
 ## How statements are scoped
 
 Each target has its own file, `vex/<target>.openvex.json`, applied only to that target's scan.
-That lets one CVE have different answers: `CVE-2026-41731` (spring-kafka) is `not_affected`
-in the producer and `under_investigation` in the consumer.
+That lets one CVE have different answers in different services.
 
 Products are identified by Maven purl **including the version**, so upgrading a library
 drops the old claim and forces a fresh look. If you publish these files for other people,
 make the image the product (`pkg:oci/...`) and the library a `subcomponent`.
 
-## First run (2026-12-05)
+## History (2026-12-05)
 
-Before VEX there were 59 distinct High or Critical findings (CVE and package version) across the
-four service images and the OTel agent jar. The gate **fails**, as it should: most are not triaged.
+| Stage | Distinct High or Critical findings | Gate |
+|---|---|---|
+| First run, Spring Boot 3.5.5 | 59 | fails |
+| After the Spring Boot 4.2.0 and OTel agent 2.34.0 upgrades | 3 | fails |
+| After overriding snappy-java to 1.1.10.9 and lz4-java to 1.11.4 | 0 | passes |
 
-| CVE | Component | Target | Status | Reason |
-|---|---|---|---|---|
-| CVE-2026-43512, CVE-2026-65905 | tomcat-embed-core | all 4 services | `not_affected` | DIGEST authentication is not configured |
-| CVE-2026-40477 | thymeleaf | frontend | `not_affected` | No user input reaches the template engine |
-| CVE-2026-41731 | spring-kafka | producer | `not_affected` | No consumer, so no inbound headers |
-| CVE-2026-41731 | spring-kafka | consumer | `under_investigation` | Must prove the header mapper never runs |
-| CVE-2026-33701 | OTel Java agent 2.5.0 | agent | `under_investigation` | Must check for reachable RMI/JMX sockets |
+There are **no VEX statements at the moment**: every finding was fixed, so `vex/` is empty.
+The first round of statements covered old versions and is in git history (commit `783c546c`),
+which is a useful set of examples.
 
-These are first-pass judgments from reading advisories, source and SBOMs. Nothing was tested by
-running an exploit, and a second person should review them.
+The same CVE can need different answers per service. For CVE-2026-108106 (snappy decompression),
+the draft triage was `affected` for the consumer, which decompresses whatever is published to its
+topic, and `not_affected` for the producer, which only compresses with gzip. Both were patched instead.
 
-## Next triage
+## Adding a statement
 
-- **Close the two open investigations** within 14 days. For the agent, upgrading to 2.26.1 or later is
-  probably cheaper than proving it safe. Both copies are old: the committed jar is 2.5.0 and
-  `Dockerfile.base` downloads 2.20.0.
-- **Upgrade in bulk.** Tomcat, Jackson, Thymeleaf, Kafka client and PostgreSQL driver findings list
-  fixed versions. Spring Boot 3.5.x open source support ended on 2026-06-30, and some Spring fixes
-  list only 7.x, so plan a Spring Boot 4 upgrade.
-- **Other Thymeleaf CVEs** (CVE-2026-40478, CVE-2026-41901) need their own advisory check.
+When a finding cannot be fixed yet, create `vex/<target>.openvex.json`:
+
+```json
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://openvex.dev/docs/spring-kafka-otel-demo/<target>",
+  "author": "<who decided>",
+  "timestamp": "<now, RFC 3339>",
+  "version": 1,
+  "statements": [{
+    "vulnerability": { "name": "<CVE>" },
+    "products": [{ "@id": "<package purl with version, from the gate output or SBOM>" }],
+    "status": "under_investigation",
+    "status_notes": "<what is known and what still has to be checked>"
+  }]
+}
+```
+
+Delete statements once their component is upgraded. The gate checks the age of every statement,
+including ones that no longer match anything.
 
 ## Limits
 
 - The pipeline scans the **Paketo images**, as built by CI. `docker-compose` builds from the module
-  `Dockerfile`s instead, so those images are not covered. They expect `*-1.0.0.jar` while the POM
-  version is `0.0.1`, so they may not build as is.
+  `Dockerfile`s instead, so those images are not covered.
 - Third-party images (Kafka, CockroachDB, Grafana and others) and the `scaler` module are not scanned.
 - The Paketo builder is `latest`, so results can change without a commit.
 - Actuator exposes `"*"`, which widens what an attacker can reach. Weigh that in every triage.
