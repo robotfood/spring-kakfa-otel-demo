@@ -22,9 +22,6 @@ management:
       # Define percentiles to track (e.g., 95th and 99th percentile)
       percentiles:
         all: 0.5, 0.95, 0.99
-      web:
-         server:
-            auto-time-request: true
    prometheus:
       metrics:
          export:
