@@ -1,23 +1,24 @@
 # MyAngularApp
 
-## Browser monitoring (Grafana Faro)
+## Browser monitoring and tracing (Grafana Faro)
 
-`src/app/faro-initializer.ts` sends errors, console output, web vitals, page views and sessions to Grafana Alloy,
-which stores them in Loki. To try it:
+The page has one form that publishes a message through the producer. `src/app/faro-initializer.ts` sends errors,
+console output, web vitals, page views, sessions and traces to Grafana Alloy: logs go to Loki, traces go through
+the OTel collector to Tempo.
 
 ```bash
-(cd ../docker-compose && docker compose up -d alloy loki grafana)
-npm start   # then open http://localhost:4200
+mvn -f ../pom.xml clean package -DskipTests -Dimage.publish=false
+(cd ../docker-compose && docker compose up -d --build producer consumer alloy grafana tempo loki)
+npm start   # then open http://localhost:4200 and press Send
+node scripts/trace-check.mjs   # optional: asserts one trace spans page, producer and consumer
 ```
 
-In Grafana (http://localhost:3000), Explore → Loki: `{service_name="frontend"}`.
+In Grafana (http://localhost:3000): Explore → Tempo, `{resource.service.name="frontend"}`; Explore → Loki,
+`{service_name="frontend"}`.
 
-The collector address is the `faro-url` meta tag in `src/index.html`. The receiver only accepts browsers on
-`http://localhost:4200` (`../docker-compose/alloy.config`). Browser tracing is not set up.
-
-
-
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.1.5 and upgraded to 22.3.
+`npm start` proxies `/api` to the producer on `localhost:8090` (`proxy.conf.json`), so requests are same-origin and
+carry a `traceparent` header. The collector address is the `faro-url` meta tag in `src/index.html`; the receiver only
+accepts browsers on `http://localhost:4200` (`../docker-compose/alloy.config`).
 
 ## Development server
 

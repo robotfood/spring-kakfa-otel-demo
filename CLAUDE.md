@@ -67,7 +67,7 @@ The producer also supports a `delaySendSeconds` field to simulate slow producers
 | `spring-kafka-otel-websocket-frontend` | 8094 | Thymeleaf UI + STOMP client |
 | `scaler` | — | K8s custom controller for autoscaling based on metrics |
 
-`kafka-otel-websocket-frontend` (Angular) is still the starter page and not part of the message flow. It runs with `npm start` (not a Compose service) and reports browser telemetry via Grafana Faro to the `alloy` service (:12347), which writes to Loki.
+`kafka-otel-websocket-frontend` (Angular) is a one-form page that publishes through the producer (`npm start`, which proxies `/api` to :8090; not a Compose service). Grafana Faro reports browser logs and traces to the `alloy` service (:12347), which sends logs to Loki and traces via the OTel collector to Tempo. `scripts/trace-check.mjs` there asserts a trace spans browser, producer and consumer.
 
 ### Observability Stack (Docker Compose)
 

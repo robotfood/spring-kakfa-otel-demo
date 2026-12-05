@@ -39,8 +39,8 @@ browse() {
 }
 browse --dump-dom >"$tmp/dom.html" 2>"$tmp/chrome.log"
 
-grep -q 'Hello, my-angular-app' "$tmp/dom.html" || { echo "FAIL: title not rendered"; exit 1; }
-grep -q 'Congratulations! Your app is running' "$tmp/dom.html" || { echo "FAIL: body text not rendered"; exit 1; }
+grep -q 'Send a message' "$tmp/dom.html" || { echo "FAIL: title not rendered"; exit 1; }
+grep -q 'type="submit"' "$tmp/dom.html" || { echo "FAIL: send button not rendered"; exit 1; }
 # A production build of this app logs nothing, so any console message is a failure.
 if grep 'CONSOLE' "$tmp/chrome.log"; then echo "FAIL: browser console output"; exit 1; fi
 grep -q '"name":"frontend"' "$tmp/faro.jsonl" 2>/dev/null || { echo "FAIL: Faro sent nothing to the collector"; exit 1; }

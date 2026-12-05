@@ -74,6 +74,7 @@ services:
       - "12347:12347" # Faro receiver for the Angular front end
     depends_on:
       - loki
+      - otel-collector
 
   zookeeper:
     image: confluentinc/cp-zookeeper:${CONFLUENT_ZOOKEEPER_VERSION}
