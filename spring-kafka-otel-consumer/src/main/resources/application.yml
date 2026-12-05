@@ -12,10 +12,11 @@ spring:
       #password: password
       driver-class-name: org.postgresql.Driver
    jpa:
+      hibernate:
+         ddl-auto: update
       properties:
          hibernate:
             dialect: org.hibernate.dialect.PostgreSQLDialect
-            ddl-auto: <create | create-drop | update | validate | none>
    kafka:
      consumer:
         group-id: spring-kafka-otel-consumer

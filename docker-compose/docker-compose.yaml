@@ -1,8 +1,6 @@
-version: '3.8'
-
 services:
   otel-collector:
-    image: otel/opentelemetry-collector-contrib:0.87.0
+    image: otel/opentelemetry-collector-contrib:${OPENTELEMETRY_COLLECTOR_CONTRIB_VERSION}
     command: ["--config=/etc/otel-collector-config.yaml"]
     volumes:
       - ./otel-collector.yaml:/etc/otel-collector-config.yaml
@@ -18,7 +16,7 @@ services:
       - tempo
       - loki
   prometheus:
-    image: prom/prometheus:latest
+    image: prom/prometheus:${PROMETHEUS_VERSION}
     volumes:
       - ./prometheus/prometheus.yaml:/etc/prometheus/prometheus.yaml
       - prometheus_data:/prometheus
@@ -30,7 +28,7 @@ services:
     ports:
       - "9090:9090"
   grafana:
-    image: grafana/grafana:latest
+    image: grafana/grafana:${GRAFANA_VERSION}
     volumes:
       - ./shared/grafana/grafana-datasources.yaml:/etc/grafana/provisioning/datasources/datasources.yaml
       - ./shared/grafana/dashboard.yaml:/etc/grafana/provisioning/dashboards/dashboard.yaml
@@ -48,19 +46,18 @@ services:
       - tempo
       - loki
   tempo:
-    image: grafana/tempo:latest
+    image: grafana/tempo:${GRAFANA_TEMPO_VERSION}
     command: ["-config.file=/etc/tempo-config.yaml"]
+    user: "0" # the named volume is root-owned
     volumes:
       - ./shared/tempo.yaml:/etc/tempo-config.yaml
       - tempo_data:/tmp/tempo
     ports:
-      - "3200:3200" # tempo
-      - "4317:4317" # otlp grpc
-      - "4318:4318" # otlp http
+      - "3200:3200" # tempo (OTLP 4317/4318 on the host belongs to the collector)
       - "9411:9411" # zipkin
       - "14268:14268" # jaeger ingest
   loki:
-    image: grafana/loki:2.9.0
+    image: grafana/loki:${GRAFANA_LOKI_VERSION}
     command: ["-config.file=/etc/loki/local-config.yaml"]
     volumes:
       - ./loki-config.yaml:/etc/loki/local-config.yaml
@@ -69,7 +66,7 @@ services:
       - "3100:3100"
 
   zookeeper:
-    image: confluentinc/cp-zookeeper:7.0.1
+    image: confluentinc/cp-zookeeper:${CONFLUENT_ZOOKEEPER_VERSION}
     hostname: zookeeper
     ports:
       - "2181:2181"
@@ -78,7 +75,7 @@ services:
       ZOOKEEPER_TICK_TIME: 2000
 
   kafka:
-    image: confluentinc/cp-kafka:7.0.1
+    image: confluentinc/cp-kafka:${CONFLUENT_KAFKA_VERSION}
     hostname: kafka
     ports:
       - "9092:9092"
@@ -97,7 +94,7 @@ services:
       - zookeeper
 
   roach:
-    image: cockroachdb/cockroach:latest
+    image: cockroachdb/cockroach:${COCKROACH_DB_VERSION}
     hostname: roach
     ports:
       - "26257:26257"
@@ -107,8 +104,9 @@ services:
     command: start-single-node --insecure
 
   roach-init:
-    image: cockroachdb/cockroach:latest
-    command: ["/cockroach/cockroach.sh", "init", "--insecure", "--host=roach"]
+    image: cockroachdb/cockroach:${COCKROACH_DB_VERSION}
+    command: ["sql", "--insecure", "--host=roach", "-e", "CREATE DATABASE IF NOT EXISTS testdb"]
+    restart: on-failure
     depends_on:
       - roach
 
@@ -119,6 +117,7 @@ services:
     ports:
       - "8090:8080"
     environment:
+      - SPRING_KAFKA_BOOTSTRAP_SERVERS=kafka:9092
       - OTEL_SERVICE_NAME=producer
       - OTEL_METRICS_EXPORTER=none
       - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
@@ -135,6 +134,7 @@ services:
     ports:
       - "8091:8080"
     environment:
+      - SPRING_KAFKA_BOOTSTRAP_SERVERS=kafka:9092
       - OTEL_SERVICE_NAME=producer-slow
       - OTEL_METRICS_EXPORTER=none
       - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
@@ -151,15 +151,21 @@ services:
     ports:
       - "8092:8080"
     environment:
+      - SPRING_KAFKA_BOOTSTRAP_SERVERS=kafka:9092
       - OTEL_SERVICE_NAME=consumer
       - OTEL_METRICS_EXPORTER=none
       - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
     volumes:
       - ./opentelemetry-javaagent.jar:/opentelemetry-javaagent.jar
     depends_on:
-      - kafka
-      - roach
-      - otel-collector
+      kafka:
+        condition: service_started
+      roach:
+        condition: service_started
+      otel-collector:
+        condition: service_started
+      roach-init:
+        condition: service_completed_successfully
 
   websocket:
     build:
@@ -174,8 +180,14 @@ services:
     volumes:
       - ./opentelemetry-javaagent.jar:/opentelemetry-javaagent.jar
     depends_on:
-      - roach
-      - otel-collector
+      roach:
+        condition: service_started
+      otel-collector:
+        condition: service_started
+      consumer:
+        condition: service_started
+      roach-init:
+        condition: service_completed_successfully
 
   websocket-frontend:
     build:
@@ -194,7 +206,7 @@ services:
       - otel-collector
 
   locust-slow:
-    image: locustio/locust:latest
+    image: locustio/locust:${LOCOST_VERSION}
     ports:
       - "8087:8089"
     volumes:
@@ -204,7 +216,7 @@ services:
       - producer-slow
 
   locust-fast:
-    image: locustio/locust:latest
+    image: locustio/locust:${LOCOST_VERSION}
     ports:
       - "8089:8089"
     volumes:

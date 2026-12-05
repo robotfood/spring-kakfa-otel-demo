@@ -1,6 +1,6 @@
 # Plan: upgrade to Spring Boot 4.2 with the Moderne recipe
 
-Status: draft, written 2026-12-05. Nothing has been run or upgraded yet.
+Status: written 2026-12-05. Phases 0 and 1 done; nothing upgraded yet.
 
 Recipe: [`io.moderne.java.spring.boot4.UpgradeSpringBoot_4_2`](https://codegenomeproject.org/recipes/io.moderne.java.spring.boot4.UpgradeSpringBoot_4_2)
 
@@ -36,7 +36,7 @@ We run them one at a time anyway, so a failure points at one stage.
 1. Commit the pending POM changes (`image.publish`). Decide separately about the untracked `.cgcignore`, `CLAUDE.md` and `security/` (check `security/tools.env` for secrets first).
 2. Work on a branch, `upgrade/spring-boot-4.2`.
 3. **Do not open a PR or push to `main` yet.** `.github/workflows/ci.yml` runs `spring-boot:build-image` on both, and publishing is on by default, so it would overwrite the Docker Hub tags with upgraded images. Change CI so PRs pass `-Dimage.publish=false`.
-4. Tooling: this Mac has JDK 17 only and no `mvn` on the PATH. Install JDK 21 and Maven.
+4. Tooling: JDK 21 (`brew install openjdk@21`, set `JAVA_HOME`) and Maven.
 
 ## Phase 1: baseline on 3.5.5
 
@@ -45,18 +45,19 @@ We run them one at a time anyway, so a failure points at one stage.
 3. Publish a message; confirm it reaches CockroachDB and the WebSocket UI, and shows as one trace in Tempo.
 4. Save `mvn dependency:tree`, a Prometheus metric name list and the actuator endpoint list for comparison.
 
-### Baseline results, 2026-12-05 (partial)
+### Baseline results, 2026-12-05
 
-Run with Maven in Docker (`maven:3.9-eclipse-temurin-21`) on a copy of the working tree.
+Phases 0 and 1 are done on branch `upgrade/spring-boot-4.2`.
 
-- As is: `mvn clean verify` **fails** in the producer: `junit-jupiter` cannot discover tests. Consumer and both websocket modules pass (1 test each).
-- With the `<version>` pins removed from `junit-jupiter-engine`, `mockito-core` and `mockito-junit-jupiter` in the producer POM (tried on the copy only): build succeeds, 4 of 4 tests pass.
-- Trivy on a Maven-generated aggregate SBOM (`org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeAggregateBom`, then `trivy sbom`): 15 critical, 38 high, 37 medium, 11 low. Criticals shown are in `tomcat-embed-core` 10.1.44, `spring-webmvc` 6.2.10 and Thymeleaf 3.1.3. This covers Maven dependencies only, not the image's OS, JRE or the OpenTelemetry agent; `security/vex.sh` scans the images.
-- Not yet done: image build, Compose end-to-end check, trace, metric and endpoint snapshots.
+- Tests: 4 of 4 pass with JDK 21 (`mvn clean verify -Dimage.publish=false`).
+- Compose end to end: published messages reach CockroachDB (every HTTP 200 stored; the producer fails some requests on purpose). A single trace in Tempo spans producer and consumer. Loki receives logs from the services and Kafka. All Prometheus targets are up. The frontend, landing page and Grafana answer HTTP 200.
+- Snapshots of metric names, actuator endpoints and dependency trees: `docs/baseline-3.5.5/`.
+- Security: `mvn verify -Psecurity -fae` runs and the gate fails on all four services (38 to 44 blocking High or Critical findings each, dependencies only).
+- Fixed on the way: pinned test libraries, jar names and a missing base image in the Dockerfiles, a host port clash, unpinned Compose images, database creation, `ddl-auto`, Kafka bootstrap address, Tempo volume permissions and a Prometheus target.
+- Not checked: live WebSocket updates in a browser, Locust load and latency, the Helm chart.
+- Known: Kafka's agent gets HTTP 404 exporting metrics, because the collector has no metrics pipeline. `spring-boot:build-image` on 3.5.5 cannot talk to Docker Engine 29 (see `security/vex.sh`).
 
-### Trivy through Maven (proposed, not written)
-
-A `security` profile in the root POM that generates the SBOM with the CycloneDX plugin and runs Trivy from the pinned image in `security/tools.env`. It needs Maven on the host (a Maven container has no Docker CLI). Reuse `security/gate.py` for pass/fail rather than adding a second gate.
+Run Trivy through Maven with `mvn verify -Psecurity -fae`; it needs Maven, JDK 21 and Docker. `security/vex.sh all` scans the full images.
 
 ## Phase 2: set up the CLI
 
@@ -93,7 +94,6 @@ These come from reading the repo. We do not yet know which the recipe handles.
 | `hibernate-core`, `hibernate-jpamodelgen` | consumer and websocket POMs | The model generator artifact is renamed in Hibernate 7 |
 | Lombok 1.18.40, compiler plugin 3.14.0 | root POM | Confirm they work with the new parent |
 | `management.*` properties | all `application.yml` | Confirm renamed keys; some existing ones may already be ignored |
-| `ddl-auto` set to a literal placeholder | consumer and websocket `application.yml` | Existing oddity; check how tables get created during the baseline |
 | OpenTelemetry Java agent 2.18.0 | `docker-compose/base-image`, images | Check support for Boot 4.2 and Kafka 4.4; the recipe does not cover it |
 | `cp-kafka:7.0.1` broker | `docker-compose.yaml`, Helm | Old broker against 4.4 clients; test, and consider upgrading |
 | CI and docs | `ci.yml`, `CLAUDE.md` | Update versions by hand |
