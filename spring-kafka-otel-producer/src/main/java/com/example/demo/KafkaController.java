@@ -1,6 +1,7 @@
 package com.example.demo;
 
 import java.util.Optional;
+import java.util.concurrent.ThreadLocalRandom;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -59,7 +60,7 @@ public class KafkaController {
 
     public static void maybeThrowException() {
         // Generate a random number between 1 and 100
-        var randomNumber = (int) (Math.random() * 100);
+        var randomNumber = (int) (ThreadLocalRandom.current().nextDouble() * 100);
 
         // Throw an exception 10% of the time (when randomNumber is less than or equal
         // to 10)

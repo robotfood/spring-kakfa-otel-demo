@@ -1,6 +1,7 @@
-FROM robotfood/java-otel-base:1.0.0
+# Compose mounts the OpenTelemetry agent at /opentelemetry-javaagent.jar
+FROM amazoncorretto:21-alpine
 
-COPY ./target/spring-kafka-otel-websocket-frontend-1.0.0.jar  /app/app.jar
+COPY ./target/spring-kafka-otel-websocket-frontend-*.jar  /app/app.jar
 
 EXPOSE 8080
 

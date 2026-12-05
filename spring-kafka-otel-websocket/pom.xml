@@ -31,26 +31,16 @@
 			<artifactId>spring-messaging</artifactId>
 		</dependency>
 		<dependency>
-			<groupId>com.fasterxml.jackson.core</groupId>
+			<groupId>tools.jackson.core</groupId>
 			<artifactId>jackson-core</artifactId>
 		</dependency>
 		<dependency>
-			<groupId>com.fasterxml.jackson.core</groupId>
+			<groupId>tools.jackson.core</groupId>
 			<artifactId>jackson-databind</artifactId> 
 		</dependency>
 		<dependency>
 			<groupId>org.hibernate.orm</groupId>
 			<artifactId>hibernate-core</artifactId>
-			<exclusions>
-				<exclusion>
-					<groupId>jakarta.xml.bind</groupId>
-					<artifactId>jakarta.xml.bind-api</artifactId>
-				</exclusion>
-			</exclusions>
-		</dependency>
-		<dependency>
-			<groupId>org.hibernate.orm</groupId>
-			<artifactId>hibernate-jpamodelgen</artifactId>
 			<exclusions>
 				<exclusion>
 					<groupId>jakarta.xml.bind</groupId>
@@ -66,7 +56,7 @@
 		<dependency>
 			<groupId>org.eclipse.persistence</groupId>
 			<artifactId>eclipselink</artifactId>
-			<version>3.0.3</version>
+			<version>4.0.10</version>
 			<scope>runtime</scope>
 			<exclusions>
 				<exclusion>
@@ -83,11 +73,6 @@
 		<dependency>
 			<groupId>jakarta.xml.bind</groupId>
 			<artifactId>jakarta.xml.bind-api</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>javax.annotation</groupId>
-			<artifactId>javax.annotation-api</artifactId>
-			<version>1.3.2</version>
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -108,7 +93,7 @@
 						<builder>paketobuildpacks/builder-jammy-base:latest</builder>
 						<imagePlatform>linux/amd64</imagePlatform>
 						<name>emmettmoore/spring-kafka-otel-demo:${project.artifactId}</name>
-						<publish>true</publish>
+						<publish>${image.publish}</publish>
 						<env>
 							<BP_CACHE_IMAGE>emmettmoore/spring-kafka-otel-demo-cache:latest</BP_CACHE_IMAGE>
 						</env>

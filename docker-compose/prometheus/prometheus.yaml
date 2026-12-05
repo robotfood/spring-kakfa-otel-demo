@@ -41,7 +41,7 @@ scrape_configs:
   - job_name: "frontend"
     metrics_path: /actuator/prometheus
     static_configs:
-      - targets: ["frontend:8080"]
+      - targets: ["websocket-frontend:8080"]
 
   - job_name: "crdb"
     metrics_path: /_status/vars

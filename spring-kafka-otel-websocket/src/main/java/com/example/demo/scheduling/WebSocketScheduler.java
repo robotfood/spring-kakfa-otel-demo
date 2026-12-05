@@ -24,7 +24,6 @@ public class WebSocketScheduler {
 
     private final SimpMessagingTemplate messagingTemplate;
 
-    @Autowired
     public WebSocketScheduler(SimpMessagingTemplate messagingTemplate) {
         this.messagingTemplate = messagingTemplate;
     }

@@ -1,0 +1,17 @@
+
+> my-angular-app@0.0.0 build
+> ng build
+
+❯ Building...
+✔ Building...
+Initial chunk files   | Names         |  Raw size | Estimated transfer size
+main-M3N3W7Z3.js      | main          | 221.37 kB |                60.37 kB
+polyfills-OQVFUOR5.js | polyfills     |  34.52 kB |                11.28 kB
+styles-5INURTSO.css   | styles        |   0 bytes |                 0 bytes
+
+                      | Initial total | 255.90 kB |                71.64 kB
+
+Application bundle generation complete. [0.825 seconds] - 2026-12-05T20:47:37.542Z
+
+Output location: <repo>/kafka-otel-websocket-frontend/dist/my-angular-app
+
