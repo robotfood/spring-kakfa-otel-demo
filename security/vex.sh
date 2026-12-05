@@ -7,8 +7,6 @@ source security/tools.env
 
 OUT=build/security
 IMAGE_REPO=emmettmoore/spring-kafka-otel-demo
-# Newer build-image goal than the app's Boot version: 3.5.5 cannot talk to Docker Engine 29+.
-BUILD_PLUGIN=org.springframework.boot:spring-boot-maven-plugin:3.5.8
 AGENT_JAR=docker-compose/opentelemetry-javaagent.jar
 MODULES=(spring-kafka-otel-producer spring-kafka-otel-consumer
          spring-kafka-otel-websocket spring-kafka-otel-websocket-frontend)
@@ -30,7 +28,7 @@ build() {
   docker run --rm -v "$PWD":/src -w /src -v vex-m2:/root/.m2 \
     -v /var/run/docker.sock:/var/run/docker.sock "$MAVEN_IMAGE" \
     mvn -B -DskipTests -Dimage.publish=false -pl "$(IFS=,; echo "${list[*]}")" -am \
-    package "$BUILD_PLUGIN:build-image-no-fork"
+    package spring-boot:build-image-no-fork
 }
 
 sbom() {

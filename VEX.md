@@ -139,8 +139,6 @@ running an exploit, and a second person should review them.
 - Third-party images (Kafka, CockroachDB, Grafana and others) and the `scaler` module are not scanned.
 - The Paketo builder is `latest`, so results can change without a commit.
 - Actuator exposes `"*"`, which widens what an attacker can reach. Weigh that in every triage.
-- The build uses the 3.5.8 `build-image` goal because 3.5.5 cannot talk to Docker Engine 29.
-  Application dependencies stay at 3.5.5.
 
 ## Signing (step 8)
 

@@ -20,6 +20,12 @@ cd docker-compose && docker compose up -d
 # Tear down
 cd docker-compose && docker compose down
 
+# End-to-end check (builds, starts Compose, asserts, stops; wipes Compose volumes)
+scripts/e2e.sh
+
+# Dependency scan with Trivy and the VEX gate (needs Docker)
+mvn verify -Psecurity -fae -Dimage.publish=false
+
 # Rebuild the base Java+OTel agent image (only needed when upgrading agent version)
 cd docker-compose/base-image && docker build \
   --build-arg CORRETTO_VERSION=22-alpine \
@@ -34,7 +40,7 @@ helm upgrade --install otel-demo ./helm --namespace otel-demo --create-namespace
 
 ## Architecture Overview
 
-This is a multi-module Spring Boot 3.5.5 / Java 21 demo that traces a message end-to-end through a distributed pipeline using OpenTelemetry.
+This is a multi-module Spring Boot 4.2.0 / Java 21 demo that traces a message end-to-end through a distributed pipeline using OpenTelemetry.
 
 ### Message Flow
 

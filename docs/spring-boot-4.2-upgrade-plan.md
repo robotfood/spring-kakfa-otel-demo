@@ -1,8 +1,18 @@
 # Plan: upgrade to Spring Boot 4.2 with the Moderne recipe
 
-Status: written 2026-12-05. Phases 0 and 1 done; nothing upgraded yet.
+Status: upgraded to 4.2.0 on 2026-12-05. See "Outcome" below. The Moderne phases were not used.
 
 Recipe: [`io.moderne.java.spring.boot4.UpgradeSpringBoot_4_2`](https://codegenomeproject.org/recipes/io.moderne.java.spring.boot4.UpgradeSpringBoot_4_2)
+
+## Outcome
+
+Done with OpenRewrite instead of the Moderne recipe (no token, no proprietary licence): `rewrite-spring` `UpgradeSpringBoot_4_0`, then the parent version raised to 4.1.3 and 4.2.0. Build, 4 tests and `scripts/e2e.sh` passed at each version. The websocket push check was added after the 4.2.0 step and run on 4.2.0 only.
+
+- Hand fixes: Kafka 4 `ConsumerRecord` constructor in a test, unused Hibernate annotation processor removed, OpenTelemetry agent 2.5.0 to 2.34.0 (the old one lost the producer-to-consumer trace), `security/vex.sh` uses the project's build-image plugin.
+- Boot's properties migrator reported nothing on 4.2.0. The 4.1 and 4.2 migration guides were not reviewed line by line.
+- Compared with 3.5.5: the `caches` actuator endpoints are gone, and some `*_active_*`, Kafka io-wait and GC phase metric names disappeared (see `docs/baseline-4.2.0/`). No metric matched in the Grafana dashboards was lost.
+- Security gate: websocket and frontend pass; producer and consumer each have 3 High findings left.
+- Not checked: load testing, Helm, CI on GitHub, `management.*` keys that were already stale on 3.5.5.
 
 ## Goal
 

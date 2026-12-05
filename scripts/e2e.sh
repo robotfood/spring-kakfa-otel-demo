@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # End-to-end check of the Compose stack: publish messages, then assert they reach
-# CockroachDB, that one trace spans producer and consumer, and that Prometheus targets are up.
-# Needs Docker, Maven and JDK 21. Wipes the Compose volumes before and stops the stack after.
+# CockroachDB and are pushed over the websocket, that one trace spans producer and consumer, and that Prometheus targets are up.
+# Needs Docker, Maven, JDK 21 and Node 22+. Wipes the Compose volumes before and stops the
+# stack after; KEEP=1 leaves it running.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 mvn -B -q -ntp clean package -DskipTests -Dimage.publish=false
 cd docker-compose
-trap 'docker compose down >/dev/null 2>&1' EXIT
+trap '[ -n "${KEEP:-}" ] || docker compose down >/dev/null 2>&1' EXIT
 docker compose down -v >/dev/null 2>&1
 docker compose up -d --build --quiet-pull >/dev/null 2>&1 || { echo "FAIL: compose up"; exit 1; }
 
@@ -17,6 +18,9 @@ sleep 15
 
 # The producer fails about 10% of requests on purpose, so count the accepted ones.
 marker=e2e-$(date +%s) accepted=0
+node ../scripts/ws-check.mjs "$marker" &
+ws_pid=$!
+sleep 3
 for i in $(seq 10); do
   code=$(curl -s -m20 -o /dev/null -w '%{http_code}' -XPOST localhost:8090/api/v1/kafka/publish \
     -H 'Content-Type: application/json' -d "{\"message\":\"$marker-$i\"}")
@@ -27,6 +31,7 @@ sleep 30
 
 stored=$(docker compose exec -T roach cockroach sql --insecure -d testdb --format=csv \
   -e "select count(*) from kafka_message where message_body like '%$marker%'" | tail -1 | tr -d '\r')
+wait "$ws_pid"
 echo "accepted=$accepted stored=$stored"
 [ "$stored" = "$accepted" ] || { echo "FAIL: messages lost"; exit 1; }
 
