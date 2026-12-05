@@ -51,6 +51,6 @@ All three stages passed. Snapshots are in [after/](after/).
 
 ### Follow-ups
 
-- Move off the deprecated Webpack builders: `ng update @angular/cli --name use-application-builder`; Karma then needs `@angular/build:karma`, or migrate to Vitest.
-- Remove the unused, deprecated `@angular/animations` and `@angular/platform-browser-dynamic`.
+- Done afterwards: moved to the `@angular/build` builders (including `@angular/build:karma`) and removed `@angular/animations` and `@angular/platform-browser-dynamic`. Tests, browser check and screenshot still pass, bundle size is unchanged, `ng serve` renders in headless Chrome, and `npm audit` fell to 18 (0 critical, 10 high; 0 in production dependencies).
+- Karma to Vitest migration (`ng update @angular/cli --name migrate-karma-to-vitest`) not done.
 - Settings the migrations added to keep old behaviour: `ChangeDetectionStrategy.Eager` on `AppComponent`, two suppressed template diagnostics in both `tsconfig` files, schematic naming defaults in `angular.json`.
