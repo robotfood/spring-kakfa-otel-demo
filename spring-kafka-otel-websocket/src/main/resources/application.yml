@@ -22,9 +22,6 @@ management:
          exposure:
             include: "*"
    metrics:
-      web:
-         server:
-            auto-time-request: true
    prometheus:
       metrics:
          export:
