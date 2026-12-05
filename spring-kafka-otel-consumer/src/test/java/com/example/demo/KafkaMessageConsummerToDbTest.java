@@ -49,11 +49,12 @@ public class KafkaMessageConsummerToDbTest {
                 offset,
                 timestamp,
                 org.apache.kafka.common.record.TimestampType.CREATE_TIME,
-                0L, // checksum
                 0,  // serializedKeySize
                 0,  // serializedValueSize
                 key,
-                value
+                value,
+                new org.apache.kafka.common.header.internals.RecordHeaders(),
+                java.util.Optional.empty()
         );
 
         // When
