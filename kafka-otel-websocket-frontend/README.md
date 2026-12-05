@@ -6,7 +6,7 @@ https://github.com/grafana/faro-web-sdk/blob/main/docs/sources/tutorials/use-ang
 
 
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.1.5.
+This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.1.5 and upgraded to 22.3.
 
 ## Development server
 

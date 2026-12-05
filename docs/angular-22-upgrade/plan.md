@@ -34,3 +34,23 @@ SSR and `BootstrapContext`, HttpClient, forms, router behaviour (`routes` is emp
 ## Out of scope
 
 Optional migrations (new build system, Vitest, control flow, zoneless).
+
+## Result (2026-12-05)
+
+All three stages passed. Snapshots are in [after/](after/).
+
+| | 19.1.4 | 22.3.2 |
+|---|---|---|
+| Karma tests | 3 pass | 3 pass |
+| Browser check and screenshot | pass | pass, screenshot byte-identical |
+| Initial bundle, raw / transfer | 242.58 kB / 68.00 kB | 255.90 kB / 71.64 kB |
+| `npm audit`, all dependencies | 84 (6 critical, 39 high) | 21 (0 critical, 12 high) |
+| `npm audit --omit=dev` | not recorded | 0 |
+
+`ng serve` was checked only for serving the page and `main.js`.
+
+### Follow-ups
+
+- Move off the deprecated Webpack builders: `ng update @angular/cli --name use-application-builder`; Karma then needs `@angular/build:karma`, or migrate to Vitest.
+- Remove the unused, deprecated `@angular/animations` and `@angular/platform-browser-dynamic`.
+- Settings the migrations added to keep old behaviour: `ChangeDetectionStrategy.Eager` on `AppComponent`, two suppressed template diagnostics in both `tsconfig` files, schematic naming defaults in `angular.json`.
