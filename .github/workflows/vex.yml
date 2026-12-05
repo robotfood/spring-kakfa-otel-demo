@@ -1,0 +1,32 @@
+name: VEX security gate
+
+on:
+  pull_request:
+    branches: [ "main" ]
+  push:
+    branches: [ "main" ]
+  schedule:
+    - cron: "17 6 * * *"   # daily: new CVEs appear and VEX statements expire
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  vex:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test the policy gate
+        run: cd security && python3 -m unittest test_gate
+
+      # Builds locally and never pushes, so no registry secrets are needed.
+      - name: Build, SBOM, scan with VEX, gate
+        run: security/vex.sh all
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: security-reports
+          path: build/security/*.json

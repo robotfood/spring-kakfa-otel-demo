@@ -1,0 +1,21 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://openvex.dev/docs/spring-kafka-otel-demo/otel-javaagent",
+  "author": "spring-kafka-otel-demo maintainers",
+  "timestamp": "2026-12-05T19:05:37Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2026-33701"
+      },
+      "products": [
+        {
+          "@id": "pkg:maven/io.opentelemetry.javaagent/opentelemetry-javaagent@2.5.0"
+        }
+      ],
+      "status": "under_investigation",
+      "status_notes": "Exploitation needs the agent attached, a network-reachable RMI/JMX endpoint and a gadget library. The agent is attached to the Kafka broker in docker-compose. Still to check: listening RMI/JMX sockets in each JVM that loads it. Fix: agent 2.26.1+, or -Dotel.instrumentation.rmi.enabled=false."
+    }
+  ]
+}

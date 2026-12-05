@@ -25,6 +25,8 @@
 
     <properties>
         <java.version>21</java.version>
+        <!-- Set -Dimage.publish=false to build images locally without pushing -->
+        <image.publish>true</image.publish>
         <lombok.version>1.18.40</lombok.version>
         <maven-compiler-plugin.version>3.14.0</maven-compiler-plugin.version>
     </properties>

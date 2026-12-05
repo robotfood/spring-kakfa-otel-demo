@@ -1,0 +1,48 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://openvex.dev/docs/spring-kafka-otel-demo/spring-kafka-otel-producer",
+  "author": "spring-kafka-otel-demo maintainers",
+  "timestamp": "2026-12-05T19:05:37Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2026-43512"
+      },
+      "products": [
+        {
+          "@id": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@10.1.44"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "Flaw is in Tomcat's DIGEST authenticator. This service configures no authentication: no spring-security in the SBOM and no digest or login configuration in its source. Re-check if authentication is added."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-65905"
+      },
+      "products": [
+        {
+          "@id": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@10.1.44"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "Flaw is in Tomcat's DIGEST authenticator. This service configures no authentication: no spring-security in the SBOM and no digest or login configuration in its source. Re-check if authentication is added."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-41731"
+      },
+      "products": [
+        {
+          "@id": "pkg:maven/org.springframework.kafka/spring-kafka@3.3.9"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "Flaw is in header mappers that deserialize headers of consumed records. The producer has no @KafkaListener or other consumer in its source, so no inbound headers are mapped."
+    }
+  ]
+}
