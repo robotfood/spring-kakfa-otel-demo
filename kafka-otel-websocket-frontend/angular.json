@@ -16,6 +16,9 @@
             "outputPath": "dist/my-angular-app",
             "index": "src/index.html",
             "browser": "src/main.ts",
+            "allowedCommonJsDependencies": [
+              "ua-parser-js"
+            ],
             "polyfills": [
               "zone.js"
             ],

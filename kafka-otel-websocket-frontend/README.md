@@ -1,8 +1,19 @@
 # MyAngularApp
 
-TODO 
+## Browser monitoring (Grafana Faro)
 
-https://github.com/grafana/faro-web-sdk/blob/main/docs/sources/tutorials/use-angular.md
+`src/app/faro-initializer.ts` sends errors, console output, web vitals, page views and sessions to Grafana Alloy,
+which stores them in Loki. To try it:
+
+```bash
+(cd ../docker-compose && docker compose up -d alloy loki grafana)
+npm start   # then open http://localhost:4200
+```
+
+In Grafana (http://localhost:3000), Explore → Loki: `{service_name="frontend"}`.
+
+The collector address is the `faro-url` meta tag in `src/index.html`. The receiver only accepts browsers on
+`http://localhost:4200` (`../docker-compose/alloy.config`). Browser tracing is not set up.
 
 
 

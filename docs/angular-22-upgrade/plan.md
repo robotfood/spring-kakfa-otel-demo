@@ -54,3 +54,7 @@ All three stages passed. Snapshots are in [after/](after/).
 - Done afterwards: moved to the `@angular/build` builders (including `@angular/build:karma`) and removed `@angular/animations` and `@angular/platform-browser-dynamic`. Tests, browser check and screenshot still pass, bundle size is unchanged, `ng serve` renders in headless Chrome, and `npm audit` fell to 18 (0 critical, 10 high; 0 in production dependencies).
 - Karma to Vitest migration (`ng update @angular/cli --name migrate-karma-to-vitest`) not done.
 - Settings the migrations added to keep old behaviour: `ChangeDetectionStrategy.Eager` on `AppComponent`, two suppressed template diagnostics in both `tsconfig` files, schematic naming defaults in `angular.json`.
+
+## Faro (added after the upgrade)
+
+Faro was never wired in (see "Found along the way"). It now starts from `main.ts`, with an Alloy receiver in Compose. `app.module.ts` is deleted. Initial bundle: 255.90 → 381.45 kB raw, 71.64 → 109.04 kB transfer. Verified against Alloy v1.22.0 and Loki 3.5.2 in a separate Compose project: page load, web vitals, session, a console error and an uncaught error arrived in Loki. The full Compose stack and the Grafana view were not checked.

@@ -65,6 +65,16 @@ services:
     ports:
       - "3100:3100"
 
+  alloy:
+    image: grafana/alloy:${GRAFANA_ALLOY_VERSION}
+    command: ["run", "--server.http.listen-addr=0.0.0.0:12345", "/etc/alloy/config.alloy"]
+    volumes:
+      - ./alloy.config:/etc/alloy/config.alloy
+    ports:
+      - "12347:12347" # Faro receiver for the Angular front end
+    depends_on:
+      - loki
+
   zookeeper:
     image: confluentinc/cp-zookeeper:${CONFLUENT_ZOOKEEPER_VERSION}
     hostname: zookeeper
