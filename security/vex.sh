@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # VEX pipeline using OSS tools in containers. Needs only Docker and python3.
-# Usage: security/vex.sh {build|sbom|scan|gate|all|attest-local} [module ...]
+# Usage: security/vex.sh {build|sbom|scan|gate|all|maven|attest-local} [module ...]
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source security/tools.env
@@ -62,6 +62,19 @@ scan() {
 
 gate() { python3 security/gate.py --reports "$OUT" --vex vex "${TARGETS[@]}"; }
 
+# Scans the SBOM Maven wrote for one module (mvn verify -Psecurity). Dependencies only:
+# no OS, JRE or agent, so it is a fast check and does not replace the image scan.
+maven() {
+  local t=${TARGETS[0]} out=$OUT/maven vex=()
+  [[ " ${MODULES[*]} " == *" $t "* ]] || { echo "no service code in $t, skipping"; return 0; }
+  mkdir -p "$out"
+  cp "$t/target/bom.json" "$out/$t.cdx.json"
+  [ -f "vex/$t.openvex.json" ] && vex=(--vex "vex/$t.openvex.json" --show-suppressed)
+  trivy sbom --quiet --scanners vuln --format json --output "$out/$t.trivy.json" \
+    ${vex[@]+"${vex[@]}"} "$out/$t.cdx.json"
+  python3 security/gate.py --reports "$out" --vex vex "$t"
+}
+
 # Signs and attaches SBOM + VEX using a throwaway local registry and key.
 # Nothing leaves this machine: no Docker Hub push, no public transparency log.
 attest_local() {
@@ -97,6 +110,7 @@ case $cmd in
   sbom) sbom ;;
   scan) scan ;;
   gate) gate ;;
+  maven) maven ;;
   all) build; sbom; scan; gate ;;
   attest-local) attest_local ;;
   *) echo "unknown command: $cmd"; exit 2 ;;

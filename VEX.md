@@ -70,6 +70,7 @@ security/vex.sh sbom spring-kafka-otel-consumer       # one target at a time
 security/vex.sh scan spring-kafka-otel-consumer
 security/vex.sh gate spring-kafka-otel-consumer
 security/vex.sh attest-local spring-kafka-otel-consumer
+mvn verify -Psecurity -fae                            # dependency-only scan and gate, per module
 cd security && python3 -m unittest test_gate          # test the policy
 ```
 
