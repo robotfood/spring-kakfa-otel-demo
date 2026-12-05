@@ -1,6 +1,6 @@
 FROM robotfood/java-otel-base:1.0.0
 
-COPY ./target/spring-kafka-otel-websocket-frontend-1.0.0.jar  /app/app.jar
+COPY ./target/spring-kafka-otel-websocket-frontend-*.jar  /app/app.jar
 
 EXPOSE 8080
 
